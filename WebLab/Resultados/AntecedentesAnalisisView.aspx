@@ -69,9 +69,11 @@
                         <asp:BoundField DataField="unidad" HeaderText="U.Med">
                           
                         </asp:BoundField>
-                        <asp:BoundField DataField="ValorReferencia" HeaderText="V.Referencia">
-                         
-                        </asp:BoundField>
+                        <asp:TemplateField  HeaderText="V.Referencia">
+                            <ItemTemplate>
+                                 <%# Eval("ValorReferencia") %>
+                            </ItemTemplate>
+                        </asp:TemplateField>
                         <asp:BoundField DataField="metodo" HeaderText="Metodo">
                            
                         </asp:BoundField>
