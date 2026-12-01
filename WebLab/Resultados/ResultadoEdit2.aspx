@@ -1025,6 +1025,7 @@
          <asp:ListItem Value="Sensibilidad Disminuida">SD</asp:ListItem>
          <asp:ListItem Value="Apto para Sinergia">AS</asp:ListItem>
          <asp:ListItem Value="Sin Reactivo">SR</asp:ListItem>
+            <asp:ListItem Value="Dosis Dependiente">DD</asp:ListItem>
         </asp:DropDownList>
     </ItemTemplate>
 
@@ -2046,7 +2047,7 @@
         }).width(670);
     }
 
-</script>
+    </script>
 
      <script type="text/javascript">
         

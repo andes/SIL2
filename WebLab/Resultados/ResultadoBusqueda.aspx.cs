@@ -42,8 +42,24 @@ namespace WebLab.Resultados
             }
         }
 
+        private void CargarEstados(bool esValidacion)
+        {
+            rdbEstado.Items.Clear();
+
+            rdbEstado.Items.Add(new ListItem("No procesados y en Proceso", "0"));
+
+            if (esValidacion)
+                rdbEstado.Items.Add(new ListItem("Con resultados pendientes de validar", "9"));
+
+            rdbEstado.Items.Add(new ListItem("Solo Validados", "1"));
+            rdbEstado.Items.Add(new ListItem("Todos", "2"));
+
+            rdbEstado.SelectedValue = "0";
+        }
         private void CargarPagina()
         {
+          
+
             imgAgregarArea.Visible = false;
             hplCambiarContrasenia.Visible = false;
             txtCodigo.Text = "";
@@ -56,6 +72,7 @@ namespace WebLab.Resultados
 
             if (Request["Operacion"].ToString() == "Carga")
             {
+                CargarEstados(false) ;
                 //rdbValidaResultados.Visible = false;
                 VerificaPermisos("Carga");
                 CargarListas();
@@ -65,11 +82,12 @@ namespace WebLab.Resultados
                 //HabilitarHojaTrabajo();
                 IniciarValores();
                 HabilitarCargaResultados();
-                rdbCargaResultados.Items[3].Enabled = false;
+               
 
             }
             if ((Request["Operacion"].ToString() == "Valida") || (Request["Operacion"].ToString() == "Confirma"))
             {
+                CargarEstados(true);
                 hplCambiarContrasenia.NavigateUrl = "";
                 //////////////////Se controla quien es el usuario que está por validar////////////////
               //  Configuracion oCon = new Configuracion(); oCon = (Configuracion)oCon.Get(typeof(Configuracion), 1);
@@ -109,22 +127,11 @@ namespace WebLab.Resultados
                         lnkBuscar.CssClass = "btn btn-success";
                     }
 
-
-
-                    //rdbCargaResultados.Visible = false;
-
-                    //rdbValidaResultados.Visible = true;
-                    //rdbValidaResultados.Items[0].Selected = true;
-                    //lblFormaCarga.Visible = false;
+                     
 
                     ddlHojaTrabajo.Visible = false;
                     rvHojaTrabajo.Enabled = false;
-
-                    //ddlAnalisis.Visible = false;
-                    //lblAnalisis.Visible = false;
-                    //txtCodigo.Visible = false;
-                    //rvAnalisis.Visible = false;
-                    //lblMensaje.Visible = false;
+ 
                     if (Request["modo"].ToString() != "Urgencia")
                         IniciarValoresValidacion();
 
@@ -136,6 +143,7 @@ namespace WebLab.Resultados
 
             if (Request["Operacion"].ToString() == "Control")
             {
+                CargarEstados(false);
                 //rdbValidaResultados.Visible = false;
                 lblUsuarioValida.Visible = false;
                 VerificaPermisos("Control");
@@ -162,6 +170,7 @@ namespace WebLab.Resultados
 
             if (Request["Operacion"].ToString() == "HC")
             {
+                CargarEstados(false);
                 //rdbValidaResultados.Visible = false;
                 lblUsuarioValida.Visible = false;
                 VerificaPermisos("Consulta");
@@ -922,9 +931,9 @@ namespace WebLab.Resultados
                 
                 switch (rdbEstado.SelectedValue)
                     {
-                        case "0": // pendientes de validar
+                        case "0": // no procesados y pendientes de validar
                             {
-                                m_parametro += " AND P.estado<=1 ";
+                                m_parametro += " AND P.estado<=1 and DP.trajoMuestra='Si'";///si no trajo muestra no está pendiente
 
                             if (ddlArea.SelectedValue != "0")
                                 m_parametro += " AND DP.idUsuarioValida = 0 " + //Las determinaciones no tienen que estar validadas
@@ -936,7 +945,7 @@ namespace WebLab.Resultados
                                     m_parametro += @" and NOT EXISTS (SELECT 1 FROM  LAB_ProtocoloAreaEstado PAE  WHERE Pae.idProtocolo = DP.idProtocolo  AND PAE.estado= 'T' and Pae.idarea in (" + s_areas + @"))";
                                 }
                             //20.08.2026 Las derivaciones no tienen idUsuariovalida o idUsuarioValidaObservacion
-                              m_parametro += " AND NOT EXISTS (  SELECT 1  FROM LAB_Derivacion d  WHERE d.idDetalleProtocolo = dp.idDetalleProtocolo ) ";
+                              m_parametro += " AND NOT EXISTS (  SELECT 1  FROM LAB_Derivacion d with (nolock) WHERE d.idDetalleProtocolo = dp.idDetalleProtocolo ) ";
                             }
                             break;
                         case "1": // validados
@@ -959,12 +968,17 @@ namespace WebLab.Resultados
                             break;
 
 
-                    case "9":  // solo desde el equipo
-                        m_orden = " order by  substring (DP.NamespaceID,2,2)  , substring (DP.NamespaceID,1,1)   ";
-                        m_parametro += " AND P.estado<=1 and DP.enviado=2 and DP.conresultado=1 and DP.idusuarioValida=0 and DP.idusuariopreValida=0 ";
+                    case "9":  // resultados pendientes de validar
+                               //    m_orden = " order by  substring (DP.NamespaceID,2,2)  , substring (DP.NamespaceID,1,1)   ";                        
+                        m_parametro += " AND P.estado<2  and DP.trajoMuestra='Si' and (DP.enviado=2 or DP.conresultado=1) and DP.idusuarioValida=0 and DP.idusuariopreValida=0 and DP.idUsuarioValidaObservacion=0";
+                        m_parametro += " and not exists(select 1 from LAB_Derivacion D  with (nolock) where D.idDetalleProtocolo = DP.idDetalleProtocolo)";
+
 
                         if (ddlArea.SelectedValue != "0")
-                            m_parametro += " and DP.enviado=2 and DP.conresultado=1 and DP.idusuarioValida=0 and DP.idusuariopreValida=0 ";
+                        {
+                            m_parametro += @" and (DP.enviado=2 or DP.conresultado=1) and DP.idusuarioValida=0 and DP.idusuariopreValida=0  and DP.idUsuarioValidaObservacion=0 ";
+                            m_parametro += " and not exists(select 1 from LAB_Derivacion D  with (nolock) where D.idDetalleProtocolo = DP.idDetalleProtocolo)";
+                        }
                         if (modoCarga != "HT")
                             if (s_areas != "0")
                                 m_parametro += "  and DP.idsubitem in (select iditem from lab_item where idarea in (" + s_areas + "))";
