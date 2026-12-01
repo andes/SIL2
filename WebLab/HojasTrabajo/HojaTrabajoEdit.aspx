@@ -227,7 +227,7 @@
 						<td  >
                                             
                                             <anthem:DropDownList ID="ddlAgrupaFecha" runat="server" 
-                                               class="form-control input-sm" Enabled="False"                                                                               >
+                                               class="form-control input-sm"                                                                             >
                                                 <asp:ListItem Value="0">No</asp:ListItem>
                                                 <asp:ListItem  Selected="True" Value="1">Si</asp:ListItem>
                                             </anthem:DropDownList>
