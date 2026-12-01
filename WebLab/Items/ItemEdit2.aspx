@@ -947,9 +947,11 @@
                                         <asp:BoundField DataField="maximo" HeaderText="Valor Maximo">
                                         
                                         </asp:BoundField>
-                                        <asp:BoundField DataField="observacion" HeaderText="Observaciones">
-                                        
-                                        </asp:BoundField>
+                                        <asp:TemplateField HeaderText="Observaciones">
+                                            <ItemTemplate>
+                                                <%# Eval("observacion") %>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
                                           <asp:BoundField DataField="presentacion" HeaderText="Presentacion" />
                                         <asp:TemplateField HeaderText="">
                                             <ItemTemplate>
