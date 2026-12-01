@@ -2033,6 +2033,7 @@
     <Content Include="CasoFiliacion\WebForm1.aspx" />
     <Content Include="comparaString.aspx" />
     <Content Include="CondicionUso.aspx" />
+    <Content Include="CondicionUsoList.aspx" />
     <Content Include="Conservaciones\ConservacionEdit.aspx" />
     <Content Include="Conservaciones\ConservacionList.aspx" />
     <Content Include="Consulta\HistoriaClinicaFiltro.aspx" />
@@ -4535,6 +4536,13 @@
     </Compile>
     <Compile Include="CondicionUso.aspx.designer.cs">
       <DependentUpon>CondicionUso.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CondicionUsoList.aspx.cs">
+      <DependentUpon>CondicionUsoList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CondicionUsoList.aspx.designer.cs">
+      <DependentUpon>CondicionUsoList.aspx</DependentUpon>
     </Compile>
     <Compile Include="Conservaciones\ConservacionEdit.aspx.cs">
       <DependentUpon>ConservacionEdit.aspx</DependentUpon>

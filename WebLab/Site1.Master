@@ -141,80 +141,95 @@ document.onkeydown=checkKeyCode;
 
     <style type="text/css">
         
- .usuario-dropdown {
-    position: relative;
-    display: inline-block;
-    text-align: left;
-    font-family: Arial;
-    text-transform: none;
-    font-size: 14px;
-    color: #333;
-}
+        
+        .usuario-dropdown {
+            position: relative;
+            display: inline-block;
+            text-align: left;
+            font-family: Arial;
+            text-transform: none;
+            font-size: 14px;
+            color: #333;
+        }
 
-.usuario-dropdown summary {
-    list-style: none;
-    cursor: pointer;
-    padding: 12px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    background: #fff;
-    min-width: 300px;
-}
+        .usuario-dropdown summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: #fff;
+            min-width: 300px;
+        }
 
-.usuario-dropdown summary::-webkit-details-marker {
-    display: none;
-}
+        .usuario-dropdown summary::-webkit-details-marker {
+            display: none;
+        }
 
-.usuario-dropdown summary:hover {
-    background-color: #f8f8f8;
-}
+        .usuario-dropdown summary:hover {
+            background-color: #f8f8f8;
+        }
 
-.usuario-dropdown .usuario-titulo {
-    display: inline-block;
-    font-weight: bold;
-}
+        .usuario-dropdown .usuario-titulo {
+            display: inline-block;
+            font-weight: bold;
+        }
 
-.usuario-dropdown .usuario-flecha {
-    float: right;
-}
+        .usuario-dropdown .usuario-flecha {
+            float: right;
+        }
 
-.usuario-dropdown .usuario-opciones {
-    position: absolute;
-    right: 0;
-    top: 100%;
-    width: 320px;
-    margin: 0;
-    padding: 5px 0;
-    list-style: none;
-    background: #fff;
-    border: 1px solid #ddd;
-    border-radius: 0 0 10px 10px;
-    box-shadow: 0 4px 8px rgba(0,0,0,.10);
-    z-index: 1000;
-}
+        .usuario-dropdown .usuario-opciones {
+            position: absolute;
+            right: 0;
+            top: 100%;
+            width: 320px;
+            margin: 0;
+            padding: 5px 0;
+            list-style: none;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,.10);
+            z-index: 1000;
+        }
 
-.usuario-dropdown .usuario-opciones li a {
-    display: block;
-    padding: 10px 14px;
-    color: #333;
-    text-decoration: none;
-    font-weight: normal;
-}
+        /* Información del usuario y efector */
+        .usuario-dropdown .usuario-opciones li:first-child {
+            padding: 10px 14px;
+            background-color: #f5f5f5;
+            color: #555;
+            font-size: 13px;
+        }
 
-.usuario-dropdown .usuario-opciones li a:hover {
-    background-color: #f5f5f5;
-}
+        .usuario-dropdown .usuario-opciones li:first-child i {
+            color: #777;
+            width: 18px;
+        }
 
-.usuario-dropdown .usuario-opciones li a .glyphicon {
-    color: #666;
-    margin-right: 8px;
-    width: 15px;
-}
+        .usuario-dropdown .usuario-separador {
+            border-top: 1px solid #eee;
+            margin: 5px 0;
+        }
 
-.usuario-dropdown .usuario-separador {
-    border-top: 1px solid #eee;
-    margin: 5px 0;
-}
+        .usuario-dropdown .usuario-opciones li a {
+            display: block;
+            padding: 10px 14px;
+            color: #333;
+            text-decoration: none;
+            font-weight: normal;
+        }
+
+        .usuario-dropdown .usuario-opciones li a:hover {
+            background-color: #f5f5f5;
+        }
+
+        .usuario-dropdown .usuario-opciones li a .glyphicon {
+            color: #666;
+            margin-right: 8px;
+            width: 15px;
+        }
+    
     </style>
 </head>
   
@@ -268,7 +283,7 @@ document.onkeydown=checkKeyCode;
        <h5>   <asp:Label ID="lblFechaHora" runat="server" Text="Label" 
        ></asp:Label>
            <br />
-             <asp:Label    ID="lblUsuario" runat="server" Text="Usuario de prueba"></asp:Label>  
+             <asp:Label    ID="lblUsuario" runat="server" Text="Usuario de prueba" visible="false"></asp:Label>  
        </h5>
            
  </div>
@@ -278,12 +293,18 @@ document.onkeydown=checkKeyCode;
             <summary>
                 <span class="usuario-titulo">
                      <i class="fa fa-user"></i>
-                    &nbsp;   <asp:Label ID="lblUsuarioConectado" runat="server" ></asp:Label>
+                    &nbsp; <strong>  <asp:Label ID="lblUsuarioConectado" runat="server" ></asp:Label> </strong>
                 </span>
                 <span class="glyphicon glyphicon-chevron-down usuario-flecha"></span>
             </summary>
 
             <ul class="usuario-opciones">
+               
+                <li >
+                    <i class="fa fa-building"></i> &nbsp; <asp:Label ID="lblEfector2" runat="server" ></asp:Label>
+                </li>
+                  <li class="usuario-separador"></li>
+                
                 <li>
                     <asp:HyperLink
                         ID="lnkMiUltimaAceptacion"
