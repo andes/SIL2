@@ -396,11 +396,10 @@ namespace WebLab.Resultados
             //if (IsTokenValid())
             //{
             //    TEST++;
-
+            if (HayCambiosDeterminaciones())
                 GuardarDetalle(oRegistro);
             //}
-            // oRegistro.GrabarAuditoriaProtocolo(Request["Operacion"].ToString(), int.Parse(Session["idUsuario"].ToString()));
-
+           // oRegistro.GrabarAuditoriaProtocolo(Request["Operacion"].ToString(), int.Parse(Session["idUsuario"].ToString()));
             //16.11.2026
             //Cambiar el estado del protocolo 
             if (oRegistro.ValidadoTotal(Request["Operacion"].ToString(), int.Parse(oUser.IdUsuario.ToString())))
@@ -1576,7 +1575,75 @@ namespace WebLab.Resultados
 
         //    return devolver;
         //}
+        private bool HayCambiosDeterminaciones()
+        {
+            string antes = TxtDatosTablaOriginal.Value;
+            string despues = TxtDatos.Value;
 
+            Dictionary<string, string> originales =
+                new Dictionary<string, string>();
+
+            // 1. Determinaciones originales.
+            foreach (string registro in antes.Split('@'))
+            {
+                if (string.IsNullOrWhiteSpace(registro))
+                    continue;
+
+                string[] datos = registro.Split('#');
+
+                // Formato: nro#codigo#nombre#TrajoMuestra#estado
+                if (datos.Length < 5 || string.IsNullOrWhiteSpace(datos[1]))
+                    continue;
+
+                string codigo = datos[1].Trim();
+
+                // Si = false / No = true
+                string valor = datos[3].Trim().Equals(
+                    "Si", StringComparison.OrdinalIgnoreCase)
+                    ? "false" : "true";
+
+                originales[codigo] = valor;
+            }
+
+            // 2. Determinaciones actuales.
+            Dictionary<string, string> actuales =
+                new Dictionary<string, string>();
+
+            foreach (string registro in despues.Split('@'))
+            {
+                if (string.IsNullOrWhiteSpace(registro))
+                    continue;
+
+                string[] datos = registro.Split('#');
+
+                // Ignorar filas sin código, por ejemplo: 5###false#0
+                if (datos.Length < 5 || string.IsNullOrWhiteSpace(datos[1]))
+                    continue;
+
+                string codigo = datos[1].Trim();
+                string valor = datos[3].Trim().ToLowerInvariant();
+
+                actuales[codigo] = valor;
+            }
+
+            // 3. Detectar determinaciones agregadas o eliminadas.
+            if (originales.Count != actuales.Count)
+                return true;
+
+            // 4. Comparar código y TrajoMuestra.
+            foreach (KeyValuePair<string, string> item in originales)
+            {
+                string valorActual;
+
+                if (!actuales.TryGetValue(item.Key, out valorActual))
+                    return true;
+
+                if (item.Value != valorActual)
+                    return true;
+            }
+
+            return false;
+        }
         private bool VerificarAnalisisComplejosContenidos(string listaCodigo)
         { ///Este es un segundo nivel de validacion en donde los analisis contenidos no estan directamente sino en diagramas
             Business.Data.Laboratorio.Protocolo oProtocolo = new Business.Data.Laboratorio.Protocolo();
@@ -1613,5 +1680,9 @@ namespace WebLab.Resultados
 
         }
     }
+
+
+   
+
 }
 

@@ -103,15 +103,53 @@ namespace WebLab.Derivaciones
             ddlPrioridad.Items.Insert(0, new ListItem("Todos", "0"));
 
 
-            m_ssql = "SELECT  E.idEfector, E.nombre " +
-               " FROM  Sys_Efector AS E " +
-               " where E.idEfector IN  (SELECT DISTINCT idEfectorDerivacion FROM   lab_itemEfector AS IE  WHERE Ie.disponible=1 and IE.idEfector<>Ie.idEfectorDerivacion and  IE.idEfector=" + oUser.IdEfector.IdEfector.ToString() + ")" +
-               //19.08.2026 Agregamos los efectores de derivacion de los resultados predefinidos
-               @" UNION
-                    SELECT E.idEfector, E.nombre
-                    FROM  Sys_Efector AS E
-                    where E.idEfector IN ( SELECT DISTINCT idEfectorDeriva FROM   LAB_ResultadoItem AS RI WHERE RI.baja= 0  and RI.idEfector<> RI.idEfectorDeriva and RI.idEfector= " + oUser.IdEfector.IdEfector.ToString() +" ) " +
-               "    ORDER BY E.nombre";
+
+            m_ssql = @"SELECT E.idEfector, E.nombre
+FROM Sys_Efector AS E
+WHERE
+(
+    EXISTS
+    (
+        SELECT 1
+        FROM LAB_ItemEfector AS IE with (nolock)
+        WHERE IE.disponible = 1
+          AND IE.idEfector = " + oUser.IdEfector.IdEfector.ToString() + @"
+          AND IE.idEfector <> IE.idEfectorDerivacion
+          AND IE.idEfectorDerivacion = E.idEfector
+    )
+    OR EXISTS
+    (
+        SELECT 1
+        FROM LAB_ResultadoItem AS RI  with (nolock)
+        WHERE RI.baja = 0
+          AND RI.idEfector =  " + oUser.IdEfector.IdEfector.ToString() + @"
+          AND RI.idEfector <> RI.idEfectorDeriva
+          AND RI.idEfectorDeriva = E.idEfector
+    )
+) 
+";
+            if (Request["tipo"] == "resultado")
+            {///Solo cargar resultados a los efectores externos al sil2
+                m_ssql += @"
+    AND NOT EXISTS
+    (
+        SELECT 1
+        FROM LAB_Configuracion AS C  with (nolock)
+        WHERE C.idEfector = E.idEfector
+    )";
+            }
+
+            m_ssql += " ORDER BY E.nombre";
+            // else
+            //     m_ssql = "SELECT  E.idEfector, E.nombre " +
+            //" FROM  Sys_Efector AS E " +
+            //" where E.idEfector IN  (SELECT DISTINCT idEfectorDerivacion FROM   lab_itemEfector AS IE  WHERE Ie.disponible=1 and IE.idEfector<>Ie.idEfectorDerivacion and  IE.idEfector=" + oUser.IdEfector.IdEfector.ToString() + ")" +
+            ////19.08.2026 Agregamos los efectores de derivacion de los resultados predefinidos
+            //@" UNION
+            //     SELECT E.idEfector, E.nombre
+            //     FROM  Sys_Efector AS E
+            //     where E.idEfector IN ( SELECT DISTINCT idEfectorDeriva FROM   LAB_ResultadoItem AS RI WHERE RI.baja= 0  and RI.idEfector<> RI.idEfectorDeriva and RI.idEfector= " + oUser.IdEfector.IdEfector.ToString() +" ) " +
+            //"    ORDER BY E.nombre";
             //oUtil.CargarListBox(lstEfectores, m_ssql, "idEfector", "nombre");
             oUtil.CargarCombo(ddlEfector, m_ssql, "idEfector", "nombre");
             ddlEfector.Items.Insert(0, new ListItem("--Seleccione--", "0"));

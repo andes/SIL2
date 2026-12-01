@@ -256,7 +256,6 @@ namespace WebLab.Derivaciones
                             ItemSeleccion.Value = s_resultado;
                             ItemSeleccion.Text = s_resultado;
                             ddl1.Items.Add(ItemSeleccion);
-
                             foreach (ResultadoItem oResultado in resultados)
                             {
                                 ListItem Item = new ListItem();
@@ -277,13 +276,13 @@ namespace WebLab.Derivaciones
                             TextBox txt1 = new TextBox();
                             txt1.ID = s_idDetalleProtocolo;
 
-                            txt1.Text = s_resultado;
-                            txt1.TextMode = TextBoxMode.MultiLine;
-                            txt1.Width = Unit.Percentage(80);
-                            txt1.Rows = 2;
-                            txt1.MaxLength = 200;
-                            txt1.CssClass = "myTexto";
-                            Master.FindControl("ContentPlaceHolder1").FindControl("Panel1").Controls.Add(txt1);
+                        txt1.Text = s_resultado;
+                    txt1.TextMode = TextBoxMode.MultiLine;
+                    txt1.Width = Unit.Percentage(80);
+                    txt1.Rows = 2;
+                    txt1.MaxLength = 200;
+                    txt1.CssClass = "myTexto";
+                                Master.FindControl("ContentPlaceHolder1").FindControl("Panel1").Controls.Add(txt1);
 
                             objCellResultado.Controls.Add(txt1);
                         }
@@ -291,7 +290,7 @@ namespace WebLab.Derivaciones
 
                     }
 
-                   Label lblPersona = new Label();
+                  Label lblPersona = new Label();
                     
 
                     if (s_idUsuario!="0")

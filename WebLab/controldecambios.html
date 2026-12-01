@@ -121,6 +121,103 @@
   
   <script>
       const cambios = [
+           
+            {
+                "fecha": "2026.11.30",
+                "modulo": "Hoja de trabajo",
+                "detalle": "Se incorpora la posibilidad de generar hojas de trabajo de laboratorio sin agrupación por fecha.",
+                "tipo": "Nueva Funcionalidad"
+            },
+            {
+                "fecha": "2026.11.30",
+                "modulo": "Resultados de Derivaciones",
+                "detalle": "Se habilita la carga de resultados predeterminados en derivaciones, según las opciones de resultado definidas en la parametrización de cada determinación.",
+                "tipo": "Nueva Funcionalidad"
+            },
+             {
+                 "fecha": "2026.11.30",
+                 "modulo": "Resultados de Derivaciones",
+                 "detalle": "Se restringe la carga manual de resultados a las derivaciones realizadas a efectores que no utilizan SIL2, como el Instituto Malbrán.",
+                 "tipo": "Nueva Funcionalidad"
+             },
+           {
+               "fecha": "2026.11.30",
+               "modulo": "Sin insumo -Determinaciones compuestas",
+               "detalle": "Se corrige la generación de la observación «Sin insumo» en las determinaciones que integran una determinación compuesta, cuando esta última se marca como sin insumo.",
+               "tipo": "Mejora Funcionalidad"
+           },
+            {
+                "fecha": "2026.11.26",
+                "modulo": "Hoja de trabajo",
+                "detalle": "Se corrige performance en la generacion de la hoja de trabajo por error reportado.",
+                "tipo": "Correccion"
+            },
+
+          {
+              "fecha": "2026.11.24",
+              "modulo": "Validacion-Nuevo Filtro",
+              "detalle": "Se agrega nuevo filtro de Estado de Protocolos para filtrar los protocolos con resultados cargados pendientes de validar.",
+              "tipo": "Nueva Funcionalidad"
+          },
+            {
+                "fecha": "2026.11.24",
+                "modulo": "Histocompatibilidad",
+                "detalle": "Se agrega nueva opcion de menú para perfiles de usuario de LNC con la posibilidad de gestionar Casos de Histocompatibilidad: Generar, informar resultados, validar, descargar informe.",
+                "tipo": "Nueva Funcionalidad"
+            },
+
+               {
+                   "fecha": "2026.11.24",
+                   "modulo": "Derivaciones – Determinaciones compuestas",
+                   "detalle": "Se corrige para que se generen las derivaciones de las determinaciones que componen una determinacion compuesta.",
+                   "tipo": "Correccion"
+               },
+            {
+                "fecha": "2026.11.24",
+                "modulo": "Derivaciones – Sin muestra",
+                "detalle": "Se evita la generación de derivaciones para determinaciones marcadas como Sin muestra",
+                "tipo": "Mejora Funcionalidad"
+            },
+
+            {
+                "fecha": "2026.11.24",
+                "modulo": "Protocolos – Eliminación de determinaciones",
+                "detalle": "Se impide eliminar determinaciones que ya fueron incorporadas a la gestión de derivaciones.",
+                "tipo": "Mejora Funcionalidad"
+            },
+
+            {
+                "fecha": "2026.11.24",
+                "modulo": "Protocolos – Sin muestra",
+                "detalle": "Se impide marcar como Sin muestra determinaciones que ya fueron incorporadas a la gestión de derivaciones.",
+                "tipo": "Mejora Funcionalidad"
+            },
+
+            {
+                "fecha": "2026.11.24",
+                "modulo": "Protocolos – Guardar determinaciones",
+                "detalle": "Se optimiza el guardado para que se ejecute únicamente cuando se detectan cambios en las determinaciones, evitando actualizaciones innecesarias.",
+                "tipo": "Mejora Funcionalidad"
+            },
+             {
+                 "fecha": "2026.11.16",
+                 "modulo": "Antibiogramas",
+                 "detalle": "Se agrega nueva opcion Dosis Dependiente como opcion de sensibilidad de Antibioticos.",
+                 "tipo": "Nueva Funcionalidad"
+             },
+           {
+               "fecha": "2026.11.10",
+               "modulo": "Validacion de Protocolos Pendientes",
+               "detalle": "Se agrega control de que no muestre como pendientes determinaciones ingresadas como SIN MUESTRA",
+               "tipo": "Correccion"
+           },
+
+           {
+               "fecha": "2026.11.06",
+               "modulo": "Hoja de Trabajo de Microbiologia",
+               "detalle": "Se corrige la generación de las hojas de trabajo de Microbiología, por el cual no se estaba mostrando el diagnóstico cuando correspondía.",
+               "tipo": "Correccion"
+           },
               {
                   "fecha": "2026.11.03",
                   "modulo": "Derivaciones",

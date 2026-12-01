@@ -484,7 +484,7 @@ IncidenciaEdit1.MostrarDatosdelProtocolo(
             TxtDatosDerivacion.Value = sDerivacion;
             TxtDatosTablaOriginal.Value = sDatosTablaOriginal;
 
-
+            
             //chkRecordarConfiguracion.Visible = false;
 
             if (oRegistro.Estado==2)  btnGuardar.Visible = oC.ModificarProtocoloTerminado;          
@@ -1244,10 +1244,14 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                 oRegistro.Save();
 
                 oRegistro.ActualizarNumeroDesdeID();
+                if (Request["Operacion"].ToString() == "Modifica")
+                {
+                    if (HayCambiosDeterminaciones())
+                        GuardarDetalle(oRegistro);
+                }
+                else
+                    GuardarDetalle(oRegistro);
 
-
-                GuardarDetalle(oRegistro);
-                
                 this.IncidenciaEdit1.GuardarProtocoloIncidencia(oRegistro);
                 //if (Request["Operacion"].ToString() != "Modifica")
                 //{
@@ -1266,8 +1270,77 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
 
             return guardo;
         }
+        private bool HayCambiosDeterminaciones()
+        {
+            string antes = TxtDatosTablaOriginal.Value;
+            string despues = TxtDatos.Value;
 
-        
+            Dictionary<string, string> originales =
+                new Dictionary<string, string>();
+
+            // 1. Determinaciones originales.
+            foreach (string registro in antes.Split('@'))
+            {
+                if (string.IsNullOrWhiteSpace(registro))
+                    continue;
+
+                string[] datos = registro.Split('#');
+
+                // Formato: nro#codigo#nombre#TrajoMuestra#estado
+                if (datos.Length < 5 || string.IsNullOrWhiteSpace(datos[1]))
+                    continue;
+
+                string codigo = datos[1].Trim();
+
+                // Si = false / No = true
+                string valor = datos[3].Trim().Equals(
+                    "Si", StringComparison.OrdinalIgnoreCase)
+                    ? "false" : "true";
+
+                originales[codigo] = valor;
+            }
+
+            // 2. Determinaciones actuales.
+            Dictionary<string, string> actuales =
+                new Dictionary<string, string>();
+
+            foreach (string registro in despues.Split('@'))
+            {
+                if (string.IsNullOrWhiteSpace(registro))
+                    continue;
+
+                string[] datos = registro.Split('#');
+
+                // Ignorar filas sin código, por ejemplo: 5###false#0
+                if (datos.Length < 5 || string.IsNullOrWhiteSpace(datos[1]))
+                    continue;
+
+                string codigo = datos[1].Trim();
+                string valor = datos[3].Trim().ToLowerInvariant();
+
+                actuales[codigo] = valor;
+            }
+
+            // 3. Detectar determinaciones agregadas o eliminadas.
+            if (originales.Count != actuales.Count)
+                return true;
+
+            // 4. Comparar código y TrajoMuestra.
+            foreach (KeyValuePair<string, string> item in originales)
+            {
+                string valorActual;
+
+                if (!actuales.TryGetValue(item.Key, out valorActual))
+                    return true;
+
+                if (item.Value != valorActual)
+                    return true;
+            }
+
+            return false;
+        }
+
+
 
         private void AlmacenarSesion(Configuracion oC)
         {
@@ -1417,7 +1490,7 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                         if (oDetalle.TrajoMuestra == "Si") //2.11.2026 Solo si trajo muestra se  genera la derivación
                             oDetalle.GuardarDerivacion(oUser);
                     }
-                    else  //si ya esta actualizo si trajo muestra o no  //ponemos misma logica ProtocoloEdit2.aspx
+                    else  //si ya esta actualizo si trajo muestra o no
                     {
                         foreach (DetalleProtocolo oDetalle in listadetalle)
                         {
@@ -2324,17 +2397,15 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
 
             return "";
         }
-
-
         private bool ValidarEliminarDeterminacionConAislamientos()
         {
             string IdProtocolo = Request["idProtocolo"].ToString();
             string sql = @"
-                    SELECT distinct I.codigo
-                    FROM LAB_ProtocoloGermen A with (nolock)
-                    INNER JOIN LAB_Item I with (nolock)
-                        ON A.idItem = I.idItem
-                    WHERE A.idProtocolo = @idProtocolo";
+        SELECT distinct I.codigo
+        FROM LAB_ProtocoloGermen A with (nolock)
+        INNER JOIN LAB_Item I with (nolock)
+            ON A.idItem = I.idItem
+        WHERE A.idProtocolo = @idProtocolo";
 
             using (SqlConnection cn = new SqlConnection(
                 ConfigurationManager.ConnectionStrings["SIL_ReadOnly"].ConnectionString))

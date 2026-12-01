@@ -39,14 +39,14 @@
                         </td>
 						
 					</tr>
-					<tr>
+				<%--	<tr>
 						<td class="myLabelIzquierda" >&nbsp;</td>
 						<td align="left" >
                             <asp:CheckBox ID="chkPeticionElectronica" runat="server" 
                                 Text="Solo para peticion electronica" />
                         </td>
 						
-					</tr>
+					</tr>--%>
 					<tr>
 						<td colspan="2">&nbsp;</td>
 						

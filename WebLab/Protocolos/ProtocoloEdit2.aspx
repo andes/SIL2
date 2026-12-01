@@ -899,6 +899,7 @@
             // TxtDatos        → estado actual / editable / a guardar
             const txtDatosCargados = document.getElementById('<%= Page.Master.FindControl("ContentPlaceHolder1").FindControl("TxtDatosCargados").ClientID %>').value;
             const txtDatos = document.getElementById('<%= Page.Master.FindControl("ContentPlaceHolder1").FindControl("TxtDatos").ClientID %>').value;
+
             if (redirect) {
                 if (!postBack) AgregarCargados(); //Recarga todo desde cero
                 else AgregarCargadoSinVerificar(); //Si da error de postback se debe cargar nuevamente sin verificar
@@ -1529,7 +1530,7 @@
         function AgregarCargadoSinVerificar() {
             CrearFilaInicial(0);
            var elvalor = document.getElementById('<%= Page.Master.FindControl("ContentPlaceHolder1").FindControl("TxtDatos").ClientID %>').value;
-
+               
             if (elvalor != '') {
                 var sTabla = elvalor.split('@');
                 var largoTabla = (sTabla.length) ;
