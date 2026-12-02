@@ -182,6 +182,8 @@ namespace WebLab.Items
                 btnAgregarPresentacion.Visible = true;
 
                 pnlNuevoVR.Visible = false; ///El efector no puede cargar valores de referencia. Solo puede elegir presentacion.
+                pnlVRReplicar.Visible = false; ///02.12.2026 El efector no puede replicar VR a otros efectores
+                pnlVRNPReplicar.Visible = false; ///02.12.2026 El efector no puede replicar VRNP a otros efectores
                 PnlVREfector.Visible = true;
                 gdPresentacion.Enabled = false;
                 //efectores no puedan eliminar valores de referencia de la grilla  pacientes
@@ -1232,11 +1234,11 @@ namespace WebLab.Items
             adapter.SelectCommand = new SqlCommand(m_strSQL, conn);
             adapter.Fill(Ds);
 
-            if ((tipo != "NP") && (Ds.Tables[0].Rows.Count == 0) && (btnAplicarEfectores.Visible))
-                btnAplicarEfectores.Visible = false;
-
-            if ((tipo == "NP") && (Ds.Tables[0].Rows.Count == 0) && (btnAplicarEfectoresNP.Visible))
-                btnAplicarEfectoresNP.Visible = false;
+            //2.12.2026 Para habilitar el Btn Replicar por efectores: Sacamos del if (btnAplicarEfectoresNP.Visible) lo manejamos por Panel
+            if (tipo != "NP") 
+                btnAplicarEfectores.Visible = Ds.Tables[0].Rows.Count > 0; //Habilita visibilidad dependiendo el tamaño de la grilla
+            else  
+                btnAplicarEfectoresNP.Visible = Ds.Tables[0].Rows.Count > 0;
 
             return Ds.Tables[0];
         }

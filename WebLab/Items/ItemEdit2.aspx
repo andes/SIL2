@@ -924,8 +924,10 @@
                          <tr>
                             <td align="right" colspan="4">
                                 <anthem:Label ID="lblMensaje3" runat="server" Font-Bold="True" ForeColor="Red" Text="Label" Visible="False"></anthem:Label>
-                                <anthem:Button ID="btnAplicarEfectores" runat="server" CssClass="btn btn-primary" OnClick="btnAplicarEfectores_Click" Text="Aplicar a todos los Efectores" Visible="true" Width="280px" AutoUpdateAfterCallBack="True" />
-                            </td>
+                                <anthem:Panel ID="pnlVRReplicar" runat="server">
+                                    <anthem:Button ID="btnAplicarEfectores" runat="server" CssClass="btn btn-primary" OnClick="btnAplicarEfectores_Click" Text="Aplicar a todos los Efectores" Visible="true" Width="280px" AutoUpdateAfterCallBack="True" />
+                                </anthem:Panel>
+                              </td>
                         </tr>
                         <tr>
                             <td colspan="4">
@@ -972,8 +974,10 @@
                         <tr>
                             <td align="right" colspan="4">
                                 <anthem:Label ID="lblMensaje2" Visible="False" runat="server" Text="Label" Font-Bold="True" ForeColor="Red"></anthem:Label>
-                                <anthem:Button ID="btnAplicarEfectoresNP" runat="server" CssClass="btn btn-primary"  Text="Aplicar a todos los Efectores" Visible="true" Width="280px" OnClick="btnAplicarEfectoresNP_Click" AutoUpdateAfterCallBack="True" />
-                            </td>
+                                 <anthem:Panel ID="pnlVRNPReplicar" runat="server">
+                                    <anthem:Button ID="btnAplicarEfectoresNP" runat="server" CssClass="btn btn-primary"  Text="Aplicar a todos los Efectores" Visible="true" Width="280px" OnClick="btnAplicarEfectoresNP_Click" AutoUpdateAfterCallBack="True" />
+                                 </anthem:Panel>
+                             </td>
                         </tr>
                        
                              
