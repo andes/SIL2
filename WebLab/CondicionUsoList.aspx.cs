@@ -18,7 +18,7 @@ namespace WebLab
             {
                 if (!Page.IsPostBack)
                 {
-                    CargarListas();
+                    CargarGrilla();
                 }
             }
             else
@@ -26,9 +26,9 @@ namespace WebLab
         }
 
        
-        private void CargarListas()
+        private void CargarGrilla()
         {
-            string m_strSQL = " Select fecha, version  from vta_LAB_HistoricoCondicionUso where idUsuario = " + int.Parse(Session["idUsuario"].ToString()) + " order by fecha desc ";
+            string m_strSQL = " Select idLogAcceso, fecha, version  from vta_LAB_HistoricoCondicionUso where idUsuario = " + int.Parse(Session["idUsuario"].ToString()) + " order by fecha desc ";
 
             SqlConnection conn = (SqlConnection)NHibernateHttpModule.CurrentSession.Connection; 
             DataSet Ds = new DataSet();
@@ -36,13 +36,18 @@ namespace WebLab
             adapter.SelectCommand = new SqlCommand(m_strSQL, conn);
             adapter.Fill(Ds);
 
-            conn.Close();
-            conn.Dispose();
-
             gvLista.DataSource = Ds.Tables[0];
             gvLista.DataBind();
 
 
+        }
+
+        protected void gvLista_PageIndexChanging(object sender, GridViewPageEventArgs e)
+        {
+            gvLista.PageIndex = e.NewPageIndex;
+            int currentPage = gvLista.PageIndex + 1;
+            CurrentPageLabel.Text = "Página " + currentPage.ToString() + " de " + gvLista.PageCount.ToString();
+            CargarGrilla();
         }
     }
 }

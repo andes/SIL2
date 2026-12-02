@@ -1,45 +1,55 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="CondicionUsoList.aspx.cs" Inherits="WebLab.CondicionUsoList" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="CondicionUsoList.aspx.cs" Inherits="WebLab.CondicionUsoList"  MasterPageFile="~/Site1.Master" %>
 
-<!DOCTYPE html>
-<html>
-<head runat="server">
-    <title>Condiciones de Uso</title>
+<asp:Content ID="content1" ContentPlaceHolderID="head" runat="server">
+     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"/>
+   
 
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script type="text/javascript" src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+</asp:Content>
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
-
-
-</head>
-<body>
-    <form id="form1" runat="server">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-8 col-md-offset-2" style="margin-top: 20px;">
-                    <h4>Condiciones de Uso - Sistema Informático de Laboratorios</h4>
+<asp:Content ID="content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server"> 
+        
+                <div  align="left" style="width: 600px" class="form-inline">
+                   
                     <div class="panel panel-default">
                         <div class="panel-heading">
-                            <h5><strong> <asp:Label ID="lblTitulo" runat="server" Text="Mis aceptaciones"></asp:Label> </strong></h5>
+                            <h3 class="panel-title"> <asp:Label ID="lblTitulo" runat="server" Text="Mis aceptaciones"></asp:Label> </h3>
                         </div>
                         <div class="panel panel-body">
+
+                            <asp:Label ID="CurrentPageLabel"
+                                ForeColor="Blue"
+                                runat="server" />
+
                             <asp:GridView ID="gvLista" runat="server"
                                 AutoGenerateColumns="False"
                                 CssClass="table table-bordered bs-table"
                                 DataKeyNames="idLogAcceso" Width="98%" CellPadding="0"
-                                ForeColor="#666666" PageSize="1"
-                                EmptyDataText="" BorderColor="#3A93D2"
-                                BorderStyle="Solid" BorderWidth="1px" GridLines="Horizontal">
-                                <RowStyle BackColor="#F7F6F3" ForeColor="#333333" Font-Names="Arial" Font-Size="8pt" />
-                                <Columns>
+                                ForeColor="#666666"  BorderColor="#3A93D2"
+                                BorderStyle="Solid" BorderWidth="1px" GridLines="Horizontal"
+                                onpageindexchanging="gvLista_PageIndexChanging" PageSize="10" AllowPaging="True">
+                                 <RowStyle BackColor="White" />
+                               <Columns>
                                     <asp:BoundField DataField="fecha" HeaderText="Fecha de Aceptacion">
-                                        <ItemStyle Width="5%" HorizontalAlign="Center" />
+                                        <ItemStyle Width="15" HorizontalAlign="Center" />
                                     </asp:BoundField>
                                     <asp:BoundField DataField="version" HeaderText="Versión">
-                                        <ItemStyle Width="25%" HorizontalAlign="Center" />
+                                        <ItemStyle Width="15" HorizontalAlign="Center" />
                                     </asp:BoundField>
                                 </Columns>
+                                <PagerSettings Mode="NumericFirstLast" PageButtonCount="20" Position="Top" />
+            <FooterStyle BackColor="#5D7B9D" Font-Bold="True" ForeColor="White" />
+            <PagerStyle BackColor="#E6E6E6" ForeColor="Black" HorizontalAlign="Right"  
+			BorderColor="White" VerticalAlign="Top" CssClass="GridPager"/>
+			
+			
+			
+            <SelectedRowStyle BackColor="#E2DED6" Font-Bold="True" ForeColor="#333333" />
+            <HeaderStyle BackColor="#3A93D2" Font-Bold="False" ForeColor="White" 
+                />
+            <EditRowStyle BackColor="#999999" />
+            <AlternatingRowStyle BackColor="White" ForeColor="#284775" />
                             </asp:GridView>
                         </div>
                     </div>
@@ -48,12 +58,9 @@
 
 
                 </div>
-            </div>
-        </div>
+            
         <div>
             <asp:HyperLink ID="hlRegresar" runat="server" CssClass="myLink" Visible="false">Regresar</asp:HyperLink>
         </div>
-
-    </form>
-</body>
-</html>
+    </asp:Content>
+   

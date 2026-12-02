@@ -318,7 +318,7 @@ document.onkeydown=checkKeyCode;
                     <asp:HyperLink
                         ID="lnkMisAceptaciones"
                         runat="server"
-                        NavigateUrl="~/CondicionUso.aspx?Tipo=historial">
+                        NavigateUrl="~/CondicionUsoList.aspx">
                         <span class="glyphicon glyphicon-time"></span>
                         Mis aceptaciones
                     </asp:HyperLink>
