@@ -20,10 +20,9 @@ namespace WebLab
                 {
                     CargarListas();
                 }
-                else
-                    Response.Redirect(Page.ResolveUrl("~/FinSesion.aspx"), false);
-
             }
+            else
+                Response.Redirect(Page.ResolveUrl("~/FinSesion.aspx"), false);
         }
 
        
