@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using System.Drawing;
 using System.Linq;
 using System.Web;
 using System.Web.UI;
@@ -26,6 +27,7 @@ namespace WebLab
         }
 
        
+       
         private void CargarGrilla()
         {
             string m_strSQL = " Select idLogAcceso, fecha, version  from vta_LAB_HistoricoCondicionUso where idUsuario = " + int.Parse(Session["idUsuario"].ToString()) + " order by fecha desc ";
@@ -39,7 +41,21 @@ namespace WebLab
             gvLista.DataSource = Ds.Tables[0];
             gvLista.DataBind();
 
+            //// Texto de las condiciones de uso
+            m_strSQL = "Select idCondicionUso, texto FROM LAB_CondicionUso order by idCondicionUso desc";
+            Ds = new DataSet();
+            adapter = new SqlDataAdapter();
+            adapter.SelectCommand = new SqlCommand(m_strSQL, conn);
+            adapter.Fill(Ds);
 
+            Dictionary<int, string> condicionesUso = new Dictionary<int, string>();
+            foreach (DataRow row in Ds.Tables[0].Rows)
+            {
+                condicionesUso.Add(
+                    int.Parse(row["idCondicionUso"].ToString()),
+                    row["texto"].ToString()
+                );
+            }
         }
 
         protected void gvLista_PageIndexChanging(object sender, GridViewPageEventArgs e)
@@ -48,6 +64,23 @@ namespace WebLab
             int currentPage = gvLista.PageIndex + 1;
             CurrentPageLabel.Text = "Página " + currentPage.ToString() + " de " + gvLista.PageCount.ToString();
             CargarGrilla();
+        }
+
+       
+
+        protected void gvLista_RowDataBound(object sender, GridViewRowEventArgs e)
+        {
+            if (e.Row.RowType == DataControlRowType.DataRow)
+            {
+                Label lbl = new Label();
+                lbl.Text = "Ver";
+                lbl.ForeColor = Color.Green;
+                lbl.ToolTip = "Haga clic aquí para ver más datos.";
+                lbl.Attributes.Add("onclick", "AntecedenteAnalisisView(1, 2, 800, 420); return false;");
+                lbl.Style.Add("cursor", "pointer");
+
+                e.Row.Cells[0].Controls.Add(lbl);
+            }
         }
     }
 }

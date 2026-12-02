@@ -28,6 +28,7 @@
                                 DataKeyNames="idLogAcceso" Width="98%" CellPadding="0"
                                 ForeColor="#666666"  BorderColor="#3A93D2"
                                 BorderStyle="Solid" BorderWidth="1px" GridLines="Horizontal"
+                                  OnRowDataBound="gvLista_RowDataBound"
                                 onpageindexchanging="gvLista_PageIndexChanging" PageSize="10" AllowPaging="True">
                                  <RowStyle BackColor="White" />
                                <Columns>
