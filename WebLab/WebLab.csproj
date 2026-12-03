@@ -5031,28 +5031,16 @@
       <DependentUpon>HTrabajoProtocolo5.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Informes\HojasdeTrabajo\HTrabajoProtocolo51.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="Informes\HojasdeTrabajo\HTrabajoProtocolo5Horizontal.cs">
-      <SubType>Component</SubType>
-    </Compile>
     <Compile Include="Informes\HojasdeTrabajo\HTrabajoProtocolo5Horizontal1.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>HTrabajoProtocolo5Horizontal.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Informes\HojasdeTrabajo\HTrabajoProtocolo5Microbiologia.cs">
-      <SubType>Component</SubType>
-    </Compile>
     <Compile Include="Informes\HojasdeTrabajo\HTrabajoProtocolo5Microbiologia1.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>HTrabajoProtocolo5Microbiologia.rpt</DependentUpon>
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="Informes\HojasdeTrabajo\HTrabajoProtocolo5MicrobiologiaHorizontal.cs">
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Informes\HojasdeTrabajo\HTrabajoProtocolo5MicrobiologiaHorizontal1.cs">
