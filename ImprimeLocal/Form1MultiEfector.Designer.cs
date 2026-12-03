@@ -82,6 +82,12 @@
             this.label22 = new System.Windows.Forms.Label();
             this.label23 = new System.Windows.Forms.Label();
             this.nmFontSizeCB = new System.Windows.Forms.NumericUpDown();
+            this.tabControl2 = new System.Windows.Forms.TabControl();
+            this.tabPage5 = new System.Windows.Forms.TabPage();
+            this.tabPage6 = new System.Windows.Forms.TabPage();
+            this.comboBoxFuente = new System.Windows.Forms.ComboBox();
+            this.label24 = new System.Windows.Forms.Label();
+            this.btGuardarPropiedades = new System.Windows.Forms.Button();
             this.tabControl1.SuspendLayout();
             this.Protocolos.SuspendLayout();
             this.tabPage2.SuspendLayout();
@@ -94,6 +100,9 @@
             this.tabPage4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nmMargenDerecho)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nmFontSizeCB)).BeginInit();
+            this.tabControl2.SuspendLayout();
+            this.tabPage5.SuspendLayout();
+            this.tabPage6.SuspendLayout();
             this.SuspendLayout();
             // 
             // timer1
@@ -581,7 +590,7 @@
             this.chkModoAutomatico.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chkModoAutomatico.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chkModoAutomatico.ForeColor = System.Drawing.Color.Red;
-            this.chkModoAutomatico.Location = new System.Drawing.Point(210, 62);
+            this.chkModoAutomatico.Location = new System.Drawing.Point(198, 43);
             this.chkModoAutomatico.Name = "chkModoAutomatico";
             this.chkModoAutomatico.Size = new System.Drawing.Size(148, 24);
             this.chkModoAutomatico.TabIndex = 26;
@@ -616,7 +625,7 @@
             this.label18.Name = "label18";
             this.label18.Size = new System.Drawing.Size(175, 18);
             this.label18.TabIndex = 32;
-            this.label18.Text = "Version Agosto-2026 MultiEfector";
+            this.label18.Text = "Version Nov-2026 MultiEfector";
             // 
             // lblIdEfector
             // 
@@ -630,11 +639,11 @@
             // 
             // txtmensajes
             // 
-            this.txtmensajes.Location = new System.Drawing.Point(7, 123);
+            this.txtmensajes.Location = new System.Drawing.Point(5, 17);
             this.txtmensajes.Margin = new System.Windows.Forms.Padding(2);
             this.txtmensajes.Multiline = true;
             this.txtmensajes.Name = "txtmensajes";
-            this.txtmensajes.Size = new System.Drawing.Size(351, 163);
+            this.txtmensajes.Size = new System.Drawing.Size(323, 164);
             this.txtmensajes.TabIndex = 34;
             // 
             // label21
@@ -650,7 +659,7 @@
             // 
             // nmMargenDerecho
             // 
-            this.nmMargenDerecho.Location = new System.Drawing.Point(137, 63);
+            this.nmMargenDerecho.Location = new System.Drawing.Point(156, 6);
             this.nmMargenDerecho.Name = "nmMargenDerecho";
             this.nmMargenDerecho.Size = new System.Drawing.Size(62, 20);
             this.nmMargenDerecho.TabIndex = 36;
@@ -659,7 +668,7 @@
             // label22
             // 
             this.label22.AutoSize = true;
-            this.label22.Location = new System.Drawing.Point(14, 66);
+            this.label22.Location = new System.Drawing.Point(33, 9);
             this.label22.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label22.Name = "label22";
             this.label22.Size = new System.Drawing.Size(118, 13);
@@ -669,7 +678,7 @@
             // label23
             // 
             this.label23.AutoSize = true;
-            this.label23.Location = new System.Drawing.Point(15, 89);
+            this.label23.Location = new System.Drawing.Point(34, 32);
             this.label23.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label23.Name = "label23";
             this.label23.Size = new System.Drawing.Size(121, 13);
@@ -678,7 +687,7 @@
             // 
             // nmFontSizeCB
             // 
-            this.nmFontSizeCB.Location = new System.Drawing.Point(137, 89);
+            this.nmFontSizeCB.Location = new System.Drawing.Point(156, 32);
             this.nmFontSizeCB.Name = "nmFontSizeCB";
             this.nmFontSizeCB.Size = new System.Drawing.Size(62, 20);
             this.nmFontSizeCB.TabIndex = 38;
@@ -689,18 +698,83 @@
             0});
             this.nmFontSizeCB.ValueChanged += new System.EventHandler(this.nmFontSizeCB_ValueChanged);
             // 
+            // tabControl2
+            // 
+            this.tabControl2.Controls.Add(this.tabPage5);
+            this.tabControl2.Controls.Add(this.tabPage6);
+            this.tabControl2.Location = new System.Drawing.Point(12, 73);
+            this.tabControl2.Name = "tabControl2";
+            this.tabControl2.SelectedIndex = 0;
+            this.tabControl2.Size = new System.Drawing.Size(347, 212);
+            this.tabControl2.TabIndex = 40;
+            // 
+            // tabPage5
+            // 
+            this.tabPage5.Controls.Add(this.txtmensajes);
+            this.tabPage5.Location = new System.Drawing.Point(4, 22);
+            this.tabPage5.Name = "tabPage5";
+            this.tabPage5.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPage5.Size = new System.Drawing.Size(339, 186);
+            this.tabPage5.TabIndex = 0;
+            this.tabPage5.Text = "Log";
+            this.tabPage5.UseVisualStyleBackColor = true;
+            // 
+            // tabPage6
+            // 
+            this.tabPage6.Controls.Add(this.btGuardarPropiedades);
+            this.tabPage6.Controls.Add(this.label24);
+            this.tabPage6.Controls.Add(this.comboBoxFuente);
+            this.tabPage6.Controls.Add(this.nmMargenDerecho);
+            this.tabPage6.Controls.Add(this.label23);
+            this.tabPage6.Controls.Add(this.label22);
+            this.tabPage6.Controls.Add(this.nmFontSizeCB);
+            this.tabPage6.Location = new System.Drawing.Point(4, 22);
+            this.tabPage6.Name = "tabPage6";
+            this.tabPage6.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPage6.Size = new System.Drawing.Size(339, 186);
+            this.tabPage6.TabIndex = 1;
+            this.tabPage6.Text = "Propiedades";
+            this.tabPage6.UseVisualStyleBackColor = true;
+            // 
+            // comboBoxFuente
+            // 
+            this.comboBoxFuente.FormattingEnabled = true;
+            this.comboBoxFuente.Items.AddRange(new object[] {
+            "CCode39",
+            "Code128"});
+            this.comboBoxFuente.Location = new System.Drawing.Point(156, 70);
+            this.comboBoxFuente.Name = "comboBoxFuente";
+            this.comboBoxFuente.Size = new System.Drawing.Size(107, 21);
+            this.comboBoxFuente.TabIndex = 40;
+            // 
+            // label24
+            // 
+            this.label24.AutoSize = true;
+            this.label24.Location = new System.Drawing.Point(30, 73);
+            this.label24.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label24.Name = "label24";
+            this.label24.Size = new System.Drawing.Size(115, 13);
+            this.label24.TabIndex = 41;
+            this.label24.Text = "Fuente Codigo Barras: ";
+            // 
+            // btGuardarPropiedades
+            // 
+            this.btGuardarPropiedades.Location = new System.Drawing.Point(142, 114);
+            this.btGuardarPropiedades.Name = "btGuardarPropiedades";
+            this.btGuardarPropiedades.Size = new System.Drawing.Size(75, 23);
+            this.btGuardarPropiedades.TabIndex = 42;
+            this.btGuardarPropiedades.Text = "Guardar";
+            this.btGuardarPropiedades.UseVisualStyleBackColor = true;
+            this.btGuardarPropiedades.Click += new System.EventHandler(this.btGuardarPropiedades_Click);
+            // 
             // Form1MultiEfector
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.SkyBlue;
-            this.ClientSize = new System.Drawing.Size(370, 341);
-            this.Controls.Add(this.label23);
-            this.Controls.Add(this.nmFontSizeCB);
-            this.Controls.Add(this.label22);
-            this.Controls.Add(this.nmMargenDerecho);
+            this.ClientSize = new System.Drawing.Size(371, 348);
+            this.Controls.Add(this.tabControl2);
             this.Controls.Add(this.label21);
-            this.Controls.Add(this.txtmensajes);
             this.Controls.Add(this.lblIdEfector);
             this.Controls.Add(this.label18);
             this.Controls.Add(this.label11);
@@ -729,6 +803,11 @@
             this.tabPage4.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.nmMargenDerecho)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nmFontSizeCB)).EndInit();
+            this.tabControl2.ResumeLayout(false);
+            this.tabPage5.ResumeLayout(false);
+            this.tabPage5.PerformLayout();
+            this.tabPage6.ResumeLayout(false);
+            this.tabPage6.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -788,6 +867,12 @@
         private System.Windows.Forms.Label label22;
         private System.Windows.Forms.Label label23;
         private System.Windows.Forms.NumericUpDown nmFontSizeCB;
+        private System.Windows.Forms.TabControl tabControl2;
+        private System.Windows.Forms.TabPage tabPage5;
+        private System.Windows.Forms.TabPage tabPage6;
+        private System.Windows.Forms.Button btGuardarPropiedades;
+        private System.Windows.Forms.Label label24;
+        private System.Windows.Forms.ComboBox comboBoxFuente;
     }
 }
 
