@@ -566,9 +566,9 @@ namespace WebLab.Derivaciones
         #region Guardar
         protected void btnGuardar_Click(object sender, EventArgs e)
         {
-            if (Page.IsValid && IsTokenValid())
+            if (Session["idUsuario"] != null)
             {
-                if (Session["idUsuario"] != null)
+                if (Page.IsValid && IsTokenValid())
                 {
                     //Se verifica que se hayan realizados cambios
                     //if (hdnDatosModificados.Value == "false")
@@ -576,46 +576,48 @@ namespace WebLab.Derivaciones
                     //   ScriptManager.RegisterStartupScript(this, GetType(), "noHuboCambios", "alert('No hay cambios para guardar');", true);
                     //}
                     //else
-                    
-                        int idUsuario = int.Parse(Session["idUsuario"].ToString());
-                        Usuario oUser = new Usuario();
-                        oUser = (Usuario)oUser.Get(typeof(Usuario), idUsuario);
-                        LoteDerivacion lote = new LoteDerivacion();
 
-                        if (Request["Tipo"] == "Alta")
+                    int idUsuario = int.Parse(Session["idUsuario"].ToString());
+                    Usuario oUser = new Usuario();
+                    oUser = (Usuario)oUser.Get(typeof(Usuario), idUsuario);
+                    LoteDerivacion lote = new LoteDerivacion();
+
+                    if (Request["Tipo"] == "Alta")
+                    {
+                        lote = GenerarLote(oUser.IdUsuario);
+                        //Guardar(lote); 
+
+                        //if (Request["Tipo"] == "Modifica")
+                        //    lote.GrabarAuditoriaLoteDerivacion("Modifica", idUsuario);//Se guarda auditoria de modificacion de lote
+
+                        //CargarGrilla();
+                        //limpiarForm();
+                    }
+                    else
+                    {
+                        //if (Request["Tipo"] == "Alta")
+                        //{    //Genera Lote y cambia determinaciones
+                        //    lote = GenerarLote(oUser.IdUsuario);
+                        //}
+                        //else
                         {
-                            lote = GenerarLote(oUser.IdUsuario);
-                            //Guardar(lote); 
-
-                            //if (Request["Tipo"] == "Modifica")
-                            //    lote.GrabarAuditoriaLoteDerivacion("Modifica", idUsuario);//Se guarda auditoria de modificacion de lote
-
-                            //CargarGrilla();
-                            //limpiarForm();
-                        }
-                        else
-                        {
-                            //if (Request["Tipo"] == "Alta")
-                            //{    //Genera Lote y cambia determinaciones
-                            //    lote = GenerarLote(oUser.IdUsuario);
-                            //}
-                            //else
+                            if (Request["Tipo"] == "Modifica")
                             {
-                                if (Request["Tipo"] == "Modifica")
-                                {
-                                    lote = (LoteDerivacion)lote.Get(typeof(LoteDerivacion), "IdLoteDerivacion", Request["idLote"]);
-                                    lote.GrabarAuditoriaLoteDerivacion("Modifica", idUsuario);//Se guarda auditoria de modificacion de lote
-                                }
+                                lote = (LoteDerivacion)lote.Get(typeof(LoteDerivacion), "IdLoteDerivacion", Request["idLote"]);
+                                lote.GrabarAuditoriaLoteDerivacion("Modifica", idUsuario);//Se guarda auditoria de modificacion de lote
                             }
                         }
-                            Guardar(lote);
-                            Response.Redirect("NuevoLote.aspx?Lote=" + lote.IdLoteDerivacion + "&Tipo=" + (Request["Tipo"]).ToString(), false);
-                        
                     }
+                    Guardar(lote);
+                    Response.Redirect("NuevoLote.aspx?Lote=" + lote.IdLoteDerivacion + "&Tipo=" + (Request["Tipo"]).ToString(), false);
 
                 }
-                else
-                    Response.Redirect("../FinSesion.aspx", false);
+
+            }
+            else
+            {
+                Response.Redirect("../FinSesion.aspx", false);
+            }
             
             
         }
@@ -1101,31 +1103,31 @@ namespace WebLab.Derivaciones
 
         /// 27.10.2026 pasamos las funciones js a aspx.cs
 
-        protected void CheckBox1_CheckedChanged(object sender, EventArgs e)
-        {
-            if (Request["Tipo"] == "Modifica")
-            {
-                CheckBox chkStatus = (CheckBox)sender;
-                if (!chkStatus.Checked) 
-                {
-                    GridViewRow row = (GridViewRow)chkStatus.NamingContainer;
-                    int estado = Convert.ToInt32(((Label)(row.Cells[row.RowIndex].FindControl("lbl_estado"))).Text);
-                    if(estado  == 4)
-                    {
-                        string script = "  alert('Al desmarcar la determinacion se excluirá del lote.') ";
+        //protected void CheckBox1_CheckedChanged(object sender, EventArgs e)
+        //{
+        //    if (Request["Tipo"] == "Modifica")
+        //    {
+        //        CheckBox chkStatus = (CheckBox)sender;
+        //        if (!chkStatus.Checked) 
+        //        {
+        //            GridViewRow row = (GridViewRow)chkStatus.NamingContainer;
+        //            int estado = Convert.ToInt32(((Label)(row.Cells[row.RowIndex].FindControl("lbl_estado"))).Text);
+        //            if(estado  == 4)
+        //            {
+        //                string script = "  alert('Al desmarcar la determinacion se excluirá del lote.') ";
 
-                        ScriptManager.RegisterStartupScript(
-                            this,
-                            this.GetType(),
-                            "aviso",
-                            script,
-                            true);
-                    }
-                }
+        //                ScriptManager.RegisterStartupScript(
+        //                    this,
+        //                    this.GetType(),
+        //                    "aviso",
+        //                    script,
+        //                    true);
+        //            }
+        //        }
                    
-            }
+        //    }
            
-        }
+        //}
 
         #region Validaciones
         
