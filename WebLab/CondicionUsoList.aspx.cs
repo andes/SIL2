@@ -72,15 +72,19 @@ namespace WebLab
         {
             if (e.Row.RowType == DataControlRowType.DataRow)
             {
-                Label lbl = new Label();
-                lbl.Text = "Ver";
+                LinkButton lbl = (LinkButton) e.Row.Cells[1].Controls[1];
                 lbl.ForeColor = Color.Green;
                 lbl.ToolTip = "Haga clic aquí para ver más datos.";
-                lbl.Attributes.Add("onclick", "AntecedenteAnalisisView(1, 2, 800, 420); return false;");
+                lbl.Attributes.Add("onclick", "CondicionUsoVersion(1, 2, 800, 420); return false;");
                 lbl.Style.Add("cursor", "pointer");
 
-                e.Row.Cells[0].Controls.Add(lbl);
+                e.Row.Cells[1].Controls.Add(lbl);
             }
+        }
+
+        protected void lnkTexto_Command(object sender, CommandEventArgs e)
+        {
+
         }
     }
 }

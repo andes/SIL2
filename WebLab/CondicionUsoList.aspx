@@ -32,13 +32,20 @@
                                 onpageindexchanging="gvLista_PageIndexChanging" PageSize="10" AllowPaging="True">
                                  <RowStyle BackColor="White" />
                                <Columns>
-                                    <asp:BoundField DataField="fecha" HeaderText="Fecha de Aceptacion">
+                                    <asp:TemplateField  HeaderText="Fecha de Aceptacion">
                                         <ItemStyle Width="15" HorizontalAlign="Center" />
-                                    </asp:BoundField>
-                                    <asp:BoundField DataField="version" HeaderText="Versión">
-                                        <ItemStyle Width="15" HorizontalAlign="Center" />
-                                    </asp:BoundField>
-                                </Columns>
+                                        <ItemTemplate> <%# Eval("fecha") %></ItemTemplate>
+                                    </asp:TemplateField>
+
+                                   <asp:TemplateField HeaderText="Versión">
+                                       <ItemStyle Width="15" HorizontalAlign="Center" />
+
+                                       <ItemTemplate>
+                                           <asp:LinkButton ID="lnkVer" runat="server" Text='<%# Eval("version") %>'
+                                               Width="20px" CommandArgument='<%# Eval("version") %> '></asp:LinkButton>
+                                       </ItemTemplate>
+                                   </asp:TemplateField>
+                               </Columns>
                                 <PagerSettings Mode="NumericFirstLast" PageButtonCount="20" Position="Top" />
             <FooterStyle BackColor="#5D7B9D" Font-Bold="True" ForeColor="White" />
             <PagerStyle BackColor="#E6E6E6" ForeColor="Black" HorizontalAlign="Right"  
