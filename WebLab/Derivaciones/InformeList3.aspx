@@ -350,7 +350,7 @@
                                         <ItemTemplate>
                                             <asp:CheckBox ID="CheckBox1" runat="server" EnableViewState="true" 
                                                 Enabled='<%# HabilitarCheck(Convert.ToInt32(Eval("estado")), Convert.ToInt32(Eval("idLote"))) %> ' 
-                                                OnCheckedChanged="CheckBox1_CheckedChanged" AutoPostBack="true"
+                                                
                                                 Checked='<%# HacerCheck(Convert.ToInt32(Eval("estado")))%> '/>
                                         </ItemTemplate>
                                         <ItemStyle Width="5%" 
