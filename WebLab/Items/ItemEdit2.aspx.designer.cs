@@ -771,13 +771,13 @@ namespace WebLab.Items
         protected global::Anthem.RegularExpressionValidator RegularExpressionValidator2;
 
         /// <summary>
-        /// txtObservaciones control.
+        /// hfHtml control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtObservaciones;
+        protected global::System.Web.UI.WebControls.HiddenField hfHtml;
 
         /// <summary>
         /// cvObservaciones control.
@@ -888,6 +888,15 @@ namespace WebLab.Items
         protected global::Anthem.Label lblMensaje3;
 
         /// <summary>
+        /// pnlVRReplicar control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::Anthem.Panel pnlVRReplicar;
+
+        /// <summary>
         /// btnAplicarEfectores control.
         /// </summary>
         /// <remarks>
@@ -913,6 +922,15 @@ namespace WebLab.Items
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Anthem.Label lblMensaje2;
+
+        /// <summary>
+        /// pnlVRNPReplicar control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::Anthem.Panel pnlVRNPReplicar;
 
         /// <summary>
         /// btnAplicarEfectoresNP control.
