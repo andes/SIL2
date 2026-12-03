@@ -2075,6 +2075,9 @@
     <Content Include="ckeditor\styles.js" />
     <Content Include="ckeditor\vendor\promise.js" />
     <Content Include="comparaString.aspx" />
+    <Content Include="CondicionUso.aspx" />
+    <Content Include="CondicionUsoList.aspx" />
+    <Content Include="CondicionUsoVersion.aspx" />
     <Content Include="Conservaciones\ConservacionEdit.aspx" />
     <Content Include="Conservaciones\ConservacionList.aspx" />
     <Content Include="Consulta\HistoriaClinicaFiltro.aspx" />
@@ -4571,6 +4574,27 @@
     </Compile>
     <Compile Include="comparaString.aspx.designer.cs">
       <DependentUpon>comparaString.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CondicionUso.aspx.cs">
+      <DependentUpon>CondicionUso.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CondicionUso.aspx.designer.cs">
+      <DependentUpon>CondicionUso.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CondicionUsoList.aspx.cs">
+      <DependentUpon>CondicionUsoList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CondicionUsoList.aspx.designer.cs">
+      <DependentUpon>CondicionUsoList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CondicionUsoVersion.aspx.cs">
+      <DependentUpon>CondicionUsoVersion.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CondicionUsoVersion.aspx.designer.cs">
+      <DependentUpon>CondicionUsoVersion.aspx</DependentUpon>
     </Compile>
     <Compile Include="Conservaciones\ConservacionEdit.aspx.cs">
       <DependentUpon>ConservacionEdit.aspx</DependentUpon>
