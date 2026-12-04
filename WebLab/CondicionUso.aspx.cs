@@ -29,6 +29,7 @@ namespace WebLab
                 cbAceptaTerminos.Visible = false;
                 btnAceptarTerminosCondiciones.Visible = false;
                 hlRegresar.Visible = true;
+                hlRegresar.NavigateUrl = "~/Principal.aspx";
                 pnlMiAceptacion.Visible = true;
 
             }
@@ -69,10 +70,9 @@ namespace WebLab
             {
                 litCondicionesUso.Text = Ds.Tables[0].Rows[0]["texto"].ToString();
                 if (Request["Tipo"] == "alta")
-                {
                     HFIdCondicion.Value = Ds.Tables[0].Rows[0]["idCondicionUso"].ToString();
-                } else if (Request["Tipo"] == "consulta") {
-                    lblVersion.Text = Ds.Tables[0].Rows[0]["version"].ToString();
+                 else if (Request["Tipo"] == "consulta") {
+                    lblVersion.Text = Ds.Tables[0].Rows[0]["version"].ToString().Replace(",", ".");
                     lblFechaAceptacion.Text = DateTime.Parse(Ds.Tables[0].Rows[0]["fecha"].ToString()).ToShortDateString();
                 }
             }

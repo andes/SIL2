@@ -1,21 +1,24 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="CondicionUsoList.aspx.cs" Inherits="WebLab.CondicionUsoList" MasterPageFile="~/Site1.Master" %>
 
 <asp:Content ID="content1" ContentPlaceHolderID="head" runat="server">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" />
+    <%--<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" />
     <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
     <link href="../script/Resources/jquery-ui-1.8.20.css" rel="stylesheet" type="text/css" />
 
     <script src="../script/jquery-1.9.1.js" type="text/javascript"></script>
     <script src="../script/Resources/jQuery-ui-1.8.18.min.js" type="text/javascript"></script>
-    <script type="text/javascript" src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>--%>
 
+     <script type="text/javascript" src="../script/jquery.min.js"></script> 
+  <script type="text/javascript" src="../script/jquery-ui.min.js"></script> 
+  <link href="../script/Resources/jquery-ui-1.8.20.css" rel="stylesheet"  type="text/css" />
     <script type="text/javascript">
 
 
         function CondicionUsoVersion(IdCondicionUso) {
            
-            $('<iframe src="CondicionUsoVersion.aspx?IdCondicionUso=' + IdCondicionUso + '" />').dialog({
-                title: 'Version',
+            $('<iframe src="CondicionUsoView.aspx?IdCondicionUso=' + IdCondicionUso + '" />').dialog({
+                title: 'Condiciones de uso',
                 autoOpen: true,
                 width: 800,
                 height: 420,

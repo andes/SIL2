@@ -2034,7 +2034,7 @@
     <Content Include="comparaString.aspx" />
     <Content Include="CondicionUso.aspx" />
     <Content Include="CondicionUsoList.aspx" />
-    <Content Include="CondicionUsoVersion.aspx" />
+    <Content Include="CondicionUsoView.aspx" />
     <Content Include="Conservaciones\ConservacionEdit.aspx" />
     <Content Include="Conservaciones\ConservacionList.aspx" />
     <Content Include="Consulta\HistoriaClinicaFiltro.aspx" />
@@ -4545,12 +4545,12 @@
     <Compile Include="CondicionUsoList.aspx.designer.cs">
       <DependentUpon>CondicionUsoList.aspx</DependentUpon>
     </Compile>
-    <Compile Include="CondicionUsoVersion.aspx.cs">
-      <DependentUpon>CondicionUsoVersion.aspx</DependentUpon>
+    <Compile Include="CondicionUsoView.aspx.cs">
+      <DependentUpon>CondicionUsoView.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="CondicionUsoVersion.aspx.designer.cs">
-      <DependentUpon>CondicionUsoVersion.aspx</DependentUpon>
+    <Compile Include="CondicionUsoView.aspx.designer.cs">
+      <DependentUpon>CondicionUsoView.aspx</DependentUpon>
     </Compile>
     <Compile Include="Conservaciones\ConservacionEdit.aspx.cs">
       <DependentUpon>ConservacionEdit.aspx</DependentUpon>

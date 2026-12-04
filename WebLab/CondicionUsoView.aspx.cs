@@ -43,7 +43,7 @@ namespace WebLab
                 if (Ds.Tables[0].Rows.Count > 0)
                 {
                     litCondicionesUso.Text = Ds.Tables[0].Rows[0]["texto"].ToString();
-                    lblVersion.Text = Ds.Tables[0].Rows[0]["version"].ToString();
+                    lblVersion.Text = Ds.Tables[0].Rows[0]["version"].ToString().Replace(",", ".");
                 }
             }
             

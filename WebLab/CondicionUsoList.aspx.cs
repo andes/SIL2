@@ -67,9 +67,5 @@ namespace WebLab
             }
         }
 
-        protected void lnkTexto_Command(object sender, CommandEventArgs e)
-        {
-
-        }
     }
 }
