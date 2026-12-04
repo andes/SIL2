@@ -34,7 +34,7 @@ namespace WebLab.Derivaciones
                     lblTitulo.Text = "Nro. Lote " + oLote.IdLoteDerivacion.ToString();
                     if (oLote.Baja)
                     {
-                        estatus.Text = "El caso ha sido anulado. Ver auditoria";
+                        estatus.Text = "El lote ha sido anulado. Ver auditoria";
                         estatus.Visible = true;
                         btnGuardar.Text = "Recuperar";
                         btnGuardar.Visible = false;
@@ -142,7 +142,7 @@ namespace WebLab.Derivaciones
             if (Page.IsValid && IsTokenValid())
             {
                 Eliminar();
-                estatus.Text = "El caso ha sido anulado";
+                estatus.Text = "El lote ha sido anulado";
             }
         }
 

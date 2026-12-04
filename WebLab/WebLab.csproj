@@ -5056,16 +5056,6 @@
     <Compile Include="Informes\PacientesList.aspx.designer.cs">
       <DependentUpon>PacientesList.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Informes\ResultadoMicrobiologiaA5.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>ResultadoMicrobiologiaA5.rpt</DependentUpon>
-    </Compile>
-    <Compile Include="Informes\ResultadoMicrobiologiaNoPacientes.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>ResultadoMicrobiologiaNoPacientes.rpt</DependentUpon>
-    </Compile>
     <Compile Include="Informes\Resultado.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
