@@ -571,6 +571,7 @@ namespace WebLab.Protocolos
                 txtSala.Text = oRegistro.Sala.ToString();
                 txtCama.Text = oRegistro.Cama;
                 ddlOrigen.SelectedValue = oRegistro.IdOrigen.IdOrigen.ToString();
+                ddlSectorServicio.Items.Insert(0, new ListItem(oRegistro.IdSector.Nombre, oRegistro.IdSector.IdSectorServicio.ToString())); //4.12.2026 debe mantener el mismo servicio del origen.
                 ddlSectorServicio.SelectedValue = oRegistro.IdSector.IdSectorServicio.ToString();
                 ddlPrioridad.SelectedValue = oRegistro.IdPrioridad.IdPrioridad.ToString();
                 if (oRegistro.IdTipoServicio.IdTipoServicio == 3) ddlMuestra.SelectedValue = oRegistro.IdMuestra.ToString();
