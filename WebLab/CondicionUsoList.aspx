@@ -1,11 +1,34 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="CondicionUsoList.aspx.cs" Inherits="WebLab.CondicionUsoList"  MasterPageFile="~/Site1.Master" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="CondicionUsoList.aspx.cs" Inherits="WebLab.CondicionUsoList" MasterPageFile="~/Site1.Master" %>
 
 <asp:Content ID="content1" ContentPlaceHolderID="head" runat="server">
-     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"/>
-   
-
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" />
     <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <link href="../script/Resources/jquery-ui-1.8.20.css" rel="stylesheet" type="text/css" />
+
+    <script src="../script/jquery-1.9.1.js" type="text/javascript"></script>
+    <script src="../script/Resources/jQuery-ui-1.8.18.min.js" type="text/javascript"></script>
     <script type="text/javascript" src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+
+    <script type="text/javascript">
+
+
+        function CondicionUsoVersion(IdCondicionUso) {
+           
+            $('<iframe src="CondicionUsoVersion.aspx?IdCondicionUso=' + IdCondicionUso + '" />').dialog({
+                title: 'Version',
+                autoOpen: true,
+                width: 800,
+                height: 420,
+                modal: true,
+                resizable: false,
+                autoResize: true,
+                overlay: {
+                    opacity: 0.5,
+                    background: "black"
+                }
+            }).width(800);
+        }
+    </script>
 </asp:Content>
 
 <asp:Content ID="content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server"> 
@@ -41,8 +64,8 @@
                                        <ItemStyle Width="15" HorizontalAlign="Center" />
 
                                        <ItemTemplate>
-                                           <asp:LinkButton ID="lnkVer" runat="server" Text='<%# Eval("version") %>'
-                                               Width="20px" CommandArgument='<%# Eval("version") %> '></asp:LinkButton>
+                                           <asp:LinkButton ID="lnkVer" runat="server" Text='<%# Eval("version").ToString().Replace(",", ".") %>'
+                                               Width="20px" CommandArgument='<%# Eval("idCondicionUso") %> '></asp:LinkButton>
                                        </ItemTemplate>
                                    </asp:TemplateField>
                                </Columns>
@@ -70,5 +93,6 @@
         <div>
             <asp:HyperLink ID="hlRegresar" runat="server" CssClass="myLink" Visible="false">Regresar</asp:HyperLink>
         </div>
+    
     </asp:Content>
    

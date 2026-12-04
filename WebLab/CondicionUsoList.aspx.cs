@@ -30,7 +30,7 @@ namespace WebLab
        
         private void CargarGrilla()
         {
-            string m_strSQL = " Select idLogAcceso, fecha, version  from vta_LAB_HistoricoCondicionUso where idUsuario = " + int.Parse(Session["idUsuario"].ToString()) + " order by fecha desc ";
+            string m_strSQL = " Select idLogAcceso, fecha, version , idCondicionUso from vta_LAB_HistoricoCondicionUso where idUsuario = " + int.Parse(Session["idUsuario"].ToString()) + " order by fecha desc ";
 
             SqlConnection conn = (SqlConnection)NHibernateHttpModule.CurrentSession.Connection; 
             DataSet Ds = new DataSet();
@@ -41,21 +41,6 @@ namespace WebLab
             gvLista.DataSource = Ds.Tables[0];
             gvLista.DataBind();
 
-            //// Texto de las condiciones de uso
-            m_strSQL = "Select idCondicionUso, texto FROM LAB_CondicionUso order by idCondicionUso desc";
-            Ds = new DataSet();
-            adapter = new SqlDataAdapter();
-            adapter.SelectCommand = new SqlCommand(m_strSQL, conn);
-            adapter.Fill(Ds);
-
-            Dictionary<int, string> condicionesUso = new Dictionary<int, string>();
-            foreach (DataRow row in Ds.Tables[0].Rows)
-            {
-                condicionesUso.Add(
-                    int.Parse(row["idCondicionUso"].ToString()),
-                    row["texto"].ToString()
-                );
-            }
         }
 
         protected void gvLista_PageIndexChanging(object sender, GridViewPageEventArgs e)
@@ -75,7 +60,7 @@ namespace WebLab
                 LinkButton lbl = (LinkButton) e.Row.Cells[1].Controls[1];
                 lbl.ForeColor = Color.Green;
                 lbl.ToolTip = "Haga clic aquí para ver más datos.";
-                lbl.Attributes.Add("onclick", "CondicionUsoVersion(1, 2, 800, 420); return false;");
+                lbl.Attributes.Add("onclick", "CondicionUsoVersion("+lbl.CommandArgument + "); return false;");
                 lbl.Style.Add("cursor", "pointer");
 
                 e.Row.Cells[1].Controls.Add(lbl);
