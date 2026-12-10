@@ -78,7 +78,7 @@ namespace WebLab.Items
             string m_strSQL = " select R.idRutina, S.nombre as servicio , R.nombre as nombre" +
                               " from Lab_Rutina R with (nolock) " +
                               " INNER JOIN Lab_TipoServicio S with (nolock) on S.idTipoServicio= R.idTipoServicio " +
-                              " where R.baja=0 and R.idEfector=" +oUser.IdEfector.IdEfector.ToString() +" and S.nombre <> 'Bromatologia' " +
+                              " where R.baja=0 and R.idEfector=" +oUser.IdEfector.IdEfector.ToString() + " and S.nombre <> 'Bromatologia' and R.peticionElectronica=0 " +
                               " order by S.idTipoServicio, R.nombre";
             DataSet Ds = new DataSet();
             //SqlConnection conn = (SqlConnection)NHibernateHttpModule.CurrentSession.Connection;

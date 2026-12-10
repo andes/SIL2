@@ -82,29 +82,28 @@ namespace WebLab
                         {
 
 
-                            if ((Request["idServicio"].ToString() == "6") && (VerificarSiTienePermisodeValidar(oUser.IdUsuario, "/CasoFiliacion/CasoResultado.aspx")))
+                            //if ((Request["idServicio"].ToString() == "6") && (VerificarSiTienePermisodeValidar(oUser.IdUsuario, "/CasoFiliacion/CasoResultado.aspx")))
+                            //{
+                            //    //HttpContext Context;
+                            //    //Context = HttpContext.Current;
+                            //    //Context.Items.Add("id", Request["idCasoFiliacion"].ToString());
+                            //    Session["idUsuarioValida"] = oUser.IdUsuario.ToString();
+                            //    //Context.Items.Add("Desde", "Valida");
+                            //    //Server.Transfer("~/CasoFiliacion/CasoResultado.aspx");
+
+                            //    Response.Redirect("~/casoFiliacion/CasoResultado3.aspx?id=" + Request["idCasoFiliacion"].ToString() + "&Desde=Valida&logIn=1");
+
+
+                            //}
+                            ///  if ((Request["idServicio"].ToString() == "3") && (VerificarSiTienePermisodeValidar(oUser.IdUsuario, "/HistoCompatibilidad/CasoResultadoHisto.aspx")))
+                             if  (VerificarSiTienePermisodeValidar(oUser.IdUsuario, "/HistoCompatibilidad/CasoResultadoHisto.aspx"))
                             {
-                                //HttpContext Context;
-                                //Context = HttpContext.Current;
-                                //Context.Items.Add("id", Request["idCasoFiliacion"].ToString());
-                                Session["idUsuarioValida"] = oUser.IdUsuario.ToString();
-                                //Context.Items.Add("Desde", "Valida");
-                                //Server.Transfer("~/CasoFiliacion/CasoResultado.aspx");
 
-                                Response.Redirect("~/casoFiliacion/CasoResultado3.aspx?id=" + Request["idCasoFiliacion"].ToString() + "&Desde=Valida&logIn=1");
-
-
-                            }
-                            if ((Request["idServicio"].ToString() == "3") && (VerificarSiTienePermisodeValidar(oUser.IdUsuario, "/CasoFiliacion/CasoResultadoHisto.aspx")))
-                            {
-                                //HttpContext Context2;
-                                //Context2 = HttpContext.Current;
-                                //Context2.Items.Add("id", Request["idCasoFiliacion"].ToString());
                                 Session["idUsuarioValida"] = oUser.IdUsuario.ToString();
                                 //Context2.Items.Add("Desde", "Valida");
                                 //Server.Transfer("~/CasoFiliacion/CasoResultadoHisto.aspx");
 
-                                Response.Redirect("~/CasoFiliacion/CasoResultadoHisto.aspx?id=" + Request["idCasoFiliacion"].ToString() + "&Desde=Valida&logIn=1", false);
+                                Response.Redirect("~/HistoCompatibilidad/CasoResultadoHisto.aspx?id=" + Request["idCasoFiliacion"].ToString() + "&Desde=Valida&logIn=1", false);
 
                             }
 
@@ -116,23 +115,16 @@ namespace WebLab
                         {
                             if (Request["idPlaca"] != null)
                             {
-                                if (Request["idServicio"].ToString() == "3") //&& (VerificarSiTienePermisodeValidar(oUser.Username, "/CasoFiliacion/CasoResultadoHisto.aspx")))
-                                {
-                                    //HttpContext Context2;
-                                    //Context2 = HttpContext.Current;
-                                    //Context2.Items.Add("id", Request["idCasoFiliacion"].ToString());
+                                if (Request["idServicio"].ToString() == "3")
+                                {                                    
                                     Session["idUsuarioValida"] = oUser.IdUsuario.ToString();
-                                    //Context2.Items.Add("Desde", "Valida");
-                                    //Server.Transfer("~/CasoFiliacion/CasoResultadoHisto.aspx");
+                                 
                                     Business.Data.Laboratorio.Placa oRegistro = new Business.Data.Laboratorio.Placa();
                                     oRegistro = (Business.Data.Laboratorio.Placa)oRegistro.Get(typeof(Business.Data.Laboratorio.Placa), int.Parse(Request["idPlaca"].ToString()));
                                     if (oRegistro.Equipo=="PromegaM")
                                         Response.Redirect("~/Placas/PlacaResultadoMixta.aspx?idPlaca=" + Request["idPlaca"].ToString() + "&Desde=Valida&logIn=1&Operacion=Valida", false);
-
                                     else
                                         Response.Redirect("~/Placas/PlacaResultado.aspx?idPlaca=" + Request["idPlaca"].ToString() + "&Desde=Valida&logIn=1&Operacion=Valida", false);
-
-
                                 }
                             }
                             else

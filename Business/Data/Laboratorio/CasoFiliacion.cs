@@ -593,7 +593,7 @@ Par.nombre + ' ' + CFP.observacionParentesco as observacionDetalle ,
 CF.metodo as metodo, CF.amplificacion as origen, CF.analisis as area, dht.idDetalleHojaTrabajo as grupo, I.descripcion as item,
 CF.marcoestudio as valorreferencia, convert(varchar(10), P.fechatomamuestra,103) as fecha, S.nombre as sector,
 case when U.firmavalidacion='' then U.apellido + ' '+ U.nombre else U.firmaValidacion end  + ' ' + convert(varchar(10), CF.fechavalida,103) as firmante, convert(varchar(10), CF.fechavalida,103) as fechaEntrega,
-M.nombre as muestra, CF.solicitante as solicitante, CF.autos as sala, DP.resultadoCar as descripcionProducto,
+isnull(M.nombre,'') as muestra, CF.solicitante as solicitante, CF.autos as sala, DP.resultadoCar as descripcionProducto,
 CF.marcoestudio as valorReferencia
 from  Lab_casofiliacion as CF
 inner join  lab_casofiliacionprotocolo CFP on CF.idcasofiliacion= CFP.idcasofiliacion
@@ -605,7 +605,7 @@ inner join sys_paciente Pac on Pac.idPaciente= P.idpaciente
 inner join lab_parentesco as Par on Par.idParentesco=CFP.idtipoParentesco
 inner join sys_efector as S on S.idefector= P.idefectorSolicitante
 inner join sys_usuario as U on U.idusuario= CF.idusuariovalida
-inner join lab_muestra as M on M.idmuestra= P.idMuestra 
+left join lab_muestra as M on M.idmuestra= P.idMuestra 
 where cf.idcasofiliacion=" + this.IdCasoFiliacion.ToString() + " and dht.idHojaTrabajo="+ idhoja.ToString()+ " order by P.idprotocolo";
 
             DataSet Ds = new DataSet();

@@ -73,7 +73,7 @@ namespace WebLab.Items
 
             txtNombre.Text = oRegistro.Nombre;
             ddlServicio.SelectedValue = oRegistro.IdTipoServicio.IdTipoServicio.ToString();
-            chkPeticionElectronica.Checked = oRegistro.PeticionElectronica;
+            //chkPeticionElectronica.Checked = oRegistro.PeticionElectronica;
 
             HabilitarDeterminaciones();
             ///Agregar a la tabla las determinaciones para mostrarlas en el gridview                             
@@ -183,7 +183,7 @@ namespace WebLab.Items
             oRegistro.IdArea = 0;
             oRegistro.IdUsuarioRegistro = oUser;
             oRegistro.FechaRegistro = DateTime.Now;
-            oRegistro.PeticionElectronica = chkPeticionElectronica.Checked;
+            oRegistro.PeticionElectronica = false;/// chkPeticionElectronica.Checked;
             oRegistro.Save();        
             GuardarDetalle(oRegistro);
             Response.Redirect("RutinaEdit.aspx", false);
