@@ -40,12 +40,12 @@ namespace WebLab
                     
                     Usuario oUser = new Usuario();
                     oUser = (Usuario)oUser.Get(typeof(Usuario), int.Parse(Session["idUsuario"].ToString()));//Session["idUsuario"].ToString());
+                    ///9.12.2026 Nuevo desplegable de usuario
                     //lblUsuario.Text = oUser.Username + " - " + oUser.Nombre + " " + oUser.Apellido + " " + oUser.IdEfector.Nombre;
-                    lblUsuario.Text = oUser.IdEfector.Nombre;
-
+                    lblEfectorConectado.Text = oUser.IdEfector.Nombre;
                     lblUsuarioConectado.Text = oUser.Username + " - " + oUser.Nombre + " " + oUser.Apellido;
-                    lblEfector.Text ="             "+ oUser.IdEfector.Nombre;
-                    lblEfector2.Text = oUser.IdEfector.Nombre;
+                    //lblEfector.Text ="             "+ oUser.IdEfector.Nombre; ///no se usa
+                    
                     CrearMenu(oUser);
 
                     if (Session["SIL"] != null )

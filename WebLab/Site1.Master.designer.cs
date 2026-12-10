@@ -51,24 +51,6 @@ namespace WebLab
         protected global::System.Web.UI.HtmlControls.HtmlImage imgAyudaLinea;
 
         /// <summary>
-        /// lblFechaHora control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblFechaHora;
-
-        /// <summary>
-        /// lblUsuario control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblUsuario;
-
-        /// <summary>
         /// lblUsuarioConectado control.
         /// </summary>
         /// <remarks>
@@ -76,15 +58,6 @@ namespace WebLab
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblUsuarioConectado;
-
-        /// <summary>
-        /// lblEfector2 control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblEfector2;
 
         /// <summary>
         /// lnkMiUltimaAceptacion control.
@@ -121,6 +94,24 @@ namespace WebLab
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HyperLink lnkCerrar;
+
+        /// <summary>
+        /// lblFechaHora control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblFechaHora;
+
+        /// <summary>
+        /// lblEfectorConectado control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblEfectorConectado;
 
         /// <summary>
         /// mnuPrincipal control.

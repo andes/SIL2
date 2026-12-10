@@ -11,7 +11,7 @@ namespace WebLab
 {
 
 
-    public partial class CondicionUsoVersion
+    public partial class CondicionUso
     {
 
         /// <summary>
@@ -24,30 +24,30 @@ namespace WebLab
         protected global::System.Web.UI.HtmlControls.HtmlForm form1;
 
         /// <summary>
-        /// HFIdCondicion control.
+        /// ucCondicionUso control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.HiddenField HFIdCondicion;
+        protected global::WebLab.CondicionUsoControl ucCondicionUso;
 
         /// <summary>
-        /// lblVersion control.
+        /// cbAceptaTerminos control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblVersion;
+        protected global::System.Web.UI.WebControls.CheckBox cbAceptaTerminos;
 
         /// <summary>
-        /// litCondicionesUso control.
+        /// btnAceptarTerminosCondiciones control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Literal litCondicionesUso;
+        protected global::System.Web.UI.WebControls.Button btnAceptarTerminosCondiciones;
     }
 }

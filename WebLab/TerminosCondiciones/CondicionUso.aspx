@@ -1,19 +1,32 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="CondicionUsoView.aspx.cs" Inherits="WebLab.CondicionUsoVersion" %>
+﻿
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="CondicionUso.aspx.cs" Inherits="WebLab.CondicionUso" %>
+<%@ Register Src="~/TerminosCondiciones/CondicionUso.ascx" TagPrefix="uc" TagName="CondicionUso" %>
+
 
 <!DOCTYPE html>
-
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html>
 <head runat="server">
-      <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"/>
-   
+    <title>Condiciones de Uso</title>
 
-  <link type="text/css"rel="stylesheet" href="../App_Themes/default/style.css" />  
-  <link type="text/css"rel="stylesheet" href="../script/jquery-ui-1.7.1.custom.css" />  
-      <link rel="stylesheet" href="../bootstrap-3.3.7-dist/css/bootstrap.min.css" />	
-  <script type="text/javascript" src="../script/jquery.min.js"></script> 
-  <script type="text/javascript" src="../script/jquery-ui.min.js"></script> 
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
 
-    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+
+    <script type="text/javascript">
+        function habilitarBotonAceptar() {
+            check = document.getElementById('<%= cbAceptaTerminos.ClientID %>');
+            btnAceptar = document.getElementById('<%= btnAceptarTerminosCondiciones.ClientID %>');
+            if (check.checked) {
+                btnAceptar.disabled = false;
+            } else {
+                btnAceptar.disabled = true;
+            }
+
+        }
+    </script>
+ 
        <style>
         body {
             background-color: #f4f6f9;
@@ -72,7 +85,13 @@
             overflow-y: auto;
             padding: 15px;
         }
-      
+       /* .condiciones-body {
+            padding: 24px;
+            max-height: 440px;
+            overflow-y: auto;
+            background-color: #ffffff;
+            line-height: 1.6;
+        }*/
 
         .condiciones-html-content h1,
         .condiciones-html-content h2,
@@ -102,31 +121,33 @@
 </head>
 <body>
     <form id="form1" runat="server">
+
         <div class="container  condiciones-wrapper">
             <div class="row">
-                <div class="col-md-8 col-md-offset-2" >
+                <div class="col-md-8 col-md-offset-2" style="margin-top: 20px;">
                     <div class="condiciones-card">
+                     
+                        <uc:CondicionUso ID="ucCondicionUso" runat="server" />
 
-                        <div class="condiciones-header">
-                            <h4 class="condiciones-titulo">Condiciones de Uso - Sistema Informático de Laboratorios</h4>
-                            <asp:HiddenField ID="HFIdCondicion" runat="server" />
-                            <span class="meta-pill">
-                                <span class="glyphicon glyphicon-tag" aria-hidden="true"></span>
-                                <strong>Versión:</strong>
-                                <asp:Label ID="lblVersion" runat="server"></asp:Label>
-                            </span>
-                        </div>
-
-
-                        <div class="condiciones-body">
-                            <asp:Literal ID="litCondicionesUso" runat="server" Mode="PassThrough" />
-                        </div>
-
-
+                        <asp:CheckBox runat="server" ID="cbAceptaTerminos"
+                            Text= " Acepto las condiciones de uso del Sistema Informático de Laboratorios"
+                            onchange="habilitarBotonAceptar();" />
+                    
+                    <div align="center" cssclass="condiciones-footer text-center">
+                        <asp:Button runat="server" Enabled="false"
+                            ID="btnAceptarTerminosCondiciones"
+                            CssClass="btn btn-success"
+                            Text="Aceptar"
+                            OnClick="btn_aceptarTerminosCondiciones_Click"
+                            UseSubmitBehavior="true"
+                            CausesValidation="false"
+                            Width="120px" />
                     </div>
+                        </div>
                 </div>
             </div>
         </div>
+
     </form>
 </body>
 </html>

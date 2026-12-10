@@ -2032,9 +2032,10 @@
     <Content Include="CasoFiliacion\proceso caso filiacion.gif" />
     <Content Include="CasoFiliacion\WebForm1.aspx" />
     <Content Include="comparaString.aspx" />
-    <Content Include="CondicionUso.aspx" />
-    <Content Include="CondicionUsoList.aspx" />
-    <Content Include="CondicionUsoView.aspx" />
+    <Content Include="TerminosCondiciones\CondicionUso.ascx" />
+    <Content Include="TerminosCondiciones\CondicionUso.aspx" />
+    <Content Include="TerminosCondiciones\CondicionUsoList.aspx" />
+    <Content Include="TerminosCondiciones\CondicionUsoView.aspx" />
     <Content Include="Conservaciones\ConservacionEdit.aspx" />
     <Content Include="Conservaciones\ConservacionList.aspx" />
     <Content Include="Consulta\HistoriaClinicaFiltro.aspx" />
@@ -2692,6 +2693,7 @@
     <Content Include="SeguimientoTestAntigenos.aspx" />
     <Content Include="Seroteca\ImportaDatos.aspx" />
     <Content Include="Services\ObrasSociales.ascx" />
+    <Content Include="TerminosCondiciones\CondicionUsoUltima.aspx" />
     <Content Include="Turnos\FeriadoEdit.ascx" />
     <Content Include="Turnos\TurnosEdit2.aspx" />
     <Content Include="Usuarios\PasswordEdit2.aspx" />
@@ -4531,25 +4533,32 @@
     <Compile Include="comparaString.aspx.designer.cs">
       <DependentUpon>comparaString.aspx</DependentUpon>
     </Compile>
-    <Compile Include="CondicionUso.aspx.cs">
+    <Compile Include="TerminosCondiciones\CondicionUso.ascx.cs">
+      <DependentUpon>CondicionUso.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TerminosCondiciones\CondicionUso.ascx.designer.cs">
+      <DependentUpon>CondicionUso.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="TerminosCondiciones\CondicionUso.aspx.cs">
       <DependentUpon>CondicionUso.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="CondicionUso.aspx.designer.cs">
+    <Compile Include="TerminosCondiciones\CondicionUso.aspx.designer.cs">
       <DependentUpon>CondicionUso.aspx</DependentUpon>
     </Compile>
-    <Compile Include="CondicionUsoList.aspx.cs">
+    <Compile Include="TerminosCondiciones\CondicionUsoList.aspx.cs">
       <DependentUpon>CondicionUsoList.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="CondicionUsoList.aspx.designer.cs">
+    <Compile Include="TerminosCondiciones\CondicionUsoList.aspx.designer.cs">
       <DependentUpon>CondicionUsoList.aspx</DependentUpon>
     </Compile>
-    <Compile Include="CondicionUsoView.aspx.cs">
+    <Compile Include="TerminosCondiciones\CondicionUsoView.aspx.cs">
       <DependentUpon>CondicionUsoView.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="CondicionUsoView.aspx.designer.cs">
+    <Compile Include="TerminosCondiciones\CondicionUsoView.aspx.designer.cs">
       <DependentUpon>CondicionUsoView.aspx</DependentUpon>
     </Compile>
     <Compile Include="Conservaciones\ConservacionEdit.aspx.cs">
@@ -6176,6 +6185,13 @@
     </Compile>
     <Compile Include="Site2.Master.designer.cs">
       <DependentUpon>Site2.Master</DependentUpon>
+    </Compile>
+    <Compile Include="TerminosCondiciones\CondicionUsoUltima.aspx.cs">
+      <DependentUpon>CondicionUsoUltima.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TerminosCondiciones\CondicionUsoUltima.aspx.designer.cs">
+      <DependentUpon>CondicionUsoUltima.aspx</DependentUpon>
     </Compile>
     <Compile Include="Turnos\calendarioView.aspx.cs">
       <DependentUpon>calendarioView.aspx</DependentUpon>

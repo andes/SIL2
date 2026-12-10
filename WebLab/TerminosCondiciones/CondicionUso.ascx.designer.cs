@@ -11,26 +11,17 @@ namespace WebLab
 {
 
 
-    public partial class CondicionUso
+    public partial class CondicionUsoControl
     {
 
         /// <summary>
-        /// form1 control.
+        /// HFIdCondicion control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlForm form1;
-
-        /// <summary>
-        /// pnlMiAceptacion control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlMiAceptacion;
+        protected global::System.Web.UI.WebControls.HiddenField HFIdCondicion;
 
         /// <summary>
         /// lblTitulo control.
@@ -42,13 +33,13 @@ namespace WebLab
         protected global::System.Web.UI.WebControls.Label lblTitulo;
 
         /// <summary>
-        /// HFIdCondicion control.
+        /// pnlMiAceptacion control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.HiddenField HFIdCondicion;
+        protected global::System.Web.UI.WebControls.Panel pnlMiAceptacion;
 
         /// <summary>
         /// lblVersion control.
@@ -76,32 +67,5 @@ namespace WebLab
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litCondicionesUso;
-
-        /// <summary>
-        /// cbAceptaTerminos control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.CheckBox cbAceptaTerminos;
-
-        /// <summary>
-        /// btnAceptarTerminosCondiciones control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnAceptarTerminosCondiciones;
-
-        /// <summary>
-        /// hlRegresar control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.HyperLink hlRegresar;
     }
 }

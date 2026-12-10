@@ -30,6 +30,7 @@ namespace WebLab
        
         private void CargarGrilla()
         {
+            /// 10.12.2026 Pantalla para ver el listado de todas las aceptaciones del usuario
             string m_strSQL = " Select idLogAcceso, fecha, version , idCondicionUso from vta_LAB_HistoricoCondicionUso where idUsuario = " + int.Parse(Session["idUsuario"].ToString()) + " order by fecha desc ";
 
             SqlConnection conn = (SqlConnection)NHibernateHttpModule.CurrentSession.Connection; 
@@ -60,7 +61,7 @@ namespace WebLab
                 LinkButton lbl = (LinkButton) e.Row.Cells[1].Controls[1];
                 lbl.ForeColor = Color.Green;
                 lbl.ToolTip = "Haga clic aquí para ver más datos.";
-                lbl.Attributes.Add("onclick", "CondicionUsoVersion("+lbl.CommandArgument + "); return false;");
+                lbl.Attributes.Add("onclick", "CondicionUsoVersion("+lbl.CommandArgument + ", '" + lbl.Text + "'); return false;");
                 lbl.Style.Add("cursor", "pointer");
 
                 e.Row.Cells[1].Controls.Add(lbl);

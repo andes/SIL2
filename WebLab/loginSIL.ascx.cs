@@ -78,7 +78,7 @@ namespace WebLab
                             Session["usuarioPendienteAceptacion"] = oUser.IdUsuario;// i_idusuario;
                             // ScriptManager.RegisterStartupScript(this, this.GetType(), "mostrarModal", "$('#modalTerminosCondiciones').modal('show');", true); 
                             //26.11.2026 Mejoras y nuevas funcionalidades: Condiciones de Uso
-                            Response.Redirect("CondicionUso.aspx?Tipo=alta", false);
+                            Response.Redirect("~/TerminosCondiciones/CondicionUso.aspx", false);
                             return;
                         }
                     }
