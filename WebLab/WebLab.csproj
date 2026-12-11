@@ -2090,6 +2090,7 @@
     <Content Include="Derivaciones\InformeList2.aspx" />
     <Content Include="Derivaciones\LoteEliminar.aspx" />
     <Content Include="Diagnosticos\DiagEdit.aspx" />
+    <Content Include="Diagnosticos\DiagLisRel.aspx" />
     <Content Include="Diagnosticos\DiagList.aspx" />
     <Content Include="Efectores\EfectorEdit.aspx" />
     <Content Include="Efectores\EfectorLisRel.aspx" />
@@ -2122,6 +2123,10 @@
     <Content Include="Estadisticas\SinDatos.aspx" />
     <Content Include="Estadisticas\Turnos.aspx" />
     <Content Include="Global.asax" />
+    <Content Include="HistoCompatibilidad\CasoEliminar.aspx" />
+    <Content Include="HistoCompatibilidad\CasoHistoEdit.aspx" />
+    <Content Include="HistoCompatibilidad\CasoList.aspx" />
+    <Content Include="HistoCompatibilidad\CasoResultadoHisto.aspx" />
     <Content Include="HojasTrabajo\HojaTrabajoEdit.aspx" />
     <Content Include="ImpresoraEdit.aspx" />
     <Content Include="index.html" />
@@ -4697,6 +4702,13 @@
     <Compile Include="Diagnosticos\DiagEdit.aspx.designer.cs">
       <DependentUpon>DiagEdit.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Diagnosticos\DiagLisRel.aspx.cs">
+      <DependentUpon>DiagLisRel.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Diagnosticos\DiagLisRel.aspx.designer.cs">
+      <DependentUpon>DiagLisRel.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Diagnosticos\DiagList.aspx.cs">
       <DependentUpon>DiagList.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -4914,6 +4926,37 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
       <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="HistoCompatibilidad\CasoEliminar.aspx.cs">
+      <DependentUpon>CasoEliminar.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="HistoCompatibilidad\CasoEliminar.aspx.designer.cs">
+      <DependentUpon>CasoEliminar.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="HistoCompatibilidad\CasoHistoEdit.aspx.cs">
+      <DependentUpon>CasoHistoEdit.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="HistoCompatibilidad\CasoHistoEdit.aspx.designer.cs">
+      <DependentUpon>CasoHistoEdit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="HistoCompatibilidad\CasoList.aspx.cs">
+      <DependentUpon>CasoList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="HistoCompatibilidad\CasoList.aspx.designer.cs">
+      <DependentUpon>CasoList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="HistoCompatibilidad\CasoResultadoHisto.aspx.cs">
+      <DependentUpon>CasoResultadoHisto.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="HistoCompatibilidad\CasoResultadoHisto.aspx.designer.cs">
+      <DependentUpon>CasoResultadoHisto.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="HistoCompatibilidad\ResultadoHisto1.cs">
+      <SubType>Component</SubType>
     </Compile>
     <Compile Include="HojasTrabajo\HojaTrabajoEdit.aspx.cs">
       <DependentUpon>HojaTrabajoEdit.aspx</DependentUpon>
@@ -6881,6 +6924,10 @@
     <EmbeddedResource Include="CasoFiliacion\TablaMarcadores.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>TablaMarcadores1.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="HistoCompatibilidad\ResultadoHisto.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>ResultadoHisto.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Informes\AnalisisFueraHT.rpt">
       <LastGenOutput>AnalisisFueraHT.cs</LastGenOutput>
