@@ -125,6 +125,12 @@ namespace WebLab.Protocolos
 
                 if (lote != null)
                 {
+                    if (lote.Baja) //4.12.2026 para lotes eliminados mostramos otro mensaje de error
+                    {
+                        cvGeneral.IsValid = false;
+                        cvGeneral.ErrorMessage = "Número de lote invalido ";
+                        return;
+                    }
                     if (efectorCorrecto(lote))
                     { //El efector destino es el efector logueado
                         CargarControladores(lote);
