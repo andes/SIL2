@@ -1687,7 +1687,10 @@ namespace Business.Data.Laboratorio
 
             string resul = "";
             ItemEfector oItem = new ItemEfector();
-            oItem = (ItemEfector)oItem.Get(typeof(ItemEfector), "IdItem", this.IdSubItem, "IdEfector", this.IdEfector);
+            //20.11.2026 Primero verificamos si el idItem no tiene insumo
+            oItem = (ItemEfector)oItem.Get(typeof(ItemEfector), "IdItem", this.IdItem, "IdEfector", this.IdEfector);
+            bool itemSinInsumo = false;
+
             if (oItem != null) //Siempre tiene que haber 
                 if (oItem.IdEfectorDerivacion == this.IdEfector)
                 {
@@ -1695,23 +1698,57 @@ namespace Business.Data.Laboratorio
                     {
                         resul = "Sin Insumo";
 
-            if (this.IdSubItem.IdTipoResultado != 2)///numerico o predefinido
-            {
-                this.Observaciones = resul;
+                        if (this.IdSubItem.IdTipoResultado != 2)///numerico o predefinido
+                        {
+                            this.Observaciones = resul;
                             this.IdUsuarioValidaObservacion = oItem.IdUsuarioRegistro.IdUsuario;
-                this.FechaValidaObservacion = DateTime.Now;
-                this.FechaValida = DateTime.Now;
-            }
-            if (this.IdSubItem.IdTipoResultado == 2)///texto
-            {
-                this.ResultadoCar = resul;
-                this.IdUsuarioValida = oItem.IdUsuarioRegistro.IdUsuario;
+                            this.FechaValidaObservacion = DateTime.Now;
                             this.FechaValida = DateTime.Now;
-            }
-            this.Save();
+                        }
+                        if (this.IdSubItem.IdTipoResultado == 2)///texto
+                        {
+                            this.ResultadoCar = resul;
+                            this.IdUsuarioValida = oItem.IdUsuarioRegistro.IdUsuario;
+                            this.FechaValida = DateTime.Now;
+                        }
+                        this.Save();
+                        itemSinInsumo = true;
                     }
                 }
 
+            //20.11.2026 Si el iditem tiene insumo, verificamos si es practica y si el subItem no tiene insumo
+
+            if (!itemSinInsumo   //el iditem tiene insumo
+               && (this.IdItem != this.IdSubItem)  &&  (this.IdItem.Tipo == "P")) //Es una determinacion compuesta
+            {
+                ItemEfector oSubItem = new ItemEfector();
+                oSubItem = (ItemEfector)oSubItem.Get(typeof(ItemEfector), "IdItem", this.IdSubItem, "IdEfector", this.IdEfector);
+
+                if (oSubItem != null) //Siempre tiene que haber 
+                    if (oSubItem.IdEfectorDerivacion == this.IdEfector)
+                    {
+                        if (oSubItem.SinInsumo)
+                        {
+                            resul = "Sin Insumo";
+
+                            if (this.IdSubItem.IdTipoResultado != 2)///numerico o predefinido
+                            {
+                                this.Observaciones = resul;
+                                this.IdUsuarioValidaObservacion = oSubItem.IdUsuarioRegistro.IdUsuario;
+                                this.FechaValidaObservacion = DateTime.Now;
+                                this.FechaValida = DateTime.Now;
+                            }
+                            if (this.IdSubItem.IdTipoResultado == 2)///texto
+                            {
+                                this.ResultadoCar = resul;
+                                this.IdUsuarioValida = oSubItem.IdUsuarioRegistro.IdUsuario;
+                                this.FechaValida = DateTime.Now;
+                            }
+                            this.Save();
+                        }
+                    }
+            }
+            
 
         }
 
@@ -1842,6 +1879,29 @@ namespace Business.Data.Laboratorio
             }
         }
 
+        public void GuardarDerivacionPractica(Usuario oUser)
+        {
+            if (this.IdSubItem.esDerivado(oUser.IdEfector))
+            {
+                Business.Data.Laboratorio.Derivacion oRegistro = new Business.Data.Laboratorio.Derivacion();
+                oRegistro.IdDetalleProtocolo = this;
+                oRegistro.Estado = 0;
+                oRegistro.Observacion = "";// txtObservacion.Text;
+                oRegistro.IdUsuarioRegistro = oUser.IdUsuario;//int.Parse(Session["idUsuario"].ToString());
+                oRegistro.FechaRegistro = DateTime.Now;
+                oRegistro.FechaResultado = DateTime.Parse("01/01/1900");
+
+                oRegistro.IdEfectorDerivacion = this.IdSubItem.GetIDEfectorDerivacion(oUser.IdEfector);  // se graba el efector configurado en ese momento.
+                oRegistro.IdProtocoloOrigen = IdProtocolo.IdProtocolo; //Guardo el idProtocolo de origen
+                oRegistro.IdProtocoloDestino = 0;
+                oRegistro.Save();
+
+                // graba el resultado en ResultadCar  "Pendiente de derivar"
+                this.ResultadoCar = "Pendiente de derivar";
+                this.Save();
+                this.GrabarAuditoriaDetalleProtocolo("Graba Derivado", oUser.IdUsuario);
+            }
+        }
         //public void ActualizoResultado(Protocolo oRegistro, Protocolo oAnterior, int idLoteDerivacion)
         //{
 
@@ -1914,6 +1974,47 @@ namespace Business.Data.Laboratorio
                  oAnterior.GrabarAuditoriaDetalleProtocolo("Recepcion Derivacion", oUser.IdUsuario, "Lote " + idLoteDerivacion, "Protocolo " + oRegistro.Numero.ToString());
                 
             }
+        }
+
+
+        public void LimpiarEstadoDerivacion()
+        {
+            string resultadoCar = this.ResultadoCar;
+
+            if (string.IsNullOrEmpty(resultadoCar))
+                this.ResultadoCar = "";
+
+            string resultado = resultadoCar.Trim();
+
+            string[] leyendas = {
+                    " - No Derivado:",
+                    " - Pendiente de derivar",
+                    " - Pendiente para enviar",
+                    " - Enviado",
+                    " - No Enviado",
+                    " - Recibido",
+                    "No Derivado:",
+                    "Pendiente de derivar",
+                    "Pendiente para enviar",
+                    "Enviado",
+                    "No Enviado",
+                    "Recibido"
+                };
+
+            int posicion = resultado.Length;
+
+            foreach (string leyenda in leyendas)
+            {
+                int indice = resultado.IndexOf(leyenda, StringComparison.OrdinalIgnoreCase);
+
+                if (indice >= 0 && indice < posicion)
+                    posicion = indice;
+            }
+
+            if (posicion < resultado.Length)
+                resultado = resultado.Substring(0, posicion).TrimEnd();
+
+            this.ResultadoCar =  resultado;
         }
     }
 }

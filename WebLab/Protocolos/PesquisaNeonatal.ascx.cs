@@ -264,7 +264,7 @@ namespace WebLab.Protocolos
         {
             Utility oUtil = new Utility();
             ///Carga del combo de determinaciones
-            string m_ssql = " SELECT I.idItem as idItem,  I.codigo as nombre " +
+            string m_ssql = " SELECT I.idItem as idItem,  I.codigo+ ' ' + I.nombre  as nombre " +
                             " FROM Lab_item I  " +
                             " INNER JOIN Lab_area A ON A.idArea= I.idArea " +
                             " WHERE A.baja=0 and I.baja=0  and A.idtipoServicio= 4  order by I.codigo ";

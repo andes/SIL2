@@ -125,7 +125,7 @@
          <asp:ListItem Value="Sensible">Sensible</asp:ListItem>
          <asp:ListItem Value="Sensibilidad Disminuida">Sensibilidad Disminuida</asp:ListItem>
          <asp:ListItem Value="Apto para Sinergia">Apto para Sinergia</asp:ListItem>
-         <%--<asp:ListItem Value="Sin Reactivo">SR</asp:ListItem>--%>
+         <asp:ListItem Value="Dosis Dependiente">Dosis Dependiente</asp:ListItem>
                                 </asp:DropDownList>
                                 <asp:TextBox ID="txtValor" runat="server" CssClass="myTexto" Width="60px"></asp:TextBox>
                                 <asp:RequiredFieldValidator ID="RequiredFieldValidator1" runat="server" 

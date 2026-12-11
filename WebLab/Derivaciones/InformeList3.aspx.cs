@@ -51,7 +51,6 @@ namespace WebLab.Derivaciones
         }
         protected void Page_Load(object sender, EventArgs e)
         {
-          
             if (!Page.IsPostBack)
             {
                 if (Session["idUsuario"] != null)
@@ -136,11 +135,20 @@ namespace WebLab.Derivaciones
                 CmdEliminar.CommandName = "Eliminar";
 
                 int estado = Convert.ToInt32(((Label)(e.Row.Cells[0].FindControl("lbl_estado"))).Text);
-                if (Request["Tipo"] == "Modifica" || estado != 0) //Solo se elimina cuando no esta asociado a un lote
+                if (Request["Tipo"] == "Modifica" )
                 {
-                    CmdEliminar.Visible = false;
+                    if( estado != 0 ) //Solo se elimina cuando no esta asociado a un lote
+                       CmdEliminar.Visible = false;
+
+                    if(estado == 4)  { // 3.12.2026 Derivaciones Pendientes para derivar se pueden sacar del lote
+                        CheckBox chkStatus = (CheckBox)e.Row.FindControl("CheckBox1");
+
+                        if (chkStatus != null)
+                            chkStatus.Attributes.Add("onclick", "return confirm('Al desmarcar la determinacion se excluirá del lote.')");
+                    }
                 }
-                
+
+
             }
         }
         protected void gvLista_RowCommand(object sender, GridViewCommandEventArgs e)
@@ -480,7 +488,7 @@ namespace WebLab.Derivaciones
                     //   ScriptManager.RegisterStartupScript(this, GetType(), "noHuboCambios", "alert('No hay cambios para guardar');", true);
                     //}
                     //else
-                    {
+                    
                         int idUsuario = int.Parse(Session["idUsuario"].ToString());
                         Usuario oUser = new Usuario();
                         oUser = (Usuario)oUser.Get(typeof(Usuario), idUsuario);
@@ -513,7 +521,7 @@ namespace WebLab.Derivaciones
                             Guardar(lote);
                             Response.Redirect("NuevoLote.aspx?Lote=" + lote.IdLoteDerivacion + "&Tipo=" + (Request["Tipo"]).ToString(), false);
                         }
-                    }
+                    
 
                 }
                 else
@@ -543,32 +551,32 @@ namespace WebLab.Derivaciones
         {
             if (Session["idUsuario"] != null)
             {
-                    foreach (GridViewRow row in gvLista.Rows)
-                    {
-                        int estado = Convert.ToInt32(((Label)(row.Cells[0].FindControl("lbl_estado"))).Text);
-                        bool chequeado = ((CheckBox)(row.Cells[0].FindControl("CheckBox1"))).Checked;
-                        //int idLote = lote.IdLoteDerivacion;
-                        int desasociaLote = -1;
+                foreach (GridViewRow row in gvLista.Rows)
+                {
+                    int estado = Convert.ToInt32(((Label)(row.Cells[0].FindControl("lbl_estado"))).Text);
+                    bool chequeado = ((CheckBox)(row.Cells[0].FindControl("CheckBox1"))).Checked;
+                    //int idLote = lote.IdLoteDerivacion;
+                    int desasociaLote = -1;
+                    
 
+                    //CASOS: Se evalua el estado anterior de las determinaciones
+                    // 1 - Esta chequeado -> Se asocia al lote
+                    if ((estado == 0 || estado == 2 || estado == 4) && chequeado) desasociaLote = 0;
+                    // 2 - No esta chequeado y tiene estado "Pendiente para enviar" (4) 
+                    if (estado == 4 && !chequeado)  desasociaLote = 1;
 
-                        //CASOS: Se evalua el estado anterior de las determinaciones
-                        // 1 - Esta chequeado -> Se asocia al lote
-                        if ((estado == 0 || estado == 2 || estado == 4) && chequeado) desasociaLote = 0;
-                        // 2 - No esta chequeado y tiene estado "Pendiente para enviar" (4) 
-                        if (estado == 4 && !chequeado)  desasociaLote = 1;
-
-
-                        if(desasociaLote != -1)
+                    
+                   if(desasociaLote != -1)
+                   {
+                        string[] idDetalles = gvLista.DataKeys[row.RowIndex].Value.ToString().Split('|');//20.08.2026 Para los casos donde un analisis compuesto tiene mas de una determinacion simple con derivacion automatica, "desarmo" el pipe
+                        foreach (string idDetalleProtocolo in idDetalles)
                         {
-                            string[] idDetalles = gvLista.DataKeys[row.RowIndex].Value.ToString().Split('|');//20.08.2026 Para los casos donde un analisis compuesto tiene mas de una determinacion simple con derivacion automatica, "desarmo" el pipe
-                            foreach (string idDetalleProtocolo in idDetalles)
-                            {
-                                DetalleProtocolo oDetalle = (DetalleProtocolo)new DetalleProtocolo().Get(typeof(DetalleProtocolo), int.Parse(idDetalleProtocolo));
-                                ActualizarDetalleProtocolo(oDetalle, lote.IdLoteDerivacion, estado, desasociaLote);
-                            }
+                            DetalleProtocolo oDetalle = (DetalleProtocolo)new DetalleProtocolo().Get(typeof(DetalleProtocolo), int.Parse(idDetalleProtocolo));
+                            ActualizarDetalleProtocolo(oDetalle, lote.IdLoteDerivacion, estado, desasociaLote);
                         }
-                    }
+                   }
                 }
+            }
             else 
                 Response.Redirect("../FinSesion.aspx", false);
         }
@@ -855,7 +863,6 @@ namespace WebLab.Derivaciones
             SetToken(); //actualizo los tokens cuando se vuelve del modal
             CargarGrilla();
         }
-
         /// 27.10.2026 pasamos las funciones js a aspx.cs
 
         protected void cvGeneral_ServerValidate(object source, ServerValidateEventArgs args)
@@ -895,33 +902,31 @@ namespace WebLab.Derivaciones
         }
 
         /// 27.10.2026 pasamos las funciones js a aspx.cs
+        /// 3.12.2026 pasamos CheckBox1_CheckedChanged a gvLista_RowDataBound para evitar postback en Creacion
+        //protected void CheckBox1_CheckedChanged(object sender, EventArgs e) 
+        //{
+        //    if (Request["Tipo"] == "Modifica")
+        //    {
+        //        CheckBox chkStatus = (CheckBox)sender;
+        //        if (!chkStatus.Checked) 
+        //        {
+        //            GridViewRow row = (GridViewRow)chkStatus.NamingContainer;
+        //            int estado = Convert.ToInt32(((Label)(row.Cells[row.RowIndex].FindControl("lbl_estado"))).Text);
+        //            if(estado  == 4)
+        //            {
+        //                string script = "  alert('Al desmarcar la determinacion se excluirá del lote.') ";
 
-        protected void CheckBox1_CheckedChanged(object sender, EventArgs e)
-        {
-            if (Request["Tipo"] == "Modifica")
-            {
-                CheckBox chkStatus = (CheckBox)sender;
-                if (!chkStatus.Checked) 
-                {
-                    GridViewRow row = (GridViewRow)chkStatus.NamingContainer;
-                    int estado = Convert.ToInt32(((Label)(row.Cells[row.RowIndex].FindControl("lbl_estado"))).Text);
-                    if(estado  == 4)
-                    {
-                        string script = "  alert('Al desmarcar la determinacion se excluirá del lote.') ";
+        //                ScriptManager.RegisterStartupScript(
+        //                    this,
+        //                    this.GetType(),
+        //                    "aviso",
+        //                    script,
+        //                    true);
+        //            }
+        //        }
 
-                        ScriptManager.RegisterStartupScript(
-                            this,
-                            this.GetType(),
-                            "aviso",
-                            script,
-                            true);
-                    }
-                }
-                   
-            }
-           
-        }
+        //    }
 
-        
+        //}
     }
 }

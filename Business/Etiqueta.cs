@@ -6,6 +6,8 @@ using System.Drawing;
 using System.Drawing.Printing;
 using System.Collections;
 using Business.Data.Laboratorio;
+using ZXing;
+using ZXing.Common;
 
 namespace Business
 {
@@ -20,7 +22,7 @@ namespace Business
         ArrayList totales = new ArrayList();
         ArrayList footerLines = new ArrayList();
         private Image headerImage = null;
-
+        private string fuenteCodigoBarras = "";
         int count = 1;
         private float margenDerecho = 0;
         int maxChar = 35;
@@ -98,6 +100,22 @@ namespace Business
             headerLines.Add(line);
         }
 
+        private Bitmap GenerarCode128(string texto)
+        {
+            ZXing.BarcodeWriter writer = new ZXing.BarcodeWriter();
+
+            writer.Format = BarcodeFormat.CODE_128;
+
+            writer.Options = new EncodingOptions
+            {
+                Width = 400,
+                Height = 100,
+                Margin = 10,
+                PureBarcode = true
+            };
+
+            return writer.Write(texto);
+        }
         public void AddSubHeaderLine(string line)
         {
             subHeaderLines.Add(line.TrimStart());
@@ -177,6 +195,7 @@ namespace Business
             printFontPequeño = new Font(fontName, 5, FontStyle.Bold);
             //fuenteBarCode ="CCode39";
             //tipoEtiqueta = "8x2.5";
+            fuenteCodigoBarras = fuenteBarCode; // PrintTicket
             printFontCodigoBarras = new Font(fuenteBarCode, fontSizeCodigoBarras, FontStyle.Regular);
             printFontCodigoBarrasPequeño = new Font(fuenteBarCode, 10, FontStyle.Regular);
 
@@ -230,6 +249,7 @@ namespace Business
             printFontPequeño = new Font(fontName, 5, FontStyle.Bold);
             //fuenteBarCode ="Code39";
             //tipoEtiqueta = "8x2.5";
+            fuenteCodigoBarras = fuente; // PrintTicket2
             printFontCodigoBarras = new Font(fuente, fontSizeCodigoBarras, FontStyle.Regular);
             printFontCodigoBarrasPequeño = new Font(fuente, 10, FontStyle.Regular);
 
@@ -337,8 +357,61 @@ namespace Business
             }
             //DrawEspacio();
         }
-
         private void DrawCodigoBarras()
+        {
+            foreach (string subHeader in subCodigoBarras)
+            {
+                line = subHeader;
+
+                if (fuenteCodigoBarras == "Code128")
+                {
+                    using (Bitmap codigo = GenerarCode128(line))
+                    {
+                        float x = leftMargin;
+                        float y = YPosition(2);
+
+                        float ancho = 35;
+                        float alto = 10;
+
+                        gfx.DrawImage(codigo, x, y, ancho, alto);
+
+                        if (TipoEtiqueta == "8x2.5")
+                        {
+                            gfx.DrawImage(
+                                codigo,
+                                leftMarginSdaEtiqueta,
+                                y,
+                                ancho,
+                                alto);
+                        }
+                    }
+                }
+                else
+                {
+                    gfx.DrawString(
+                        line,
+                        printFontCodigoBarras,
+                        myBrush,
+                        leftMargin,
+                        YPosition(2),
+                        new StringFormat());
+
+                    if (TipoEtiqueta == "8x2.5")
+                    {
+                        gfx.DrawString(
+                            line,
+                            printFontCodigoBarrasPequeño,
+                            myBrush,
+                            leftMarginSdaEtiqueta,
+                            YPosition(2),
+                            new StringFormat());
+                    }
+                }
+
+                count++;
+            }
+        }
+        private void DrawCodigoBarras_old()
         {
             
             foreach (string subHeader in subCodigoBarras)
@@ -383,7 +456,7 @@ namespace Business
                 if (TipoEtiqueta == "5x2.5")
                 {
                     ///gfx.DrawString(line, printFont_Numero, myBrush, leftMargin + 40, 5, new StringFormat(StringFormatFlags.DirectionVertical));
-                    gfx.DrawString(lineachiquita, printFont_Numero, myBrush, leftMargin + 46, 4, new StringFormat(StringFormatFlags.DirectionVertical));
+                    gfx.DrawString(lineachiquita, printFont_Numero, myBrush, leftMargin + 41, 3, new StringFormat(StringFormatFlags.DirectionVertical));
                     // gfx.DrawString(line, printFont_Numero, myBrush, leftMargin+12, 24, new StringFormat(StringFormatFlags.DirectionRightToLeft)); //cambio plottier numero abajo
 
                 }
