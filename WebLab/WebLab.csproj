@@ -112,10 +112,7 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>C:\Program Files (x86)\SAP BusinessObjects\Crystal Reports for .NET Framework 4.0\Common\SAP BusinessObjects Enterprise XI 4.0\win32_x86\dotnet\CrystalDecisions.Web.dll</HintPath>
     </Reference>
-    <Reference Include="EPPlus, Version=7.3.2.0, Culture=neutral, PublicKeyToken=ea159fdaa78159a1, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\LaboSil2Local\SIL2\packages\EPPlus\EPPlus.dll</HintPath>
-    </Reference>
+   
     <Reference Include="fastJSON, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>bin\fastJSON.dll</HintPath>
@@ -2075,6 +2072,11 @@
     <Content Include="ckeditor\styles.js" />
     <Content Include="ckeditor\vendor\promise.js" />
     <Content Include="comparaString.aspx" />
+    <Content Include="Diagnosticos\DiagLisRel.aspx" />
+    <Content Include="TerminosCondiciones\CondicionUso.ascx" />
+    <Content Include="TerminosCondiciones\CondicionUso.aspx" />
+    <Content Include="TerminosCondiciones\CondicionUsoList.aspx" />
+    <Content Include="TerminosCondiciones\CondicionUsoView.aspx" />
     <Content Include="Conservaciones\ConservacionEdit.aspx" />
     <Content Include="Conservaciones\ConservacionList.aspx" />
     <Content Include="Consulta\HistoriaClinicaFiltro.aspx" />
@@ -2732,6 +2734,7 @@
     <Content Include="SeguimientoTestAntigenos.aspx" />
     <Content Include="Seroteca\ImportaDatos.aspx" />
     <Content Include="Services\ObrasSociales.ascx" />
+    <Content Include="TerminosCondiciones\CondicionUsoUltima.aspx" />
     <Content Include="Turnos\FeriadoEdit.ascx" />
     <Content Include="Turnos\TurnosEdit2.aspx" />
     <Content Include="Usuarios\PasswordEdit2.aspx" />
@@ -4572,6 +4575,41 @@
     <Compile Include="comparaString.aspx.designer.cs">
       <DependentUpon>comparaString.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Diagnosticos\DiagLisRel.aspx.cs">
+      <DependentUpon>DiagLisRel.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Diagnosticos\DiagLisRel.aspx.designer.cs">
+      <DependentUpon>DiagLisRel.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TerminosCondiciones\CondicionUso.ascx.cs">
+      <DependentUpon>CondicionUso.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TerminosCondiciones\CondicionUso.ascx.designer.cs">
+      <DependentUpon>CondicionUso.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="TerminosCondiciones\CondicionUso.aspx.cs">
+      <DependentUpon>CondicionUso.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TerminosCondiciones\CondicionUso.aspx.designer.cs">
+      <DependentUpon>CondicionUso.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TerminosCondiciones\CondicionUsoList.aspx.cs">
+      <DependentUpon>CondicionUsoList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TerminosCondiciones\CondicionUsoList.aspx.designer.cs">
+      <DependentUpon>CondicionUsoList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TerminosCondiciones\CondicionUsoView.aspx.cs">
+      <DependentUpon>CondicionUsoView.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TerminosCondiciones\CondicionUsoView.aspx.designer.cs">
+      <DependentUpon>CondicionUsoView.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Conservaciones\ConservacionEdit.aspx.cs">
       <DependentUpon>ConservacionEdit.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -6244,6 +6282,13 @@
     </Compile>
     <Compile Include="Site2.Master.designer.cs">
       <DependentUpon>Site2.Master</DependentUpon>
+    </Compile>
+    <Compile Include="TerminosCondiciones\CondicionUsoUltima.aspx.cs">
+      <DependentUpon>CondicionUsoUltima.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TerminosCondiciones\CondicionUsoUltima.aspx.designer.cs">
+      <DependentUpon>CondicionUsoUltima.aspx</DependentUpon>
     </Compile>
     <Compile Include="Turnos\calendarioView.aspx.cs">
       <DependentUpon>calendarioView.aspx</DependentUpon>
