@@ -217,11 +217,20 @@ namespace WebLab.Derivaciones
                 CmdEliminar.CommandName = "Eliminar";
 
                 int estado = Convert.ToInt32(((Label)(e.Row.Cells[0].FindControl("lbl_estado"))).Text);
-                if (Request["Tipo"] == "Modifica" || estado != 0) //Solo se elimina cuando no esta asociado a un lote
+                if (Request["Tipo"] == "Modifica" )
                 {
-                    CmdEliminar.Visible = false;
+                    if( estado != 0 ) //Solo se elimina cuando no esta asociado a un lote
+                       CmdEliminar.Visible = false;
+
+                   /* if(estado == 4)  { // 3.12.2026 Derivaciones Pendientes para derivar se pueden sacar del lote
+                        CheckBox chkStatus = (CheckBox)e.Row.FindControl("CheckBox1");
+
+                        if (chkStatus != null)
+                            chkStatus.Attributes.Add("onclick", "return confirm('Al desmarcar la determinacion se excluirá del lote.')");
+                    }*/ //En esta version no se excluye una determinacion de esta manera
                 }
-                
+
+
             }
         }
         protected void gvLista_RowCommand(object sender, GridViewCommandEventArgs e)
@@ -1084,6 +1093,7 @@ namespace WebLab.Derivaciones
         }
 
         /// 27.10.2026 pasamos las funciones js a aspx.cs
+        /// 3.12.2026 pasamos CheckBox1_CheckedChanged a gvLista_RowDataBound para evitar postback en Creacion
 
         //protected void ddlEstado_SelectedIndexChanged(object sender, EventArgs e)
         //{
@@ -1124,13 +1134,13 @@ namespace WebLab.Derivaciones
         //                    true);
         //            }
         //        }
-                   
+
         //    }
-           
+
         //}
 
         #region Validaciones
-        
+
         protected void cvNoEnviado_ServerValidate(object source, ServerValidateEventArgs args)
         {
             //Determinaciones que no estan en un lote
