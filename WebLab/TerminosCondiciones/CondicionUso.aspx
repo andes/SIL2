@@ -6,7 +6,7 @@
 <!DOCTYPE html>
 <html>
 <head runat="server">
-    <title>Condiciones de Uso</title>
+    <title>Sistema de Laboratorio</title>
 
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
@@ -27,11 +27,10 @@
         }
     </script>
  
-       <style>
+       <style type="text/css">
         body {
             background-color: #f4f6f9;
             color: #333333;
-            /*font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;*/
         }
 
         .condiciones-wrapper {
@@ -47,52 +46,16 @@
             overflow: hidden;
         }
 
-        .condiciones-header {
-            background-color: #f8f9fa;
-            border-bottom: 1px solid #e0e4e8;
-            padding: 16px 24px;
-        }
-
-        .condiciones-titulo {
-            margin: 0;
-            font-size: 20px;
-            font-weight: 600;
-            color: #2c3e50;
-        }
-
         .condiciones-meta {
             margin-top: 10px;
         }
 
-        .meta-pill {
-            display: inline-block;
-            background-color: #eef3f8;
-            color: #334e68;
-            border-radius: 4px;
-            padding: 5px 10px;
-            font-size: 13px;
-            margin-right: 10px;
-            margin-bottom: 6px;
-        }
-
-        .meta-pill .glyphicon {
-            margin-right: 5px;
-            color: #337ab7;
-        }
-
-         .condiciones-body {
+        .condiciones-body {
             max-height: calc(100vh - 170px);
             overflow-y: auto;
-            padding: 15px;
+            padding: 5px;
         }
-       /* .condiciones-body {
-            padding: 24px;
-            max-height: 440px;
-            overflow-y: auto;
-            background-color: #ffffff;
-            line-height: 1.6;
-        }*/
-
+       
         .condiciones-html-content h1,
         .condiciones-html-content h2,
         .condiciones-html-content h3,
@@ -114,9 +77,6 @@
             padding: 16px 24px;
         }
 
-        .btn-aceptar-centrado {
-            min-width: 160px;
-        }
     </style>
 </head>
 <body>
