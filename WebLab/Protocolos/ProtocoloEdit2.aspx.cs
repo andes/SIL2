@@ -235,7 +235,7 @@ namespace WebLab.Protocolos
 
                         }
 
-                        if(Request["idPaciente"] != null) //Cambio de paciente
+                        if (Request["idPaciente"] != null) //Cambio de paciente
                         {
                             HFModificarPaciente.Value = "Si";
                         }
@@ -308,9 +308,9 @@ namespace WebLab.Protocolos
 
 
                             }
-                            if (Request["Operacion"].ToString() == "AltaDerivacionMultiEfector" )
+                            if (Request["Operacion"].ToString() == "AltaDerivacionMultiEfector")
                             {
-                                int numeroProtocolo = int.Parse(Session["numeroProtocolo"].ToString()); 
+                                int numeroProtocolo = int.Parse(Session["numeroProtocolo"].ToString());
                                 Business.Data.Laboratorio.Protocolo oRegistro = new Business.Data.Laboratorio.Protocolo();
                                 oRegistro = (Business.Data.Laboratorio.Protocolo)oRegistro.Get(typeof(Business.Data.Laboratorio.Protocolo), "Numero", numeroProtocolo);
                                 string analisis = Request["analisis"].ToString();
@@ -318,14 +318,14 @@ namespace WebLab.Protocolos
                             }
                             if (Request["Operacion"].ToString() == "AltaDerivacionMultiEfectorLote")
                             {
-                              
+
                                 CargarProtocoloDerivadoLote(); //llama a CargarProtocoloDerivado
                             }
                             if (Request["Operacion"].ToString() == "AltaFFEE")
                             {
-                                 
+
                                 string idFicha = Request["idFicha"].ToString();
-                                 CargarFFEE(  idFicha);
+                                CargarFFEE(idFicha);
 
 
 
@@ -360,7 +360,7 @@ namespace WebLab.Protocolos
                     }
                 }
                 else
-                                       Response.Redirect("../FinSesion.aspx", false);
+                    Response.Redirect("../FinSesion.aspx", false);
             }
         }
         private SectorServicio BuscarSectorDefecto()
@@ -389,19 +389,19 @@ namespace WebLab.Protocolos
             return oSector;
 
         }
-        private void CargarFFEE(  string idFicha)
+        private void CargarFFEE(string idFicha)
         {
             Utility oUtil = new Utility();
             //Actualiza los datos de los objetos : alta o modificacion .
 
             Business.Data.Laboratorio.Ficha oRegistro = new Business.Data.Laboratorio.Ficha();
             oRegistro = (Business.Data.Laboratorio.Ficha)oRegistro.Get(typeof(Business.Data.Laboratorio.Ficha), "IdFicha", idFicha);
-            
+
             if (oRegistro != null)
             {
                 hplActualizarPaciente.Visible = false;
                 hplModificarPaciente.Visible = false;
-                
+
                 SectorServicio oSector = new SectorServicio();
                 oSector = BuscarSectorDefecto();
 
@@ -423,21 +423,21 @@ namespace WebLab.Protocolos
                 ddlEfector.Items.Insert(0, new ListItem(oRegistro.IdEfectorSolicitante.Nombre, oRegistro.IdEfectorSolicitante.IdEfector.ToString()));
                 ddlEfector.SelectedValue = oRegistro.IdEfectorSolicitante.IdEfector.ToString();
 
-                ddlOrigen.SelectedValue =  oRegistro.IdOrigen.ToString();
-                ddlSectorServicio.SelectedValue =  oSector.IdSectorServicio.ToString();// oRegistro.IdSector.IdSectorServicio.ToString(); //ver el servicio 
+                ddlOrigen.SelectedValue = oRegistro.IdOrigen.ToString();
+                ddlSectorServicio.SelectedValue = oSector.IdSectorServicio.ToString();// oRegistro.IdSector.IdSectorServicio.ToString(); //ver el servicio 
                 ddlPrioridad.SelectedValue = "1";// oRegistro.IdPrioridad.IdPrioridad.ToString();                                                 
 
                 txtEspecialista.Text = "9999";//oRegistro.MatriculaEspecialista;
                 string espe = oRegistro.Solicitante;
                 string matricula = "9999" + '#' + oRegistro.Solicitante;  //oRegistro.MatriculaEspecialista + '#' + oRegistro.Especialista;
                 //      MostrarMedico();
-                ddlEspecialista.Items.Insert(0, new ListItem(espe, matricula + '#' + espe));                
+                ddlEspecialista.Items.Insert(0, new ListItem(espe, matricula + '#' + espe));
                 ddlEspecialista.SelectedValue = "9999" + '#' + oRegistro.Solicitante;
                 ddlEspecialista.UpdateAfterCallBack = true;
 
                 ddlMuestra.SelectedValue = oRegistro.IdTipoMuestra.ToString();
                 ddlOrigen.SelectedValue = oRegistro.IdOrigen.ToString();
-                txtFechaFIS.Value= oRegistro.FechaSintoma.ToShortDateString();
+                txtFechaFIS.Value = oRegistro.FechaSintoma.ToShortDateString();
 
                 if (oRegistro.Analisis != "")
                 {
@@ -459,7 +459,7 @@ namespace WebLab.Protocolos
                 }
 
 
-              
+
 
             }
 
@@ -469,7 +469,7 @@ namespace WebLab.Protocolos
         {
             Utility oUtil = new Utility();
             ///Carga del combo de determinaciones
-            string m_ssql = "select top 1  idsil from Rel_andes with (nolock) where tipo='Caracter' and nombreandes='"+ clasificacion+"'";
+            string m_ssql = "select top 1  idsil from Rel_andes with (nolock) where tipo='Caracter' and nombreandes='" + clasificacion + "'";
             NHibernate.Cfg.Configuration oConf = new NHibernate.Cfg.Configuration();
             String strconn = oConf.GetProperty("hibernate.connection.connection_string");
             SqlDataAdapter da = new SqlDataAdapter(m_ssql, strconn);
@@ -482,7 +482,7 @@ namespace WebLab.Protocolos
             {
                 sTareas = ds.Tables["T"].Rows[i][0].ToString();
             }
-            return  sTareas;
+            return sTareas;
 
         }
 
@@ -490,27 +490,27 @@ namespace WebLab.Protocolos
         {///CARO poner en la tabla las determinaciones por ficha dengue /sifilis
          //   Utility oUtil = new Utility();
             ///Carga del combo de determinaciones
-            string m_ssql = @"select nombresil from    Rel_andes where tipo='Diagnostico' and nombreAndes='"+ Tipo_ficha + "' ";
-            
+            string m_ssql = @"select nombresil from    Rel_andes where tipo='Diagnostico' and nombreAndes='" + Tipo_ficha + "' ";
+
             NHibernate.Cfg.Configuration oConf = new NHibernate.Cfg.Configuration();
             String strconn = oConf.GetProperty("hibernate.connection.connection_string");
             SqlDataAdapter da = new SqlDataAdapter(m_ssql, strconn);
             DataSet ds = new DataSet();
             da.Fill(ds, "T");
 
-        //    m_ssql = null;
-        //    oUtil = null;
-          
+            //    m_ssql = null;
+            //    oUtil = null;
+
             for (int i = 0; i < ds.Tables["T"].Rows.Count; i++)
             {
                 string diag = ds.Tables["T"].Rows[i][0].ToString();
                 if (diag != "")
-                { 
+                {
 
-                        if (oC.NomencladorDiagnostico == 0) //cie10
-                        {
-                            Cie10 oD = new Cie10();
-                            oD = (Cie10)oD.Get(typeof(Cie10),"Codigo", diag);
+                    if (oC.NomencladorDiagnostico == 0) //cie10
+                    {
+                        Cie10 oD = new Cie10();
+                        oD = (Cie10)oD.Get(typeof(Cie10), "Codigo", diag);
                         if (oD != null)
                         {
                             ListItem oDia = new ListItem();
@@ -520,11 +520,11 @@ namespace WebLab.Protocolos
                         }
 
 
-                        }
-                        else
-                        {
-                            DiagnosticoP oD = new DiagnosticoP();
-                            oD = (DiagnosticoP)oD.Get(typeof(DiagnosticoP),  "Codigo", diag);
+                    }
+                    else
+                    {
+                        DiagnosticoP oD = new DiagnosticoP();
+                        oD = (DiagnosticoP)oD.Get(typeof(DiagnosticoP), "Codigo", diag);
                         if (oD != null)
                         {
                             ListItem oDia = new ListItem();
@@ -532,11 +532,11 @@ namespace WebLab.Protocolos
                             oDia.Value = oD.IdDiagnostico.ToString();
                             lstDiagnosticosFinal.Items.Add(oDia);
                         }
-                        }
-                    
+                    }
+
                 }
             }
-            
+
 
 
 
@@ -556,7 +556,7 @@ namespace WebLab.Protocolos
                 lblTitulo.Visible = false;
                 txtFecha.Value = DateTime.Now.ToShortDateString();
                 txtFechaOrden.Value = oRegistro.FechaOrden.ToShortDateString();
-                txtFechaTomaMuestra.Value = oRegistro.FechaTomaMuestra.ToShortDateString();                           
+                txtFechaTomaMuestra.Value = oRegistro.FechaTomaMuestra.ToShortDateString();
 
                 pnlNavegacion.Visible = false;
                 btnCancelar.Text = "Cancelar";
@@ -571,10 +571,10 @@ namespace WebLab.Protocolos
                 txtSala.Text = oRegistro.Sala.ToString();
                 txtCama.Text = oRegistro.Cama;
                 ddlOrigen.SelectedValue = oRegistro.IdOrigen.IdOrigen.ToString();
-                ddlSectorServicio.SelectedValue = oRegistro.IdSector.IdSectorServicio.ToString();                
+                ddlSectorServicio.SelectedValue = oRegistro.IdSector.IdSectorServicio.ToString();
                 ddlPrioridad.SelectedValue = oRegistro.IdPrioridad.IdPrioridad.ToString();
                 if (oRegistro.IdTipoServicio.IdTipoServicio == 3) ddlMuestra.SelectedValue = oRegistro.IdMuestra.ToString();
-                             
+
                 txtEspecialista.Text = oRegistro.MatriculaEspecialista;
                 string espe = oRegistro.Especialista;
                 string matricula = oRegistro.MatriculaEspecialista + '#' + oRegistro.Especialista;
@@ -601,7 +601,7 @@ namespace WebLab.Protocolos
                     diag.Visible = true;
                 else
                     diag.Visible = false;
-                
+
                 foreach (ProtocoloDiagnostico oDiag in diagnosticos)
                 {
                     if (oC.NomencladorDiagnostico == 0) //cie10
@@ -711,7 +711,7 @@ namespace WebLab.Protocolos
 
 
         private void CargarDeterminacionesDerivacionMultiEfector(string s_analisis)
-        {            
+        {
             string[] tabla = s_analisis.Split('|');
             string pivot = "";
             string sDatos = "";
@@ -721,17 +721,17 @@ namespace WebLab.Protocolos
             {
                 Item oItem = new Item();
                 oItem = (Item)oItem.Get(typeof(Item), int.Parse(tabla[i].ToString()));
-                if (oItem!= null)
+                if (oItem != null)
                     if (pivot != oItem.Nombre)
                     {
                         if (sDatos == "")
                             sDatos = oItem.Codigo + "#Si#False";
                         else
-                            sDatos += ";"  +oItem.Codigo + "#Si#False";
+                            sDatos += ";" + oItem.Codigo + "#Si#False";
                         //sDatos += "#" + oDet.IdItem.Codigo + "#" + oDet.IdItem.Nombre + "#" + oDet.TrajoMuestra + "@";                   
                         pivot = oItem.Nombre;
                     }
-            }             
+            }
             TxtDatosCargados.Value = sDatos;
         }
 
@@ -784,7 +784,7 @@ namespace WebLab.Protocolos
             {
                 ddlEfector.SelectedValue = oTurno.IdEfectorSolicitante.IdEfector.ToString();
                 ddlSectorServicio.SelectedValue = oTurno.IdSector.ToString();
-                txtEspecialista.Text = oTurno.MatriculaEspecialista;                
+                txtEspecialista.Text = oTurno.MatriculaEspecialista;
                 ddlEspecialista.Items.Insert(0, new ListItem(oTurno.Especialista, oTurno.MatriculaEspecialista + '#' + oTurno.Especialista));
                 ddlEspecialista.SelectedValue = oTurno.MatriculaEspecialista + '#' + oTurno.Especialista;
                 ddlEspecialista.UpdateAfterCallBack = true;
@@ -829,7 +829,7 @@ namespace WebLab.Protocolos
                 ICriteria crit2 = m_session.CreateCriteria(typeof(TurnoDiagnostico));
                 crit2.Add(Expression.Eq("IdTurno", oTurno));
                 crit2.AddOrder(Order.Asc("IdTurnoDiagnostico"));// correccion para ingreso ordenado
-                 
+
                 IList diagnosticos = crit2.List();
 
                 foreach (TurnoDiagnostico oDiag in diagnosticos)
@@ -858,7 +858,7 @@ namespace WebLab.Protocolos
 
         private void MuestraDatos()
         {
-            Utility oUtil = new Utility();            
+            Utility oUtil = new Utility();
             Business.Data.Laboratorio.Protocolo oRegistro = new Business.Data.Laboratorio.Protocolo();
             oRegistro = (Business.Data.Laboratorio.Protocolo)oRegistro.Get(typeof(Business.Data.Laboratorio.Protocolo), int.Parse(Request["idProtocolo"].ToString()));
             if (oRegistro != null)
@@ -866,7 +866,7 @@ namespace WebLab.Protocolos
                 // si es modificacion no se recuerda analisis
                 chkRecordarPractica.Visible = false;
                 //fin si es modificacion no se recuerda analisis
-                oRegistro.GrabarAuditoriaProtocolo("Consulta", int.Parse(Session["idUsuario"].ToString()));                 
+                oRegistro.GrabarAuditoriaProtocolo("Consulta", int.Parse(Session["idUsuario"].ToString()));
                 if (oRegistro.IdTipoServicio.IdTipoServicio == 6)
                 {
                     lblSalaCama.Visible = false;
@@ -890,17 +890,27 @@ namespace WebLab.Protocolos
                 else
                     Session["idUrgencia"] = 0;
 
-                pnlIncidencia.Visible = true;
+
                 tituloCalidad.Visible = true;
+
+                pnlIncidencia.Visible = true;
                 this.IncidenciaEdit1.Visible = true;
-                this.IncidenciaEdit1.MostrarDatosdelProtocolo(oRegistro.IdProtocolo);
+                /*    this.IncidenciaEdit1.MostrarDatosdelProtocolo(oRegistro.IdProtocolo);                
 
+                    int cantidadIncidencias = oRegistro.getIncidencias();
+                    if (cantidadIncidencias > 0)
+                        inci.Visible = true;
+                    else
+                        inci.Visible = false;
+                        */
+                /*Carga de incidencias optimizado para traerlas de una unica vez*/
+                HashSet<int> incidencias =
+    IncidenciaEdit1.MostrarDatosdelProtocolo(
+        oRegistro.IdProtocolo);
+                int cantidadIncidencias = incidencias.Count;
+                inci.Visible = cantidadIncidencias > 0;
 
-                int cantidadIncidencias = oRegistro.getIncidencias();
-                if (cantidadIncidencias > 0)
-                    inci.Visible = true;
-                else
-                    inci.Visible = false;
+                /*Fin de incidencias*/
 
 
                 ///Cambiar de Paciente: LLeva a elección de un otro paciente para asignarlo al protocolo.
@@ -942,7 +952,7 @@ namespace WebLab.Protocolos
 
                 //ddlServicio.SelectedValue = oRegistro.IdTipoServicio.IdTipoServicio.ToString();
 
-             //   CargarItems();  ///Caro Performance no es necesario llamar nuevamente
+                //   CargarItems();  ///Caro Performance no es necesario llamar nuevamente
                 txtFecha.Value = oRegistro.Fecha.ToShortDateString();
                 txtFechaOrden.Value = oRegistro.FechaOrden.ToShortDateString();
                 txtFechaTomaMuestra.Value = oRegistro.FechaTomaMuestra.ToShortDateString();
@@ -955,27 +965,46 @@ namespace WebLab.Protocolos
                 txtNumeroOrigen.Text = oRegistro.NumeroOrigen;
                 txtNumeroOrigen2.Text = oRegistro.NumeroOrigen2;
 
-            
+
                 chkNotificar.Checked = oRegistro.Notificarresultado;
                 // muestra FIS
-                chkSinFIS.Checked = false;
-                chkSinFUC.Checked = false;
-                if (cantidadIncidencias > 0)
-                { 
-                    chkSinFIS.Checked = oRegistro.VerificaIncidencia(46);
-                    if (!chkSinFIS.Checked)
-                    {
-                        if (oRegistro.FechaInicioSintomas.Year != 1900)
-                            txtFechaFIS.Value = oRegistro.FechaInicioSintomas.ToShortDateString();
-                    }
-                    // muestra FUC
-                    chkSinFUC.Checked = oRegistro.VerificaIncidencia(47);
-                    if (!chkSinFUC.Checked)
-                    {
-                        if (oRegistro.FechaUltimoContacto.Year != 1900)
-                            txtFechaFUC.Value = oRegistro.FechaUltimoContacto.ToShortDateString();
-                    }
+                /*   chkSinFIS.Checked = false;
+                   chkSinFUC.Checked = false;
+                   if (cantidadIncidencias > 0)
+                   { 
+                       chkSinFIS.Checked = oRegistro.VerificaIncidencia(46);
+                       if (!chkSinFIS.Checked)
+                       {
+                           if (oRegistro.FechaInicioSintomas.Year != 1900)
+                               txtFechaFIS.Value = oRegistro.FechaInicioSintomas.ToShortDateString();
+                       }
+                       // muestra FUC
+                       chkSinFUC.Checked = oRegistro.VerificaIncidencia(47);
+                       if (!chkSinFUC.Checked)
+                       {
+                           if (oRegistro.FechaUltimoContacto.Year != 1900)
+                               txtFechaFUC.Value = oRegistro.FechaUltimoContacto.ToShortDateString();
+                       }
+                   }
+                   */
+                ////Verificacion nueva de incidencias
+                chkSinFIS.Checked = incidencias.Contains(46);
+                chkSinFUC.Checked = incidencias.Contains(47);
+
+                if (!chkSinFIS.Checked &&
+                    oRegistro.FechaInicioSintomas.Year != 1900)
+                {
+                    txtFechaFIS.Value =
+                        oRegistro.FechaInicioSintomas.ToShortDateString();
                 }
+
+                if (!chkSinFUC.Checked &&
+                    oRegistro.FechaUltimoContacto.Year != 1900)
+                {
+                    txtFechaFUC.Value =
+                        oRegistro.FechaUltimoContacto.ToShortDateString();
+                }
+                ///fin de Verificacion nueva de incidencias
 
                 if (oRegistro.IdCasoSISA > 0)
                 { lblNroSISA.Text = "Nro. SISA: " + oRegistro.IdCasoSISA.ToString(); lblNroSISA.Visible = true; }
@@ -1067,10 +1096,10 @@ namespace WebLab.Protocolos
                 }
 
                 ddlEfector.Items.Insert(0, new ListItem(oRegistro.IdEfectorSolicitante.Nombre, oRegistro.IdEfectorSolicitante.IdEfector.ToString()));
-                ddlEfector.SelectedValue = oRegistro.IdEfectorSolicitante.IdEfector.ToString();              
+                ddlEfector.SelectedValue = oRegistro.IdEfectorSolicitante.IdEfector.ToString();
 
                 ddlSectorServicio.SelectedValue = oRegistro.IdSector.IdSectorServicio.ToString();
-                
+
                 ///Carga de combos de Origen        
                 ddlOrigen.Items.Insert(0, new ListItem(oRegistro.IdOrigen.Nombre, oRegistro.IdOrigen.IdOrigen.ToString()));
                 ddlOrigen.SelectedValue = oRegistro.IdOrigen.IdOrigen.ToString();
@@ -1080,7 +1109,7 @@ namespace WebLab.Protocolos
                 ddlMuestra.SelectedValue = oRegistro.IdMuestra.ToString();
                 txtObservacion.Text = oRegistro.Observacion;
                 MostrarDeterminaciones(oRegistro);
-                
+
 
                 MostrarDiagnosticos(oRegistro);
                 //muestra enfermedad base
@@ -1096,7 +1125,7 @@ namespace WebLab.Protocolos
                 //chkImprimir.Visible = false;
                 //chkRecordarConfiguracion.Visible = false;
 
-               // Si esta anulado no se puede modificar independientemente del estado(no procesado, en proceso, terminado o restringido)
+                // Si esta anulado no se puede modificar independientemente del estado(no procesado, en proceso, terminado o restringido)
                 if (oRegistro.Estado == 2 && !oRegistro.Baja) btnGuardar.Visible = oC.ModificarProtocoloTerminado;
             }
         }
@@ -1113,48 +1142,48 @@ from sys_cie10 c with (nolock)
 inner join LAB_ProtocoloDiagnostico pd with (nolock) on c.id = pd.idDiagnostico
 where  pd.tipo='D' and pd.idProtocolo=" + oRegistro.IdProtocolo.ToString();
 
-            DataSet Ds = new DataSet();
-            SqlConnection conn = new SqlConnection(ConfigurationManager.ConnectionStrings["SIL_ReadOnly"].ConnectionString); ///Performance: conexion de solo lectura
-            SqlDataAdapter adapter = new SqlDataAdapter();
-            adapter.SelectCommand = new SqlCommand(m_strSQL, conn);
-            adapter.Fill(Ds);
+                DataSet Ds = new DataSet();
+                SqlConnection conn = new SqlConnection(ConfigurationManager.ConnectionStrings["SIL_ReadOnly"].ConnectionString); ///Performance: conexion de solo lectura
+                SqlDataAdapter adapter = new SqlDataAdapter();
+                adapter.SelectCommand = new SqlCommand(m_strSQL, conn);
+                adapter.Fill(Ds);
                 lstDiagnosticosFinal.Items.Clear(); diag.Visible = false;
-            for (int i = 0; i < Ds.Tables[0].Rows.Count; i++)
-            {
-                diag.Visible = true;
+                for (int i = 0; i < Ds.Tables[0].Rows.Count; i++)
+                {
+                    diag.Visible = true;
 
-                ListItem oDia = new ListItem();
-                oDia.Text = Ds.Tables[0].Rows[i][1].ToString();
-                oDia.Value = Ds.Tables[0].Rows[i][0].ToString();
+                    ListItem oDia = new ListItem();
+                    oDia.Text = Ds.Tables[0].Rows[i][1].ToString();
+                    oDia.Value = Ds.Tables[0].Rows[i][0].ToString();
                     lstDiagnosticosFinal.Items.Add(oDia);
 
 
+                }
+
+
+
+
+
+
+
+
+
+            }
+            else
+            {
+                //DiagnosticoP oD = new DiagnosticoP();
+                //oD = (DiagnosticoP)oD.Get(typeof(DiagnosticoP), oDiag.IdDiagnostico);
+
+                //ListItem oDia = new ListItem();
+                //oDia.Text = oD.Codigo + " - " + oD.Nombre;
+                //oDia.Value = oD.IdDiagnostico.ToString();
+                //lstDiagnosticosFinal.Items.Add(oDia);
             }
 
 
-
-          
-
-
-
-            
-
-                }
-                else
-                {
-                    //DiagnosticoP oD = new DiagnosticoP();
-                    //oD = (DiagnosticoP)oD.Get(typeof(DiagnosticoP), oDiag.IdDiagnostico);
-
-                    //ListItem oDia = new ListItem();
-                    //oDia.Text = oD.Codigo + " - " + oD.Nombre;
-                    //oDia.Value = oD.IdDiagnostico.ToString();
-                    //lstDiagnosticosFinal.Items.Add(oDia);
-                }
-             
-
         }
 
-        private void MostrarDeterminaciones(Protocolo oRegistro)
+        private void MostrarDeterminaciones_old(Protocolo oRegistro)
         {
             ///Agregar a la tabla las determinaciones para mostrarlas en el gridview                             
             //dtDeterminaciones = (System.Data.DataTable)(Session["Tabla1"]);
@@ -1165,9 +1194,9 @@ where  pd.tipo='D' and pd.idProtocolo=" + oRegistro.IdProtocolo.ToString();
             crit.AddOrder(Order.Asc("IdDetalleProtocolo"));
 
             IList items = crit.List();
-            string pivot = ""; 
+            string pivot = "";
             string sDatos = "";
-            HashSet<string> pivote  = new HashSet<string>();
+            HashSet<string> pivote = new HashSet<string>();
 
             foreach (DetalleProtocolo oDet in items)
             {
@@ -1183,28 +1212,135 @@ where  pd.tipo='D' and pd.idProtocolo=" + oRegistro.IdProtocolo.ToString();
                     pivot = oDet.IdItem.Nombre;
                     */
                     string estado = "0";
-                    if ((oDet.IdUsuarioValida > 0)  || (oDet.IdUsuarioValidaObservacion > 0)) //validado
+                    if ((oDet.IdUsuarioValida > 0) || (oDet.IdUsuarioValidaObservacion > 0)) //validado
                         estado = "2";
                     else
                     {
-                        if ((oDet.IdUsuarioResultado > 0) || (oDet.IdUsuarioObservacion> 0) ||  (oDet.Enviado==2)) //cargado
+                        if ((oDet.IdUsuarioResultado > 0) || (oDet.IdUsuarioObservacion > 0) || (oDet.Enviado == 2)) //cargado
                             estado = "1";
                     }
 
-                            if (sDatos == "")
+                    if (sDatos == "")
                         sDatos = oDet.IdItem.Codigo + "#" + oDet.TrajoMuestra + "#" + estado;
                     else
                         sDatos += ";" + oDet.IdItem.Codigo + "#" + oDet.TrajoMuestra + "#" + estado;
                     pivot = oDet.IdItem.Nombre;
                 }
 
-                
+
 
             }
 
             TxtDatosCargados.Value = sDatos;
 
-             
+
+        }
+
+        private void MostrarDeterminaciones(Protocolo oRegistro)
+        {
+            //12.11.2026 Carga de grilla y carga de hiddens
+            ///Agregar a la tabla las determinaciones para mostrarlas en el gridview                             
+
+            ISession m_session = NHibernateHttpModule.CurrentSession;
+            ICriteria crit = m_session.CreateCriteria(typeof(DetalleProtocolo));
+            crit.Add(Expression.Eq("IdProtocolo", oRegistro));
+            crit.AddOrder(Order.Asc("IdDetalleProtocolo"));
+            IList items = crit.List();
+
+            // 2) Todas las derivaciones del protocolo en una sola consulta (sin IN de ids)
+            IList derivaciones = m_session.CreateCriteria(typeof(Business.Data.Laboratorio.Derivacion))
+                .CreateAlias("IdDetalleProtocolo", "dp")
+                .Add(Expression.Eq("dp.IdProtocolo", oRegistro))
+                .List();
+
+            Dictionary<int, Business.Data.Laboratorio.Derivacion> derivacionesDict = new Dictionary<int, Business.Data.Laboratorio.Derivacion>();
+            foreach (Business.Data.Laboratorio.Derivacion d in derivaciones)
+                derivacionesDict[d.IdDetalleProtocolo.IdDetalleProtocolo] = d;
+
+
+            // 3) Primer recorrido: un codigo compuesto puede tener mas de un iddetalle con derivacion
+            // Guardamos el mayor estado de derivacion
+            Dictionary<int, Business.Data.Laboratorio.Derivacion> mejores = new Dictionary<int, Business.Data.Laboratorio.Derivacion>(); //conserva la derivación con mayor estado
+            Dictionary<int, int> estados = new Dictionary<int, int>();
+
+            foreach (DetalleProtocolo oDet in items)
+            {
+                int idItem = oDet.IdItem.IdItem;
+                // Calculamos el estado del detalle.
+                int estado = 0;
+
+                if (oDet.IdUsuarioValida > 0 || oDet.IdUsuarioValidaObservacion > 0)
+                    estado = 2;
+                else if (oDet.IdUsuarioResultado > 0 || oDet.IdUsuarioObservacion > 0 || oDet.Enviado == 2)
+                    estado = 1;
+
+                // Conservamos el estado más alto del ítem.
+                int estadoActual;
+                if (!estados.TryGetValue(idItem, out estadoActual) || estado > estadoActual)
+                    estados[idItem] = estado;
+
+                // Buscamos si este detalle tiene derivación.
+                Business.Data.Laboratorio.Derivacion oDeriva;
+                if (derivacionesDict.TryGetValue(oDet.IdDetalleProtocolo, out oDeriva))
+                {
+                    if (oDeriva != null)
+                    {
+                        Business.Data.Laboratorio.Derivacion mejorActual;
+                        if (!mejores.TryGetValue(idItem, out mejorActual) || oDeriva.Estado > mejorActual.Estado)
+                            mejores[idItem] = oDeriva;
+                    }
+
+                }
+
+                if (oDet.IdItem.esDerivado(oRegistro.IdEfector) && (oDet.TrajoMuestra == "No")) //Si la derivacion no tiene muestra no existe en LAB_derivacion
+                    estados[idItem] = 2;
+
+            }
+
+            //string pivot = "";
+            string sDatos = "", sDerivacion = "";
+            string sDatosTablaOriginal = ""; ;
+            HashSet<string> pivote = new HashSet<string>();
+            int nro = 0;
+            // 4) Segundo recorrido: misma lógica del código original (pivote), en el orden original
+            foreach (DetalleProtocolo oDet in items)
+            {
+                if (pivote.Add(oDet.IdItem.Nombre)) // Si Add devuelve True es porque lo agrego sin problemas de duplicados
+                {
+                    nro++;
+                    int estado = estados[oDet.IdItem.IdItem];
+
+                    if (sDatos == "")
+                        sDatos = oDet.IdItem.Codigo + "#" + oDet.TrajoMuestra + "#" + estado;
+                    else
+                        sDatos += ";" + oDet.IdItem.Codigo + "#" + oDet.TrajoMuestra + "#" + estado;
+
+                    // Recuperamos la mejor derivación del ítem.
+                    Business.Data.Laboratorio.Derivacion oDeriva;
+                    if (mejores.TryGetValue(oDet.IdItem.IdItem, out oDeriva))
+                    {
+                        if (sDerivacion == "")
+                            sDerivacion = oDet.IdItem.Codigo + "#" + oDeriva.IdDerivacion + "#" + oDeriva.Estado;
+                        else
+                            sDerivacion += ";" + oDet.IdItem.Codigo + "#" + oDeriva.IdDerivacion + "#" + oDeriva.Estado;
+                    }
+
+                    // Copia original de las determinaciones.
+                    string registro = nro + "#" +
+                                      oDet.IdItem.Codigo + "#" +
+                                      oDet.IdItem.Nombre + "#" +
+                                      oDet.TrajoMuestra + "#" +
+                                      estado;
+
+                    sDatosTablaOriginal += (sDatosTablaOriginal == "" ? "" : "@") + registro;
+                }
+
+            }
+
+            TxtDatosCargados.Value = sDatos;
+            TxtDatosDerivacion.Value = sDerivacion;
+            TxtDatosTablaOriginal.Value = sDatosTablaOriginal;
+
         }
 
         private void MostrarEnfermedadBase(Protocolo oRegistro)
@@ -1216,27 +1352,27 @@ from sys_cie10 c with (nolock)
 inner join LAB_ProtocoloDiagnostico pd with (nolock) on c.id = pd.idDiagnostico
 where pd.tipo='B' and pd.idProtocolo=" + oRegistro.IdProtocolo.ToString();
 
-                DataSet Ds = new DataSet();
-                SqlConnection conn = new SqlConnection(ConfigurationManager.ConnectionStrings["SIL_ReadOnly"].ConnectionString); ///Performance: conexion de solo lectura
-                SqlDataAdapter adapter = new SqlDataAdapter();
-                adapter.SelectCommand = new SqlCommand(m_strSQL, conn);
-                adapter.Fill(Ds);
-                
-                for (int i = 0; i < Ds.Tables[0].Rows.Count; i++)
+            DataSet Ds = new DataSet();
+            SqlConnection conn = new SqlConnection(ConfigurationManager.ConnectionStrings["SIL_ReadOnly"].ConnectionString); ///Performance: conexion de solo lectura
+            SqlDataAdapter adapter = new SqlDataAdapter();
+            adapter.SelectCommand = new SqlCommand(m_strSQL, conn);
+            adapter.Fill(Ds);
+
+            for (int i = 0; i < Ds.Tables[0].Rows.Count; i++)
             {
                 if (!oC.HabilitaEnfermedadBase)
                 {
                     CargarListaEnfermedadesBase();
 
                 }
-                string s_id=Ds.Tables[0].Rows[i][0].ToString();
-                string s_codigo= Ds.Tables[0].Rows[i][1].ToString();
-                ddlEnfermedadBase.SelectedValue = s_id;                
+                string s_id = Ds.Tables[0].Rows[i][0].ToString();
+                string s_codigo = Ds.Tables[0].Rows[i][1].ToString();
+                ddlEnfermedadBase.SelectedValue = s_id;
                 txtCodigoEnfermedadBase.Text = s_codigo;
-                txtCodigoEnfermedadBase.UpdateAfterCallBack=true;
+                txtCodigoEnfermedadBase.UpdateAfterCallBack = true;
                 ddlEnfermedadBase.UpdateAfterCallBack = true;
 
-                         }                
+            }
 
         }
 
@@ -1329,7 +1465,7 @@ where pd.tipo='B' and pd.idProtocolo=" + oRegistro.IdProtocolo.ToString();
                     else
                         btnSelObraSocial.Visible = false;
                 }
-              
+
 
                 if (oPaciente.IdEstado == 3)
                     logoRenaper.Visible = true;
@@ -1354,13 +1490,13 @@ where pd.tipo='B' and pd.idProtocolo=" + oRegistro.IdProtocolo.ToString();
                         lblAlertaProtocolo.Text = tieneingreso;
                         lblAlertaProtocolo.Visible = false;
                     }
-                }                             
+                }
 
 
                 string[] edad = oUtil.DiferenciaFechas(oPaciente.FechaNacimiento, DateTime.Now).Split(';');
                 lblEdad.Text = edad[0].ToString();
                 lblUnidadEdad.Text = " " + edad[1].ToUpper();
-              
+
                 lblFechaNacimiento.Text = "F.Nac.:" + oPaciente.FechaNacimiento.ToShortDateString();
                 txtTelefono.Text = oPaciente.InformacionContacto;
 
@@ -1374,10 +1510,10 @@ where pd.tipo='B' and pd.idProtocolo=" + oRegistro.IdProtocolo.ToString();
         {
             Utility oUtil = new Utility();
             string cacheKey = "";
-              string connReady = ConfigurationManager.ConnectionStrings["SIL_ReadOnly"].ConnectionString; ///Performance: conexion de solo lectura
+            string connReady = ConfigurationManager.ConnectionStrings["SIL_ReadOnly"].ConnectionString; ///Performance: conexion de solo lectura
 
             ddlMuestra.Items.Insert(0, new ListItem("--Seleccione Muestra--", "0"));
-            pnlMuestra.Visible = false;         
+            pnlMuestra.Visible = false;
 
 
             ///Carga de combos de tipos de servicios          
@@ -1400,35 +1536,35 @@ where pd.tipo='B' and pd.idProtocolo=" + oRegistro.IdProtocolo.ToString();
             ///Carga de grupos de numeración solo si el tipo de numeración es 2: por Grupos
             string str_condicion = ")";
             str_condicion = "  and fechaDesde<=getdate() and (fechaHasta='19000101' or fechahasta>getdate()) ))";
-            if ((Request["Operacion"].ToString() == "Modifica") && (Request["idProtocolo"]!=null))
-                 str_condicion += "  or exists (select 1 from LAB_Protocolo p WHERE p.idsector  = s.idSectorServicio and idProtocolo = " + Request["idProtocolo"].ToString() + ") ";
-          
-          
+            if ((Request["Operacion"].ToString() == "Modifica") && (Request["idProtocolo"] != null))
+                str_condicion += "  or exists (select 1 from LAB_Protocolo p WHERE p.idsector  = s.idSectorServicio and idProtocolo = " + Request["idProtocolo"].ToString() + ") ";
+
+
 
             string m_ssql = @"SELECT  s.idSectorServicio,  s.prefijo + ' - ' + s.nombre   as nombre FROM LAB_SectorServicio  S with (nolock) 
                              WHERE (baja = 0)  
                              and ( exists (select 1 from Lab_SectorServicioEfector SE 
-                                            where SE.idSectorServicio=S.idSectorServicio and se.idefector="+oUser.IdEfector.IdEfector.ToString()+ str_condicion +@" order by nombre";
+                                            where SE.idSectorServicio=S.idSectorServicio and se.idefector=" + oUser.IdEfector.IdEfector.ToString() + str_condicion + @" order by nombre";
 
             //oUtil.CargarCombo(ddlSectorServicio, m_ssql, "idSectorServicio", "nombre", connReady);
-             cacheKey = $"CAT_Servicio_{oUser.IdEfector.IdEfector}_{Request["idServicio"]}";
+            cacheKey = $"CAT_Servicio_{oUser.IdEfector.IdEfector}_{Request["idServicio"]}";
             Business.Helpers.ComboCache.CargarCombo(ddlSectorServicio, cacheKey, m_ssql, "idSectorServicio", "nombre", connReady);
 
             ddlSectorServicio.Items.Insert(0, new ListItem("Seleccione", "0"));
-        /*    if (oC.IdSectorDefecto > 0)
-            {
-                ddlSectorServicio.SelectedValue = oC.IdSectorDefecto.ToString();
-                //  ddlSectorServicio.Visible = false;
-            }*/
+            /*    if (oC.IdSectorDefecto > 0)
+                {
+                    ddlSectorServicio.SelectedValue = oC.IdSectorDefecto.ToString();
+                    //  ddlSectorServicio.Visible = false;
+                }*/
 
             /////////////////////////////////////////////CODIGO DE BARRAS//////////////////////////////////////////////////////////////////////
             tab3Titulo.Visible = false;
             pnlEtiquetas.Visible = false;
 
             ConfiguracionCodigoBarra oConfiguracion = new ConfiguracionCodigoBarra();
-            oConfiguracion = (ConfiguracionCodigoBarra)oConfiguracion.Get(typeof(ConfiguracionCodigoBarra), "IdTipoServicio", oServicio,"IdEfector", oUser.IdEfector); //Multiefector: filtrar por efector
-            if (oConfiguracion == null)          
-                ddlImpresoraEtiqueta.Visible = false;            
+            oConfiguracion = (ConfiguracionCodigoBarra)oConfiguracion.Get(typeof(ConfiguracionCodigoBarra), "IdTipoServicio", oServicio, "IdEfector", oUser.IdEfector); //Multiefector: filtrar por efector
+            if (oConfiguracion == null)
+                ddlImpresoraEtiqueta.Visible = false;
             else
             {
                 if (oConfiguracion.Habilitado)
@@ -1436,11 +1572,11 @@ where pd.tipo='B' and pd.idProtocolo=" + oRegistro.IdProtocolo.ToString();
                     m_ssql = "SELECT idImpresora, nombre FROM LAB_Impresora with (nolock) where idEfector=" + oUser.IdEfector.IdEfector.ToString() + " order by nombre";  //MultiEfector
                                                                                                                                                                           //oUtil.CargarCombo(ddlImpresora, m_ssql, "nombre", "nombre");
 
-                     oUtil.CargarCombo(ddlImpresoraEtiqueta, m_ssql, "nombre", "nombre", connReady);                 
-                 //   cacheKey = $"CAT_ImpresoraEtiqueta_{oUser.IdEfector.IdEfector}";
-                  //  Business.Helpers.ComboCache.CargarCombo(ddlImpresoraEtiqueta, cacheKey, m_ssql, "nombre", "nombre", connReady);
+                    oUtil.CargarCombo(ddlImpresoraEtiqueta, m_ssql, "nombre", "nombre", connReady);
+                    //   cacheKey = $"CAT_ImpresoraEtiqueta_{oUser.IdEfector.IdEfector}";
+                    //  Business.Helpers.ComboCache.CargarCombo(ddlImpresoraEtiqueta, cacheKey, m_ssql, "nombre", "nombre", connReady);
                     ddlImpresoraEtiqueta.Items.Insert(0, new ListItem("Seleccione impresora", "0"));
-                  
+
 
 
                     if ((Request["Operacion"].ToString() == "Alta") ||
@@ -1449,8 +1585,8 @@ where pd.tipo='B' and pd.idProtocolo=" + oRegistro.IdProtocolo.ToString();
                   (Request["Operacion"].ToString() == "AltaDerivacionMultiEfector") ||
                   (Request["Operacion"].ToString() == "AltaPeticion") ||
                   (Request["Operacion"].ToString() == "AltaFFEE") ||
-                  (Request["Operacion"].ToString() == "AltaDerivacionMultiEfectorLote") )
-                  
+                  (Request["Operacion"].ToString() == "AltaDerivacionMultiEfectorLote"))
+
                     {
                         pnlImpresoraAlta.Visible = true;
                         pnlEtiquetas.Visible = false;
@@ -1509,13 +1645,13 @@ ORDER BY numeroP";
                     lblMensajeImpresion.Text = "No se ha habilitado la impresion de etiquetas";
                     lblMensajeImpresion.UpdateAfterCallBack = true;
                 }
-                 
-                
+
+
             }
 
 
 
-           
+
 
             //////////////////////////////////////////////////
 
@@ -1525,7 +1661,7 @@ ORDER BY numeroP";
             m_ssql = " SELECT  idOrigen, nombre FROM LAB_Origen with (nolock) WHERE (baja = 0)";
             if (oC.OrigenHabilitado != "")
                 m_ssql = m_ssql + " and idOrigen in (" + oC.OrigenHabilitado + ")";
-            
+
             //oUtil.CargarCombo(ddlOrigen, m_ssql, "idOrigen", "nombre", connReady);
             cacheKey = "CAT_Origen";
             Business.Helpers.ComboCache.CargarCombo(ddlOrigen, cacheKey, m_ssql, "idOrigen", "nombre", connReady);
@@ -1535,8 +1671,8 @@ ORDER BY numeroP";
 
             ///Carga de combos de Prioridad
             m_ssql = " SELECT idPrioridad, nombre FROM LAB_Prioridad with (nolock) WHERE (baja = 0)";
-         //   oUtil.CargarCombo(ddlPrioridad, m_ssql, "idPrioridad", "nombre", connReady);
-          ///  CargarComboDesdeCache(ddlPrioridad, "pioridad", m_ssql, "idPrioridad", "nombre");
+            //   oUtil.CargarCombo(ddlPrioridad, m_ssql, "idPrioridad", "nombre", connReady);
+            ///  CargarComboDesdeCache(ddlPrioridad, "pioridad", m_ssql, "idPrioridad", "nombre");
             cacheKey = "CAT_Prioridad";
             Business.Helpers.ComboCache.CargarCombo(ddlPrioridad, cacheKey, m_ssql, "idPrioridad", "nombre", connReady);
 
@@ -1554,7 +1690,7 @@ ORDER BY numeroP";
                 m_ssql = @"SELECT idMuestra, nombre + ' - ' + codigo as nombre FROM LAB_Muestra  M with (nolock)
                             where (tipo=0 or tipo=1)";
                 if (Request["Operacion"].ToString() != "Modifica")  //alta
-                    m_ssql += " and baja=0 and exists (select 1 from lab_muestraEfector E  with (nolock) where M.idMuestra = E.idmuestra and E.idefector = " + oUser.IdEfector.IdEfector.ToString()+")"; //Multiefector";
+                    m_ssql += " and baja=0 and exists (select 1 from lab_muestraEfector E  with (nolock) where M.idMuestra = E.idmuestra and E.idefector = " + oUser.IdEfector.IdEfector.ToString() + ")"; //Multiefector";
                 m_ssql += " order by nombre ";
                 oUtil.CargarCombo(ddlMuestra, m_ssql, "idMuestra", "nombre", connReady);
 
@@ -1564,10 +1700,10 @@ ORDER BY numeroP";
                 ddlMuestra.Items.Insert(0, new ListItem("--Seleccione Muestra--", "0"));
 
                 ////Carga de combo de enfermedad base
-                if (oC.HabilitaEnfermedadBase) 
+                if (oC.HabilitaEnfermedadBase)
                 {
                     CargarListaEnfermedadesBase();
-                    
+
                 }
                 else pnlEnfermedadBase.Visible = false;
 
@@ -1577,15 +1713,15 @@ ORDER BY numeroP";
             m_ssql = "SELECT idEfector, nombre FROM sys_Efector  E  (nolock) ";
 
             //if (Request["Operacion"].ToString() != "Modifica")  //alta
-                m_ssql += " where exists (select 1 from LAB_EfectorRelacionado R (nolock) where E.idEfector = R.idEfectorRel and R.idefector = " + oUser.IdEfector.IdEfector.ToString() +
-                    ")  or (E.idEfector="+oC.IdEfector.IdEfector.ToString()+ @" )";
-           
-           m_ssql += " order by nombre ";
+            m_ssql += " where exists (select 1 from LAB_EfectorRelacionado R (nolock) where E.idEfector = R.idEfectorRel and R.idefector = " + oUser.IdEfector.IdEfector.ToString() +
+                ")  or (E.idEfector=" + oC.IdEfector.IdEfector.ToString() + @" )";
+
+            m_ssql += " order by nombre ";
             //oUtil.CargarCombo(ddlEfector, m_ssql, "idEfector", "nombre", connReady);
-            cacheKey =  $"CAT_Efector_{oUser.IdEfector.IdEfector}_{Session["idServicio"]}";
+            cacheKey = $"CAT_Efector_{oUser.IdEfector.IdEfector}_{Session["idServicio"]}";
             Business.Helpers.ComboCache.CargarCombo(ddlEfector, cacheKey, m_ssql, "idEfector", "nombre", connReady);
             ddlEfector.SelectedValue = oC.IdEfector.IdEfector.ToString();
-            
+
 
             //////////////Carga de combos de Medicos Solicitantes
             //if (Request["Operacion"].ToString()=="Carga")///muestra solo los activos
@@ -1600,17 +1736,17 @@ ORDER BY numeroP";
 
             //if (Session["idServicio"].ToString() == "3")///Se agrega para todos los efectores y solo para servicio microbiologia
             //{
-                
-                m_ssql = "SELECT idCaracter, nombre   FROM LAB_Caracter with (nolock) ";
-                //oUtil.CargarCombo(ddlCaracter, m_ssql, "idCaracter", "nombre", connReady);
-                Business.Helpers.ComboCache.CargarCombo (ddlCaracter, "CAT_Caracter", m_ssql, "idCaracter", "nombre", connReady);
-                ddlCaracter.Items.Insert(0, new ListItem("--Seleccione Caracteristica--", "0"));
-                
-                if (ddlCaracter.Items.Count > 1) ///Se agrega para todos los efectores y solo para servicio microbiologia
-                {
-                    lblCaracterSisa.Visible = true;
-                    ddlCaracter.Visible = true;
-                }
+
+            m_ssql = "SELECT idCaracter, nombre   FROM LAB_Caracter with (nolock) ";
+            //oUtil.CargarCombo(ddlCaracter, m_ssql, "idCaracter", "nombre", connReady);
+            Business.Helpers.ComboCache.CargarCombo(ddlCaracter, "CAT_Caracter", m_ssql, "idCaracter", "nombre", connReady);
+            ddlCaracter.Items.Insert(0, new ListItem("--Seleccione Caracteristica--", "0"));
+
+            if (ddlCaracter.Items.Count > 1) ///Se agrega para todos los efectores y solo para servicio microbiologia
+            {
+                lblCaracterSisa.Visible = true;
+                ddlCaracter.Visible = true;
+            }
             //}
             //else
             //    ddlCaracter.Items.Insert(0, new ListItem("", "0"));
@@ -1628,7 +1764,7 @@ ORDER BY numeroP";
 
             m_ssql = "SELECT I.idItem as idItem, I.nombre + ' - ' + I.codigo as nombre " +
                   " FROM Lab_item I with (nolock) " +
-                  " inner join lab_itemEfector IE with (nolock) on IE.idItem= I.iditem and ie.idefector=" + oC.IdEfector.IdEfector.ToString()+
+                  " inner join lab_itemEfector IE with (nolock) on IE.idItem= I.iditem and ie.idefector=" + oC.IdEfector.IdEfector.ToString() +
                   " INNER JOIN Lab_area A with (nolock) ON A.idArea= I.idArea " +
                   " where A.baja=0 and I.baja=0 and  IE.disponible=1 and A.idtipoServicio= " + Session["idServicio"].ToString() + " AND (I.tipo= 'P') order by I.nombre ";
 
@@ -1639,7 +1775,7 @@ ORDER BY numeroP";
 
             cacheKey = $"CAT_Rutina_{oUser.IdEfector.IdEfector}_{Session["idServicio"]}";
             Business.Helpers.ComboCache.CargarCombo(ddlRutina, cacheKey, m_ssql, "idRutina", "nombre", connReady);
-        //    oUtil.CargarCombo(ddlRutina, m_ssql, "idRutina", "nombre", connReady);
+            //    oUtil.CargarCombo(ddlRutina, m_ssql, "idRutina", "nombre", connReady);
             ddlRutina.Items.Insert(0, new ListItem("Seleccione una rutina", "0"));
 
             ddlItem.UpdateAfterCallBack = true;
@@ -1662,7 +1798,7 @@ ORDER BY numeroP";
 
             if (Request["Operacion"].ToString() == "AltaDerivacion") IniciarValores(oC);
 
-          
+
 
             ///Carga de determinaciones y rutinas dependen de la selección del tipo de servicio
             CargarItems();
@@ -1696,7 +1832,7 @@ ORDER BY numeroP";
             oUtil = null;
         }
 
-       
+
 
         private void CargarListaEnfermedadesBase()
         {
@@ -1809,8 +1945,8 @@ ORDER BY numeroP";
                                     chkRecordarPractica.Checked = true;
                             }
                             break;
-                        case "prácticas":   if(Request["idServicio"] == "1") TxtDatosCargados.Value = s_control[1].ToString(); break;
-                        case "prácticasMicro":   if(Request["idServicio"] == "3")  TxtDatosCargados.Value = s_control[1].ToString(); break;
+                        case "prácticas": if (Request["idServicio"] == "1") TxtDatosCargados.Value = s_control[1].ToString(); break;
+                        case "prácticasMicro": if (Request["idServicio"] == "3") TxtDatosCargados.Value = s_control[1].ToString(); break;
                         //case "ddlImpresora":
                         //    ddlImpresora.SelectedValue = s_control[1].ToString(); break;
 
@@ -1834,29 +1970,29 @@ ORDER BY numeroP";
             /// 
             string str_condicion = "";
             ///Caro: en el caso de modificacion agrego que cargue las determinaciones que estan en el protocolo independientemente si estan activas o no
-            if ((Request["Operacion"].ToString() == "Modifica") && (Request["idProtocolo"]!=null))
+            if ((Request["Operacion"].ToString() == "Modifica") && (Request["idProtocolo"] != null))
                 str_condicion = "  or exists(select 1 from LAB_DetalleProtocolo p WHERE p.iditem = I.iditem and idProtocolo = " + Request["idProtocolo"].ToString() + ") ";
 
-            
+
 
             string m_ssql = @"SELECT I.idItem as idItem, I.codigo as codigo, I.nombre as nombre, I.nombre + ' - ' + I.codigo as nombreLargo,  IE.disponible 
                              FROM Lab_item I with (nolock) 
                              inner join lab_itemEfector IE  with (nolock) on I.idItem= IE.idItem and Ie.idefector=" + oC.IdEfector.IdEfector.ToString() + //MultiEfector 
                              @" INNER JOIN Lab_area A with (nolock) ON A.idArea= I.idArea 
-                             where (A.baja=0 and I.baja=0 and IE.disponible=1  and  A.idtipoServicio= " + Session["idServicio"].ToString() + @" AND (I.tipo= 'P')) "+
+                             where (A.baja=0 and I.baja=0 and IE.disponible=1  and  A.idtipoServicio= " + Session["idServicio"].ToString() + @" AND (I.tipo= 'P')) " +
                              str_condicion + @"order by I.nombre ";
 
 
-             
+
 
             SqlConnection strconn = new SqlConnection(ConfigurationManager.ConnectionStrings["SIL_ReadOnly"].ConnectionString); ///Performance: conexion de solo lectura            
             SqlDataAdapter da = new SqlDataAdapter(m_ssql, strconn);
             DataSet ds = new DataSet();
             da.Fill(ds, "T");
 
-            
+
             //Caro: Nomenclador es necesario cargar ddlitem porque ya se carga en CargarListas()
-   ///         ddlItem.Items.Insert(0, new ListItem("", "0"));
+            ///         ddlItem.Items.Insert(0, new ListItem("", "0"));
 
             string sTareas = "";
             for (int i = 0; i < ds.Tables["T"].Rows.Count; i++)
@@ -1865,7 +2001,7 @@ ORDER BY numeroP";
             }
             txtTareas.Value = sTareas;
 
-          
+
             m_ssql = null;
             oUtil = null;
         }
@@ -1915,7 +2051,7 @@ ORDER BY numeroP";
 
                                 ImprimirCodigoBarrasAreas(oRegistro, s_AreasCodigosBarras, ddlImpresoraEtiqueta.SelectedItem.Text);
                             }
-                           
+
                         }
 
 
@@ -1952,7 +2088,7 @@ ORDER BY numeroP";
 
 
                     }
-                    
+
 
                     if ((Request["Operacion"].ToString() == "AltaPeticion") && (Request["idPeticion"] != null))
                         ActualizarPeticion(Request["idPeticion"].ToString(), oRegistro);
@@ -1994,7 +2130,7 @@ ORDER BY numeroP";
                             oRegistroAnterior = (Business.Data.Laboratorio.Protocolo)oRegistroAnterior.Get(typeof(Protocolo), int.Parse(Request["idProtocolo"].ToString()));
                             ActualizarEstadoDerivacion(oRegistro, oRegistroAnterior);
                             VerificacionEstadoLote(oRegistro, oRegistroAnterior);
-                            if(Request["Operacion"].ToString() == "AltaDerivacionMultiEfector")
+                            if (Request["Operacion"].ToString() == "AltaDerivacionMultiEfector")
                                 Response.Redirect("DerivacionMultiEfector.aspx?idEfectorSolicitante=" + Request["idEfectorSolicitante"].ToString() + "&idServicio=" + Session["idServicio"].ToString());
                             else
                                 Response.Redirect("DerivacionMultiEfectorLote.aspx?idEfectorSolicitante=" + Request["idEfectorSolicitante"].ToString() + "&idServicio=" + Session["idServicio"].ToString() + "&idLote=" + Request["idLote"]);
@@ -2003,7 +2139,7 @@ ORDER BY numeroP";
                         else
                         {
                             if (Request["Operacion"].ToString() == "AltaFFEE")
-                                Response.Redirect("DefaultFFEE2.aspx?idServicio=" + Session["idServicio"].ToString() + "&idUrgencia=0", false); 
+                                Response.Redirect("DefaultFFEE2.aspx?idServicio=" + Session["idServicio"].ToString() + "&idUrgencia=0", false);
                             else
                             {
                                 if (Request["Operacion"].ToString() == "AltaPeticion")
@@ -2011,36 +2147,36 @@ ORDER BY numeroP";
                                 else
                                 {
                                     if (Session["idServicio"].ToString() == "3") { Session["idUrgencia"] = "0"; }
-                                if (Session["idUrgencia"] != null)
-                                {
-                                    switch (Session["idUrgencia"].ToString())
+                                    if (Session["idUrgencia"] != null)
                                     {
-                                        case "1": /// va directo a la carga de protocolo      
-                                            {
-                                                Session["Parametros"] = oRegistro.IdProtocolo.ToString();
-                                                Response.Redirect("../resultados/ResultadoEdit2.aspx?idServicio=1&Operacion=Carga&idProtocolo=" + oRegistro.IdProtocolo.ToString() + "&Index=0&Parametros=" + oRegistro.IdProtocolo.ToString() + "&idArea=0&urgencia=1&validado=0&modo=Normal");
-                                            }
-                                            break;
-                                        case "2": // va a la carga de otro protocolo con urgencia
-                                            Response.Redirect("Default2.aspx?idServicio=" + Session["idServicio"].ToString() + "&idUrgencia=2", false); break;
-                                        case "0":
-                                            Response.Redirect("Default2.aspx?idServicio=" + Session["idServicio"].ToString() + "&idUrgencia=0", false); break;
+                                        switch (Session["idUrgencia"].ToString())
+                                        {
+                                            case "1": /// va directo a la carga de protocolo      
+                                                {
+                                                    Session["Parametros"] = oRegistro.IdProtocolo.ToString();
+                                                    Response.Redirect("../resultados/ResultadoEdit2.aspx?idServicio=1&Operacion=Carga&idProtocolo=" + oRegistro.IdProtocolo.ToString() + "&Index=0&Parametros=" + oRegistro.IdProtocolo.ToString() + "&idArea=0&urgencia=1&validado=0&modo=Normal");
+                                                }
+                                                break;
+                                            case "2": // va a la carga de otro protocolo con urgencia
+                                                Response.Redirect("Default2.aspx?idServicio=" + Session["idServicio"].ToString() + "&idUrgencia=2", false); break;
+                                            case "0":
+                                                Response.Redirect("Default2.aspx?idServicio=" + Session["idServicio"].ToString() + "&idUrgencia=0", false); break;
+                                        }
                                     }
+                                    else
+                                        Response.Redirect("Default2.aspx?idServicio=" + Session["idServicio"].ToString() + "&idUrgencia=0", false);
                                 }
-                                else
-                                    Response.Redirect("Default2.aspx?idServicio=" + Session["idServicio"].ToString() + "&idUrgencia=0", false);
-                                    }
                             }
                         }
                     }
                 }
-          else
-            {
+                else
+                {
                     Response.Redirect("ProtocoloMensaje.aspx?error=1");
-             
+
+                }
             }
-            }
-           
+
 
         }
 
@@ -2144,14 +2280,14 @@ ORDER BY numeroP";
                 string exception = ex.Message;
             }
         }
-      
+
 
         private void ActualizarEstadoDerivacion(Protocolo oRegistro, Protocolo oRegistroAnterior)
         {
-           
+
             DetalleProtocolo dp = new DetalleProtocolo();
             dp.ActualizarItemsDerivados(oRegistro, oRegistroAnterior, Convert.ToInt32(Request["idLote"]), oUser);
-           
+
             //Business.Data.Laboratorio.Derivacion oDerivacion = new Business.Data.Laboratorio.Derivacion();
             //oDerivacion.MarcarComoRecibidas(oRegistroAnterior,oRegistro, oUser, Convert.ToInt32(Request["idLote"]));
             //Business.Data.Laboratorio.DetalleProtocolo oDetalle = new Business.Data.Laboratorio.DetalleProtocolo();
@@ -2210,7 +2346,7 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
 
         private void ImprimirCodigoBarrasAreas_old(Protocolo oProt, string s_listaAreas, string impresora)
         {
-           
+
             string[] tabla = s_listaAreas.Split(',');
 
 
@@ -2236,7 +2372,7 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
 
                 string query = @" INSERT INTO LAB_ProtocoloEtiqueta
                     (idProtocolo ,idEfector  ,[idArea]  ,[idItem]      ,[impresora],fechaRegistro )
-     VALUES   ( " + oProt.IdProtocolo.ToString() + "," + oUser.IdEfector.IdEfector.ToString()+"," + s_area + ",0,'" + impresora + "' , getdate()    )";
+     VALUES   ( " + oProt.IdProtocolo.ToString() + "," + oUser.IdEfector.IdEfector.ToString() + "," + s_area + ",0,'" + impresora + "' , getdate()    )";
                 SqlCommand cmd = new SqlCommand(query, conn);
 
 
@@ -2402,7 +2538,7 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
         private void ActualizarTurno(string p, Business.Data.Laboratorio.Protocolo oRegistro)
         {
             Turno oTurno = new Turno();
-            oTurno = (Turno)oTurno.Get(typeof(Turno),int.Parse( p));
+            oTurno = (Turno)oTurno.Get(typeof(Turno), int.Parse(p));
             if (oTurno != null)
             {
                 oTurno.IdProtocolo = oRegistro.IdProtocolo;
@@ -2450,7 +2586,7 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                 //TipoServicio oServicio = new TipoServicio();
                 //oServicio = (TipoServicio)oServicio.Get(typeof(TipoServicio), int.Parse(Session["idServicio"].ToString()));
                 //oRegistro.IdTipoServicio = oServicio;
-               
+
 
                 oRegistro.Notificarresultado = chkNotificar.Checked;
 
@@ -2470,15 +2606,15 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                 bool grabarincidenciafuc = false;
                 oRegistro.FechaInicioSintomas = DateTime.Parse("01/01/1900");
                 oRegistro.FechaUltimoContacto = DateTime.Parse("01/01/1900");
-                oRegistro.IdCaracter =int.Parse( ddlCaracter.SelectedValue);
+                oRegistro.IdCaracter = int.Parse(ddlCaracter.SelectedValue);
                 if (VerificaObligatoriedadFIS())
                 //if ((ddlCaracter.SelectedValue == "1") || (ddlCaracter.SelectedValue == "8") || (ddlCaracter.SelectedValue == "9")) //SOSPECHOSO O DETECTAR O REINFECCION
                 {
                     if (chkSinFIS.Checked) grabarincidenciafis = true;
                     else oRegistro.FechaInicioSintomas = DateTime.Parse(txtFechaFIS.Value);
-                                        
-                        
-                      
+
+
+
                 }
                 if (ddlCaracter.SelectedValue == "4")  //CONTACTO
                 {
@@ -2491,17 +2627,17 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                 DateTime fechaFis; DateTime fechaFuc;
 
                 if (DateTime.TryParse(txtFechaFIS.Value, out fechaFis))
-                
+
                     oRegistro.FechaInicioSintomas = fechaFis;
-                
+
 
                 if (DateTime.TryParse(txtFechaFUC.Value, out fechaFuc))
-                
+
                     oRegistro.FechaUltimoContacto = fechaFuc;
 
                 oRegistro.Fecha = DateTime.Parse(txtFecha.Value);
                 oRegistro.FechaOrden = DateTime.Parse(txtFechaOrden.Value);
-                oRegistro.FechaTomaMuestra= DateTime.Parse(txtFechaTomaMuestra.Value);
+                oRegistro.FechaTomaMuestra = DateTime.Parse(txtFechaTomaMuestra.Value);
                 oRegistro.FechaRetiro = DateTime.Parse("01/01/1900"); //DateTime.Parse(txtFechaEntrega.Value);
 
                 oRegistro.IdEfectorSolicitante = (Efector)oEfector.Get(typeof(Efector), int.Parse(ddlEfector.SelectedValue));
@@ -2515,7 +2651,7 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                     if (oRegistro.IdPaciente != oPaciente)
                         oRegistro.GrabarAuditoriaProtocolo("Cambia de Paciente", int.Parse(Session["idUsuario"].ToString()));
                 }
-                if (txtTelefono.Text!="")
+                if (txtTelefono.Text != "")
                 { oPaciente.InformacionContacto = txtTelefono.Text;
                     oPaciente.FechaUltimaActualizacion = DateTime.Now;
                     oPaciente.Save();
@@ -2526,9 +2662,9 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
 
 
                 oRegistro.Edad = int.Parse(lblEdad.Text);
-               
-                    oRegistro.NumeroOrigen = txtNumeroOrigen.Text;
-                oRegistro.NumeroOrigen2 = txtNumeroOrigen2.Text.Replace("HISOP00","").Replace("HISOP0","").Replace("HISOP", "");
+
+                oRegistro.NumeroOrigen = txtNumeroOrigen.Text;
+                oRegistro.NumeroOrigen2 = txtNumeroOrigen2.Text.Replace("HISOP00", "").Replace("HISOP0", "").Replace("HISOP", "");
 
                 switch (lblUnidadEdad.Text.Trim())
                 {
@@ -2546,19 +2682,19 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                     case 3: oRegistro.Sexo = "M"; break;
                 }
 
-               
+
                 oRegistro.Embarazada = "N";
                 oRegistro.Sala = txtSala.Text;
                 oRegistro.Cama = txtCama.Text;
 
 
-                 ObraSocial oObraSocial = new ObraSocial();
-                oRegistro.IdObraSocial =   (ObraSocial)oObraSocial.Get(typeof(ObraSocial), -1);
-                
-                    oRegistro.NombreObraSocial = lblObraSocial.Text;
-                
+                ObraSocial oObraSocial = new ObraSocial();
+                oRegistro.IdObraSocial = (ObraSocial)oObraSocial.Get(typeof(ObraSocial), -1);
 
-                
+                oRegistro.NombreObraSocial = lblObraSocial.Text;
+
+
+
                 oRegistro.CodOs = int.Parse(CodOS.Value);
                 oRegistro.IdOrigen = (Origen)oOrigen.Get(typeof(Origen), int.Parse(this.ddlOrigen.SelectedValue));
                 oRegistro.IdPrioridad = (Prioridad)oPri.Get(typeof(Prioridad), int.Parse(this.ddlPrioridad.SelectedValue));
@@ -2571,6 +2707,7 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                     oRegistro.IpCarga = "";
                     oRegistro.Impres = ddlImpresoraEtiqueta.SelectedItem.Text;
                     oRegistro.ObservacionResultado = ""; //20.10.2026 En alta: instanciar valor //En Modificacion: mantener el valor cargado
+                    oRegistro.FechaFinalizacion = DateTime.Parse("01/01/1900"); ///En alta: instanciar valor //En Modificacion: mantener el valor cargado
                 }
 
                 ///separar medico
@@ -2589,7 +2726,7 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
 
                     apellidoynombre = fila[1].ToString();
                     string[] fila2 = apellidoynombre.Split('-');
-                    apellidoynombre= fila2[0].ToString().TrimEnd();
+                    apellidoynombre = fila2[0].ToString().TrimEnd();
                 }
                 oRegistro.Especialista = apellidoynombre; // ddlEspecialista.SelectedItem.Text;
                 oRegistro.MatriculaEspecialista = matricula; // ddlEspecialista.SelectedValue;
@@ -2618,32 +2755,41 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                 oRegistro.Save();
                 oRegistro.ActualizarNumeroDesdeID();
 
-               
+
 
 
 
 
                 if (Request["Operacion"].ToString() != "Modifica") { if (Request["Operacion"].ToString() != "AltaPeticion") { if (Session["idUrgencia"] != null) { if (Session["idUrgencia"].ToString() == "0") AlmacenarSesion(oC); } } }
-                    if (Request["Operacion"].ToString() == "AltaDerivacion") AlmacenarSesion(oC);
+                if (Request["Operacion"].ToString() == "AltaDerivacion") AlmacenarSesion(oC);
                 if (Request["Operacion"].ToString() == "Modifica") Session["Etiquetadora"] = ddlImpresora2.SelectedValue; //26.08.2026 si guardo desde modficicacion que recuerde la impresora seleccionada
                 //   if (Request["idSolicitudScreening"] != null) ActualizarSolicitudScreening(Request["idSolicitudScreening"].ToString(),oRegistro);
                 GuardarDiagnosticos(oRegistro);
-                if (oRegistro.IdTipoServicio.IdTipoServicio==3) GuardarEnfermedadBase(oRegistro);
+                if (oRegistro.IdTipoServicio.IdTipoServicio == 3) GuardarEnfermedadBase(oRegistro);
 
-                GuardarDetalle(oRegistro);
-                //GuardarDiagnosticos(oRegistro);
+                //if ((HayCambiosDeterminaciones()) &&   (Request["Operacion"].ToString() == "Modifica"))
+                //        GuardarDetalle(oRegistro);
+                if (Request["Operacion"].ToString() == "Modifica")
+                {
+                    if (HayCambiosDeterminaciones())
+                        GuardarDetalle(oRegistro);
+                }
+                else
+                    GuardarDetalle(oRegistro);
+
+
                 this.IncidenciaEdit1.GuardarProtocoloIncidencia(oRegistro);
                 if (grabarincidenciafis)
                     oRegistro.GeneraIncidenciaAutomatica(46, int.Parse(Session["idUsuario"].ToString()));
                 if (grabarincidenciafuc)
                     oRegistro.GeneraIncidenciaAutomatica(47, int.Parse(Session["idUsuario"].ToString()));
-            /*    if ((!grabarincidenciafis) && (!grabarincidenciafuc))
-                    oRegistro.BorrarIncidenciasFISyFUC(int.Parse(Session["idUsuario"].ToString()));
-                    */
-               
+                /*    if ((!grabarincidenciafis) && (!grabarincidenciafuc))
+                        oRegistro.BorrarIncidenciasFISyFUC(int.Parse(Session["idUsuario"].ToString()));
+                        */
+
 
                 //oRegistro.VerificarExisteNumeroAsignado();
-                
+
                 oRegistro.GrabarAuditoriaProtocolo(Request["Operacion"].ToString(), int.Parse(Session["idUsuario"].ToString()));
 
                 ///cambair estado
@@ -2664,24 +2810,30 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                 }
               */
 
-                 if (oRegistro.ValidadoTotal(Request["Operacion"].ToString(), int.Parse(oUser.IdUsuario.ToString())))
-                  {
-                      oRegistro.Estado = 2;  //validado total (cerrado);
-                                              //oProtocolo.ActualizarResultados(Request["Operacion"].ToString(), int.Parse(Session["idUsuario"].ToString()));
-                      if (!oRegistro.Notificarresultado) // no se notifica a sips
-                          oRegistro.Estado = 3; ///Accceso Restringido;
-                  }
-                  else
-                  {
-                      if (oRegistro.EnProceso())
-                      {
-                          oRegistro.Estado = 1;//en proceso
-                                                // oProtocolo.ActualizarResultados(Request["Operacion"].ToString(), int.Parse(Session["idUsuario"].ToString()));
-                      }
-                      else
-                          oRegistro.Estado = 0;
+                if (oRegistro.ValidadoTotal(Request["Operacion"].ToString(), int.Parse(oUser.IdUsuario.ToString())))
+                {
+                    if (oRegistro.Estado < 2) oRegistro.FechaFinalizacion = DateTime.Now;//solo actualiza la fecha de finalizacion si no estaba terminado antes
 
-                  }
+                    oRegistro.Estado = 2;  //validado total (cerrado);
+                                           //oProtocolo.ActualizarResultados(Request["Operacion"].ToString(), int.Parse(Session["idUsuario"].ToString()));
+                    if (!oRegistro.Notificarresultado) // no se notifica a sips
+                        oRegistro.Estado = 3; ///Accceso Restringido;
+                }
+                else
+                {
+
+                    if (oRegistro.EnProceso())
+                    {
+                        // oRegistro.FechaFinalizacion = DateTime.Parse("01/01/1900");
+                        oRegistro.Estado = 1;//en proceso
+                                             // oProtocolo.ActualizarResultados(Request["Operacion"].ToString(), int.Parse(Session["idUsuario"].ToString()));
+                    }
+                    else
+                    {
+                        oRegistro.Estado = 0;
+                    }
+
+                }
 
                 /////optimizacion Caro: para recorrer detalleprotocolo una sola ve y no dos con ValidadoTotal y EnProceso
                 //int estadoProt = oRegistro.GetEstadoProtocolo(Request["Operacion"].ToString(), int.Parse(oUser.IdUsuario.ToString()));
@@ -2736,12 +2888,12 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
             return guardo;
         }
 
-      
+
 
 
         private void GuardarEnfermedadBase(Protocolo oRegistro)
         {
-            if ((ddlEnfermedadBase.SelectedValue != "0")&& (ddlEnfermedadBase.SelectedValue != ""))
+            if ((ddlEnfermedadBase.SelectedValue != "0") && (ddlEnfermedadBase.SelectedValue != ""))
             {
                 int nuevoIdDiagnostico = int.Parse(ddlEnfermedadBase.SelectedValue);
                 string nuevoNombre = ddlEnfermedadBase.SelectedItem.Text;
@@ -2817,10 +2969,10 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
         }
         private void AlmacenarSesion(Configuracion oC)
         {
-            
-                
+
+
             string s_valores = "chkRecordarPractica:" + chkRecordarPractica.Checked;
-            
+
             //if (chkRecordarConfiguracion.Checked)
             //{
             //    s_valores += "@chkImprimir:" + chkImprimir.Checked;
@@ -2839,19 +2991,19 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                     {
                         s_valores += "@ddlOrigen:" + ddlOrigen.SelectedValue;
                         s_valores += "@ddlEfector:" + ddlEfector.SelectedValue;
-                        if (ddlMuestra.SelectedValue!="0") s_valores += "@ddlMuestra:" + ddlMuestra.SelectedValue;
+                        if (ddlMuestra.SelectedValue != "0") s_valores += "@ddlMuestra:" + ddlMuestra.SelectedValue;
 
                     }
             if (oC.RecordarSectorProtocolo)
                 if (Request["Operacion"].ToString() != "Modifica")
                     if (Request["Operacion"].ToString() != "AltaTurno")
                     {
-                        s_valores += "@ddlSectorServicio:" + ddlSectorServicio.SelectedValue;            
-                    }                                                                                      
-///caro: ver si dejar
+                        s_valores += "@ddlSectorServicio:" + ddlSectorServicio.SelectedValue;
+                    }
+            ///caro: ver si dejar
             if (chkRecordarPractica.Checked)
             {//guardo la sesion de general y microbiologia por si vuelvo a cargar esos tipos de labos, luego en GuardarDetalle se actualizan si el usuario lo cambio
-                if(Session["ProtocoloLaboratorio"] != null)
+                if (Session["ProtocoloLaboratorio"] != null)
                 {
                     string[] arr = Session["ProtocoloLaboratorio"].ToString().Split(("@").ToCharArray());
                     foreach (string item in arr)
@@ -2861,16 +3013,16 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
 
                             case "prácticas":
                                 string practicas = "@prácticas:" + s_control[1].ToString();
-                                if (Request["idServicio"] == "1") 
+                                if (Request["idServicio"] == "1")
                                     s_valores = s_valores.Replace(practicas, ""); //si es laboratorio general lo borro y lo cargo en GuardarDetalle.
                                 else
-                                        s_valores += practicas; //si no es laboratorio general no quiero perder su session "prácticas"
+                                    s_valores += practicas; //si no es laboratorio general no quiero perder su session "prácticas"
                                 break;
 
                             case "prácticasMicro":
                                 string practicasMicro = "@prácticasMicro:" + s_control[1].ToString();
                                 if (Request["idServicio"] != "3") //si no es microbiologia no quiero perder su session "prácticasMicro"
-                                    s_valores += "@prácticasMicro:" + s_control[1].ToString(); 
+                                    s_valores += "@prácticasMicro:" + s_control[1].ToString();
                                 else
                                     s_valores = s_valores.Replace(practicasMicro, ""); //si es micro lo borro y lo cargo en GuardarDetalle.
                                 break;
@@ -2878,9 +3030,9 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                     }
                 }
             }
-               
+
             Session["ProtocoloLaboratorio"] = s_valores;
-        
+
         }
 
         private void GuardarDiagnosticos_ant(Business.Data.Laboratorio.Protocolo oRegistro)
@@ -2894,20 +3046,20 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
             IList detalle = crit.List();
             if (detalle.Count > 0)
             {
-              
+
                 foreach (ProtocoloDiagnostico oDetalle in detalle)
                 {
-                   /* if (oC.NomencladorDiagnostico == 0)
-                    {
-                        Cie10 oD = new Cie10(oDetalle.IdDiagnostico);
-                        oRegistro.GrabarAuditoriaDetalleProtocolo("Elimina", int.Parse(Session["idUsuario"].ToString()), "Diagnóstico", oD.Nombre);
-                    }
-                    else
-                    {
-                        DiagnosticoP oD = new DiagnosticoP(oDetalle.IdDiagnostico);
+                    /* if (oC.NomencladorDiagnostico == 0)
+                     {
+                         Cie10 oD = new Cie10(oDetalle.IdDiagnostico);
+                         oRegistro.GrabarAuditoriaDetalleProtocolo("Elimina", int.Parse(Session["idUsuario"].ToString()), "Diagnóstico", oD.Nombre);
+                     }
+                     else
+                     {
+                         DiagnosticoP oD = new DiagnosticoP(oDetalle.IdDiagnostico);
 
-                        oRegistro.GrabarAuditoriaDetalleProtocolo("Elimina", int.Parse(Session["idUsuario"].ToString()), "Diagnóstico", oD.Nombre);
-                    }*/
+                         oRegistro.GrabarAuditoriaDetalleProtocolo("Elimina", int.Parse(Session["idUsuario"].ToString()), "Diagnóstico", oD.Nombre);
+                     }*/
 
                     oDetalle.Delete();
                     accion = "Cambia";
@@ -2916,29 +3068,29 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
             string listaDx = "";
             ///Busca en la lista de diagnosticos buscados
             if (lstDiagnosticosFinal.Items.Count > 0)
-            {             
+            {
                 /////Crea nuevamente los detalles.
                 for (int i = 0; i < lstDiagnosticosFinal.Items.Count; i++)
                 {
-                   
+
                     ProtocoloDiagnostico oDetalle = new ProtocoloDiagnostico();
                     oDetalle.IdProtocolo = oRegistro;
                     oDetalle.IdEfector = oRegistro.IdEfector;
                     oDetalle.IdDiagnostico = int.Parse(lstDiagnosticosFinal.Items[i].Value);
-                     oDetalle.Save();
+                    oDetalle.Save();
                     string s_diag = lstDiagnosticosFinal.Items[i].Text;
-                    oDetalle.IdProtocolo.GrabarAuditoriaDetalleProtocolo( accion, int.Parse(Session["idUsuario"].ToString()), "Diagnóstico", s_diag);
+                    oDetalle.IdProtocolo.GrabarAuditoriaDetalleProtocolo(accion, int.Parse(Session["idUsuario"].ToString()), "Diagnóstico", s_diag);
                     embarazada = oDetalle.EsEmbarazada();
-                  
 
-                 
-                    if (listaDx=="")
-                    listaDx = lstDiagnosticosFinal.Items[i].Value;
+
+
+                    if (listaDx == "")
+                        listaDx = lstDiagnosticosFinal.Items[i].Value;
                     else
-                        listaDx +=";"+ lstDiagnosticosFinal.Items[i].Value;
+                        listaDx += ";" + lstDiagnosticosFinal.Items[i].Value;
                 }
             }
-           
+
             if (embarazada == "E")
             {
                 oRegistro.Embarazada = "S";
@@ -3023,9 +3175,68 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
             }
         }
 
+        private void AgregarActoBioquimico(Business.Data.Laboratorio.Protocolo oRegistro)
+        {
+            string codigo = "001";
+            if (oRegistro.IdTipoServicio.IdTipoServicio == 3) codigo = "002";
+
+            string datos = TxtDatos.Value ?? "";
+            string[] determinaciones = datos.Split('@');
+
+            bool existe = false;
+
+            foreach (string determinacion in determinaciones)
+            {
+                string[] fila = determinacion.Split('#');
+
+                if (fila.Length > 1 && fila[1].Trim() == codigo)
+                {
+                    existe = true;
+                    break;
+                }
+            }
+
+            ///agrega al final
+            //if (!existe)
+            //{
+            //    if (!string.IsNullOrEmpty(datos) && !datos.EndsWith("@"))
+            //        datos += "@";
+
+            //    datos += "0#"+ codigo + "#Si#false@";
+
+            //    TxtDatos.Value = datos;
+            //}
+
+            ///agregar al principio
+            if (!existe)
+            {
+                // Agregar el Acto Bioquímico al principio
+                datos = "0#" + codigo + "#Si#false@" + datos;
+
+                TxtDatos.Value = datos;
+            }
+        }
+
         private void GuardarDetalle(Business.Data.Laboratorio.Protocolo oRegistro)
-        {         
+        {
             int dias_espera = 0;
+
+            // Incorporar Acto Bioquímico si no está incluido solo en el alta (solo alta que no sea derivacion)
+            /*
+               if (Request["Operacion"].ToString() == "AltaTurno")                    
+                    if (Request["Operacion"].ToString() == "AltaDerivacion")
+                        if (Request["Operacion"].ToString() == "AltaDerivacionMultiEfector")                            
+                            if (Request["Operacion"].ToString() == "AltaPeticion")
+                                if (Request["Operacion"].ToString() == "AltaDerivacionMultiEfectorLote") //Se piso en un merge..
+                                    if (Request["Operacion"].ToString() == "AltaFFEE") //Se piso en un merge..
+            */
+            if ((oRegistro.DebeAgregarActoBioquimico()) && (oC.CargaAutomaticaActoBioquimico) &&
+                    (Request["Operacion"].ToString() == "Alta" ||
+                    Request["Operacion"].ToString() == "AltaTurno" ||
+                    Request["Operacion"].ToString() == "AltaFFEE"))
+                AgregarActoBioquimico(oRegistro);
+            ///fin de Incorporar Acto Bioquímico
+            /// 
             string[] tabla = TxtDatos.Value.Split('@');
             ISession m_session = NHibernateHttpModule.CurrentSession;
 
@@ -3038,16 +3249,16 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
 
                 string codigo = fila[1].ToString();
 
-                
+
                 if (recordar_practicas == "")
-                    recordar_practicas = codigo +"#Si#False";
+                    recordar_practicas = codigo + "#Si#False";
                 else
                     recordar_practicas += ";" + codigo + "#Si#False";
 
                 if (codigo != "")
                 {
-                    Item oItem = new Item();                                        
-                    oItem = (Item)oItem.Get(typeof(Item), "Codigo", codigo,"Baja",false);
+                    Item oItem = new Item();
+                    oItem = (Item)oItem.Get(typeof(Item), "Codigo", codigo, "Baja", false);
                     if (oItem != null)
                     {
                         if (i == 0)///correccion de que se graba con la session el tipo de servicio, se vuelve a controlar que sea el de la deterinacion
@@ -3109,10 +3320,10 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                         GuardarDetallePractica(oDetalle);
 
                         // GuardarDerivacion(oDetalle);
-                        oDetalle.GuardarDerivacion(oUser);
+                        /// oDetalle.GuardarDerivacion(oUser); caro: esto estaba antes del cambio 13-11-2026
 
 
-
+                        oDetalle.Save(); ///nuevo 13.11
 
                         //si ya esta actualizo si trajo muestra o no
 
@@ -3140,6 +3351,18 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                                     oDetalle.TrajoMuestra = "No";
                                     oDetalle.GrabarAuditoriaDetalleProtocolo("Sin Muestra", oUser.IdUsuario);
                                     oDetalle.Save();
+                                    //02.11.2026  Cambio de “Con muestra” a “Sin muestra” . Si tiene derivacion asociada pendiente se elimina.
+                                    Business.Data.Laboratorio.Derivacion oDev = new Business.Data.Laboratorio.Derivacion();
+                                    oDev = (Business.Data.Laboratorio.Derivacion)oDev.Get(typeof(Business.Data.Laboratorio.Derivacion), "IdDetalleProtocolo", oDetalle);
+                                    if (oDev != null)
+                                    {
+                                        oDetalle.GrabarAuditoriaDetalleProtocolo("Elimina Derivacion", oUser.IdUsuario);
+                                        oDev.Delete();
+                                        // A DEFINIR: que hacer con determinaciones validadas que tenian derivacion
+                                        //automatica y se marcaron s/muestra?
+                                        oDetalle.ResultadoCar = string.Empty;
+                                    }
+                                    ////fin 02.11.2026
                                 }
                             }
                             else  // si  trajo muestra
@@ -3177,16 +3400,22 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                                             oDetalle.IdUsuarioValida = 0;
                                             oDetalle.FechaValida = DateTime.Parse("01/01/1900");
                                         }
-                                        if (oItem.IdCategoria == 1 )
-                                        { 
+                                        if (oItem.IdCategoria == 1)
+                                        {
                                             GuardarDetallePractica(oDetalle, true);  //regenera=true -->  se omite si es Derivacion para no generar una nueva Derivacion
-                                        } 
+                                        }
                                     }
+                                    //02.11.2026 Cambio de “Sin muestra” a “Con muestra” si es derivable tiene que generar la derivacion
+                                    oDetalle.GuardarDerivacion(oUser);
+
+                                    //11.11.2026 Genero la derivacion de det simple de practica
+                                    if (oDetalle.IdItem != oDetalle.IdSubItem)
+                                        oDetalle.GuardarDerivacionPractica(oUser);
                                 }
                             }
 
-                          
-                            
+
+
                         }
                     }
                 }
@@ -3199,11 +3428,11 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                     //actualizo los analisis a recordar por IdTipoServicio
                     switch (oRegistro.IdTipoServicio.IdTipoServicio)
                     {
-                        case 1:  Session["ProtocoloLaboratorio"] += "@prácticas:" + recordar_practicas; /*labo general*/ break;
-                        case 3:  Session["ProtocoloLaboratorio"] += "@prácticasMicro:" + recordar_practicas;  /*microbiologia*/ break;
+                        case 1: Session["ProtocoloLaboratorio"] += "@prácticas:" + recordar_practicas; /*labo general*/ break;
+                        case 3: Session["ProtocoloLaboratorio"] += "@prácticasMicro:" + recordar_practicas;  /*microbiologia*/ break;
                     }
 
-                   
+
 
                 }
             }
@@ -3228,25 +3457,34 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                         {
                             string[] fila = tabla[i].Split('#');
                             string codigo = fila[1].ToString();
-                           
+
 
                             if (codigo != "")
                             {
-                                if (codigo == oDetalle.IdItem.Codigo)   noesta = false;
+                                if (codigo == oDetalle.IdItem.Codigo) noesta = false;
 
                             }
                         }
                         if (noesta)
                         {
-                            oDetalle.Delete();
                             oDetalle.GrabarAuditoriaDetalleProtocolo("Elimina", int.Parse(Session["idUsuario"].ToString()));
+                            //02.11.2026  Se borra si existe la derivacion asociada pendiente (se verifico en serverValidate que no en gestion)
+                            Business.Data.Laboratorio.Derivacion oDev = new Business.Data.Laboratorio.Derivacion();
+                            oDev = (Business.Data.Laboratorio.Derivacion)oDev.Get(typeof(Business.Data.Laboratorio.Derivacion), "IdDetalleProtocolo", oDetalle);
+                            if (oDev != null)
+                            {
+                                oDetalle.GrabarAuditoriaDetalleProtocolo("Elimina Derivacion", oUser.IdUsuario);
+                                oDev.Delete(); //Primero borro la derivacion para tener la referencia del detalle
+                            }
+
+                            oDetalle.Delete();
                         }
                     }
                 }
             }
 
-         //   Configuracion oCon = new Configuracion(); oCon = (Configuracion)oCon.Get(typeof(Configuracion), 1);
-        
+            //   Configuracion oCon = new Configuracion(); oCon = (Configuracion)oCon.Get(typeof(Configuracion), 1);
+
             //if (oCon.TipoCalculoDiasRetiro == 0)
 
             if (oRegistro.IdOrigen.IdOrigen == 1) /// Solo calcula con Calendario si es Externo
@@ -3289,106 +3527,107 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
 
         //}
 
-       // private void GuardarDetalle2(Business.Data.Laboratorio.Protocolo oRegistro)
-       // {                           
-       //     ///Eliminar los detalles para volverlos a crear            
-       //     ISession m_session = NHibernateHttpModule.CurrentSession;
-       //     ICriteria crit = m_session.CreateCriteria(typeof(DetalleProtocolo));
-       //     crit.Add(Expression.Eq("IdProtocolo", oRegistro));
-       //     IList detalle = crit.List();
-                         
-       //         foreach (DetalleProtocolo oDetalle in detalle)
-       //         {
-       //             oDetalle.Delete();
-       //         }                
-            
+        // private void GuardarDetalle2(Business.Data.Laboratorio.Protocolo oRegistro)
+        // {                           
+        //     ///Eliminar los detalles para volverlos a crear            
+        //     ISession m_session = NHibernateHttpModule.CurrentSession;
+        //     ICriteria crit = m_session.CreateCriteria(typeof(DetalleProtocolo));
+        //     crit.Add(Expression.Eq("IdProtocolo", oRegistro));
+        //     IList detalle = crit.List();
 
-       
-       //     int dias_espera = 0;
-       //     string[] tabla = TxtDatos.Value.Split('@');
-
-       //     for (int i = 0; i < tabla.Length - 1; i++)
-       //     {
-       //         string[] fila = tabla[i].Split('#');
+        //         foreach (DetalleProtocolo oDetalle in detalle)
+        //         {
+        //             oDetalle.Delete();
+        //         }                
 
 
-       //         string codigo = fila[1].ToString();
-       //         if (codigo!="")
-       //         {
-       //             DetalleProtocolo oDetalle = new DetalleProtocolo();
-       //             Item oItem = new Item();
-       //             oDetalle.IdProtocolo = oRegistro;
-       //             oDetalle.IdEfector = oRegistro.IdEfector;
 
-       //             string trajomuestra = fila[3].ToString();
+        //     int dias_espera = 0;
+        //     string[] tabla = TxtDatos.Value.Split('@');
 
-       //             oDetalle.IdItem = (Item)oItem.Get(typeof(Item), "Codigo", codigo);
-
-       //             if (dias_espera < oDetalle.IdItem.Duracion) dias_espera = oDetalle.IdItem.Duracion;
-
-       //             /*CheckBox a = ((CheckBox)(row.Cells[0].FindControl("CheckBox1")));
-       //             if (a.Checked)
-       //                 oDetalle.TrajoMuestra = "Si";
-       //             else*/
-
-       //             if (trajomuestra=="true")
-       //                 oDetalle.TrajoMuestra = "No";
-       //             else
-       //                 oDetalle.TrajoMuestra = "Si";
+        //     for (int i = 0; i < tabla.Length - 1; i++)
+        //     {
+        //         string[] fila = tabla[i].Split('#');
 
 
-       //             oDetalle.FechaResultado = DateTime.Parse("01/01/1900");
-       //             oDetalle.FechaValida = DateTime.Parse("01/01/1900");
-       //             oDetalle.FechaControl = DateTime.Parse("01/01/1900");
-       //             oDetalle.FechaImpresion = DateTime.Parse("01/01/1900");
-       //             oDetalle.FechaEnvio = DateTime.Parse("01/01/1900");
-       //             oDetalle.FechaObservacion = DateTime.Parse("01/01/1900");
-       //             oDetalle.FechaValidaObservacion = DateTime.Parse("01/01/1900");
-       //             oDetalle.FechaPreValida = DateTime.Parse("01/01/1900");
-       //             GuardarDetallePractica(oDetalle);
-       //         }
-       //     }
-         
+        //         string codigo = fila[1].ToString();
+        //         if (codigo!="")
+        //         {
+        //             DetalleProtocolo oDetalle = new DetalleProtocolo();
+        //             Item oItem = new Item();
+        //             oDetalle.IdProtocolo = oRegistro;
+        //             oDetalle.IdEfector = oRegistro.IdEfector;
 
-       //  //   Configuracion oCon = new Configuracion(); oCon = (Configuracion)oCon.Get(typeof(Configuracion), 1);
-       ////     DateTime fechaentrega;
-       //     //if (oCon.TipoCalculoDiasRetiro == 0)
+        //             string trajomuestra = fila[3].ToString();
 
-       //     if (oRegistro.IdOrigen.IdOrigen == 1) /// Solo calcula con Calendario si es Externo
-       //         if (oC.TipoCalculoDiasRetiro == 0)  //Calcula con los días de espera del analisis
-       //             oRegistro.FechaRetiro = oRegistro.CalcularCalendarioEntrega(oRegistro.Fecha.AddDays(dias_espera)  );
-       //         else   // calcula con los días predeterminados de espera
-       //             oRegistro.FechaRetiro = oRegistro.CalcularCalendarioEntrega(oRegistro.Fecha.AddDays(oC.DiasRetiro)  );                                                       
-       //     else
-       //         oRegistro.FechaRetiro = oRegistro.Fecha.AddDays(dias_espera);  
-            
-            
- 
-            
-       //     oRegistro.Save();
-          
-          
-       // }
+        //             oDetalle.IdItem = (Item)oItem.Get(typeof(Item), "Codigo", codigo);
 
-       
+        //             if (dias_espera < oDetalle.IdItem.Duracion) dias_espera = oDetalle.IdItem.Duracion;
 
-        private void GuardarDetallePractica(DetalleProtocolo oDet, bool regenera=false)
+        //             /*CheckBox a = ((CheckBox)(row.Cells[0].FindControl("CheckBox1")));
+        //             if (a.Checked)
+        //                 oDetalle.TrajoMuestra = "Si";
+        //             else*/
+
+        //             if (trajomuestra=="true")
+        //                 oDetalle.TrajoMuestra = "No";
+        //             else
+        //                 oDetalle.TrajoMuestra = "Si";
+
+
+        //             oDetalle.FechaResultado = DateTime.Parse("01/01/1900");
+        //             oDetalle.FechaValida = DateTime.Parse("01/01/1900");
+        //             oDetalle.FechaControl = DateTime.Parse("01/01/1900");
+        //             oDetalle.FechaImpresion = DateTime.Parse("01/01/1900");
+        //             oDetalle.FechaEnvio = DateTime.Parse("01/01/1900");
+        //             oDetalle.FechaObservacion = DateTime.Parse("01/01/1900");
+        //             oDetalle.FechaValidaObservacion = DateTime.Parse("01/01/1900");
+        //             oDetalle.FechaPreValida = DateTime.Parse("01/01/1900");
+        //             GuardarDetallePractica(oDetalle);
+        //         }
+        //     }
+
+
+        //  //   Configuracion oCon = new Configuracion(); oCon = (Configuracion)oCon.Get(typeof(Configuracion), 1);
+        ////     DateTime fechaentrega;
+        //     //if (oCon.TipoCalculoDiasRetiro == 0)
+
+        //     if (oRegistro.IdOrigen.IdOrigen == 1) /// Solo calcula con Calendario si es Externo
+        //         if (oC.TipoCalculoDiasRetiro == 0)  //Calcula con los días de espera del analisis
+        //             oRegistro.FechaRetiro = oRegistro.CalcularCalendarioEntrega(oRegistro.Fecha.AddDays(dias_espera)  );
+        //         else   // calcula con los días predeterminados de espera
+        //             oRegistro.FechaRetiro = oRegistro.CalcularCalendarioEntrega(oRegistro.Fecha.AddDays(oC.DiasRetiro)  );                                                       
+        //     else
+        //         oRegistro.FechaRetiro = oRegistro.Fecha.AddDays(dias_espera);  
+
+
+
+
+        //     oRegistro.Save();
+
+
+        // }
+
+
+
+        private void GuardarDetallePractica(DetalleProtocolo oDet, bool regenera = false)
         {
             //Alta normal (regenera = false) --> el código funciona como antes
             // Modificación con regeneración(regenera = true) --> se omite si es Derivacion para no generar una nueva Derivacion
-            if (!regenera &&  oDet.VerificarSiEsDerivable(oUser.IdEfector)) //oDet.IdItem.IdEfector.IdEfector != oDet.IdItem.IdEfectorDerivacion.IdEfector) //Si es un item derivable no busca hijos y guarda directamente.
+            if (!regenera && oDet.VerificarSiEsDerivable(oUser.IdEfector)) //oDet.IdItem.IdEfector.IdEfector != oDet.IdItem.IdEfectorDerivacion.IdEfector) //Si es un item derivable no busca hijos y guarda directamente.
             {
-                 oDet.IdSubItem = oDet.IdItem;
-                            oDet.Save();
+                oDet.IdSubItem = oDet.IdItem;
+                oDet.Save();
                 oDet.GuardarValorReferencia();
-                 
+                if (oDet.TrajoMuestra == "Si")
+                    oDet.GuardarDerivacion(oUser); //2.11.2026 Se genera derivacion solo si trajo muestra
             }
             else
             {
-               ISession m_session = NHibernateHttpModule.CurrentSession;
+                ISession m_session = NHibernateHttpModule.CurrentSession;
                 ICriteria crit = m_session.CreateCriteria(typeof(PracticaDeterminacion));
                 crit.Add(Expression.Eq("IdItemPractica", oDet.IdItem));
-                crit.Add(Expression.Eq("IdEfector",oUser.IdEfector));
+                crit.Add(Expression.Eq("IdEfector", oUser.IdEfector));
 
                 IList detalle = crit.List();
                 if (detalle.Count > 0)
@@ -3397,15 +3636,18 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                     foreach (PracticaDeterminacion oSubitem in detalle)
                     {
                         if (oSubitem.IdItemDeterminacion != 0)
-                        { 
+                        {
                             Item oSItem = new Item();
-                            oSItem=(Item)oSItem.Get(typeof(Item), oSubitem.IdItemDeterminacion);
+                            oSItem = (Item)oSItem.Get(typeof(Item), oSubitem.IdItemDeterminacion);
                             if (i == 1)
                             {
                                 if (oDet.TrajoMuestra == "Si")
                                 {
                                     oDet.IdSubItem = oSItem;
                                     oDet.FechaResultado = DateTime.Parse("01/01/1900");
+                                    //10.11.2026 Se genera derivacion en determinacion simple solo si trajo muestra
+                                    oDet.Save();
+                                    oDet.GuardarDerivacionPractica(oUser);
                                 }
                                 else
                                 {
@@ -3446,13 +3688,16 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                                     oDetalle.GuardarSinInsumo();
                                     oDetalle.GuardarValorReferencia();
                                     //GuardarValorReferencia(oDetalle);
+
+                                    //10.11.2026 Se genera derivacion en determinacion simple solo si trajo muestra
+                                    oDetalle.GuardarDerivacionPractica(oUser);
                                 }
-                                 
+
                             }
-                            i = i + 1;                        
+                            i = i + 1;
                         }//fin if
                     }//fin foreach
-                }         
+                }
                 else
                 {
                     oDet.IdSubItem = oDet.IdItem;
@@ -3460,7 +3705,7 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                     oDet.EstadoValidacion = "";
 
                     oDet.Save();
-                     oDet.GuardarSinInsumo();
+                    oDet.GuardarSinInsumo();
                     oDet.GuardarValorReferencia();
                     if (oDet.TrajoMuestra == "No")
                         oDet.GrabarAuditoriaDetalleProtocolo("Sin Muestra", oUser.IdUsuario);
@@ -3468,15 +3713,15 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                 }//fin   if (detalle.Count > 0)  
             }
 
-         
-            
+
+
         }
 
         //private void GuardarValorReferencia(DetalleProtocolo oDetalle)
         //{
-           
-          
-       
+
+
+
 
         //string s_unidadMedida = ""; //string s_metodo = "";
         //    //Item oItem = new Item();
@@ -3486,7 +3731,7 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
         //        UnidadMedida oUnidad = new UnidadMedida();
         //        oUnidad = (UnidadMedida)oUnidad.Get(typeof(UnidadMedida), oDetalle.IdSubItem.IdUnidadMedida);
         //        if (oUnidad != null) s_unidadMedida = oUnidad.Nombre;
-               
+
         //    }
 
         //    ///Calculo de valor de referencia al momento de generar el registro
@@ -3509,7 +3754,7 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
         //                }
         //                break;
         //        }
-               
+
         //    }
         //    oDetalle.UnidadMedida = s_unidadMedida;
         //    oDetalle.Metodo = m_metodo;
@@ -3547,10 +3792,10 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
         protected void ddlSexo_SelectedIndexChanged(object sender, EventArgs e)
         {
             //Si el sexo es femenino se habilita la selecció de Embarazada
-           // HabilitarEmbarazada();
+            // HabilitarEmbarazada();
         }
 
-  
+
 
         protected void ddlItem_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -3559,15 +3804,15 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
             {
                 Item oItem = new Item();
                 oItem = (Item)oItem.Get(typeof(Item), int.Parse(ddlItem.SelectedValue));
-                if (oItem!=null)
-                txtCodigo.Text = oItem.Codigo;
-                
+                if (oItem != null)
+                    txtCodigo.Text = oItem.Codigo;
+
             }
             else
                 txtCodigo.Text = "";
 
             txtCodigo.UpdateAfterCallBack = true;
-            
+
 
         }
 
@@ -3584,18 +3829,18 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
             }
         }
 
-      
+
 
         protected void btnAgregarDiagnostico_Click(object sender, EventArgs e)
         {
-          
+
 
             AgregarDiagnostico();
         }
 
         private void AgregarDiagnostico()
         {
-            lblMensajeDiagnostico.Visible = false; 
+            lblMensajeDiagnostico.Visible = false;
             if (lstDiagnosticos.SelectedValue != "")
             {
                 bool agrego = true;
@@ -3619,7 +3864,7 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                 {
                     lblMensajeDiagnostico.Visible = true;
                     lblMensajeDiagnostico.Text = "Alerta: Diagnostico ya ingresado para el paciente.";
-                  
+
                 }
             }
             lblMensajeDiagnostico.UpdateAfterCallBack = true;
@@ -3636,7 +3881,7 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
         }
 
 
-       
+
 
         protected void btnCancelar_Click(object sender, EventArgs e)
         {
@@ -3651,10 +3896,10 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                         case "Default": Response.Redirect("Default2.aspx?idServicio=" + Session["idServicio"].ToString(), false); break;
                         case "ProtocoloList": Response.Redirect("ProtocoloList.aspx?idServicio=" + Session["idServicio"].ToString() + "&Tipo=Lista"); break;
                         case "Control": Response.Redirect("ProtocoloList.aspx?idServicio=" + Session["idServicio"].ToString() + "&Tipo=Control"); break;
-                        case "Urgencia": Response.Redirect("../Urgencia/UrgenciaList.aspx",false); break;
-                        case "Derivacion": Response.Redirect("Derivacion.aspx?idServicio="+Session["idServicio"].ToString(), false); break;
+                        case "Urgencia": Response.Redirect("../Urgencia/UrgenciaList.aspx", false); break;
+                        case "Derivacion": Response.Redirect("Derivacion.aspx?idServicio=" + Session["idServicio"].ToString(), false); break;
                     }
-                    
+
                 }
             }
             else
@@ -3664,10 +3909,10 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                 else
                 {
                     if (Request["Operacion"].ToString() == "AltaDerivacion")
-                        Response.Redirect("Derivacion.aspx?idEfector=" + ddlEfector.SelectedValue+ "&idServicio=" + Session["idServicio"].ToString(), false);
+                        Response.Redirect("Derivacion.aspx?idEfector=" + ddlEfector.SelectedValue + "&idServicio=" + Session["idServicio"].ToString(), false);
                     else
                     {
-                        if (Request["Operacion"].ToString() == "AltaDerivacionMultiEfector")                            
+                        if (Request["Operacion"].ToString() == "AltaDerivacionMultiEfector")
                             Response.Redirect("DerivacionMultiEfector.aspx?idEfectorSolicitante=" + Request["idEfectorSolicitante"].ToString() + "&idServicio=" + Session["idServicio"].ToString());
                         else
                         {
@@ -3695,15 +3940,15 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                 }
             }
         }
-      
 
-    
+
+
 
         protected void btnAgregarRutina_Click(object sender, EventArgs e)
         {
-           // if (ddlRutina.SelectedValue != "0")
-               // AgregarRutina();           
-           
+            // if (ddlRutina.SelectedValue != "0")
+            // AgregarRutina();           
+
         }
 
         private void AgregarRutina()
@@ -3716,24 +3961,24 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
             crit.Add(Expression.Eq("IdRutina", oRutina));
             crit.AddOrder(Order.Asc("IdDetalleRutina"));
             IList detalle = crit.List();
-            
-                string codigos="";
-                foreach (DetalleRutina oDetalle in detalle)
-                {
 
-                    if (codigos == "")
-                        codigos = oDetalle.IdItem.Codigo;
-                    else
-                        codigos += ";" + oDetalle.IdItem.Codigo;                    
-                }
-                txtCodigosRutina.Text = codigos;
-                txtCodigosRutina.UpdateAfterCallBack = true;
+            string codigos = "";
+            foreach (DetalleRutina oDetalle in detalle)
+            {
 
-            
+                if (codigos == "")
+                    codigos = oDetalle.IdItem.Codigo;
+                else
+                    codigos += ";" + oDetalle.IdItem.Codigo;
+            }
+            txtCodigosRutina.Text = codigos;
+            txtCodigosRutina.UpdateAfterCallBack = true;
+
+
 
         }
 
-       
+
 
         protected void ddlServicio_SelectedIndexChanged1(object sender, EventArgs e)
         {
@@ -3744,24 +3989,24 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
 
         protected void ddlRutina_SelectedIndexChanged(object sender, EventArgs e)
         {
-             if (ddlRutina.SelectedValue != "0")
-             AgregarRutina();
+            if (ddlRutina.SelectedValue != "0")
+                AgregarRutina();
         }
 
-      
+
 
         protected void ddlEfector_SelectedIndexChanged(object sender, EventArgs e)
         {
 
-        //    SelectedEfector();
+            //    SelectedEfector();
         }
 
 
         protected void ddlMuestra_SelectedIndexChanged(object sender, EventArgs e)
         {
-         
-                mostrarCodigoMuestra();
-          
+
+            mostrarCodigoMuestra();
+
         }
 
         private void mostrarCodigoMuestra()
@@ -3846,7 +4091,7 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
 
         //}
 
-  
+
 
         protected void gvLista_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -3855,9 +4100,9 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
 
         protected void txtCodigoDiagnostico_TextChanged(object sender, EventArgs e)
         {
-           
+
             //BuscarCodigoDiagnostico();
-             
+
         }
         private bool ExisteItem(ListControl lista, string value)
         {
@@ -3929,10 +4174,10 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
 
         }
 
-     
 
 
-    private void BuscarCodigoDiagnostico_ant()
+
+        private void BuscarCodigoDiagnostico_ant()
         {
             lstDiagnosticos.Items.Clear();
             if (txtCodigoDiagnostico.Text != "")
@@ -3978,9 +4223,9 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
 
         protected void txtNombreDiagnostico_TextChanged(object sender, EventArgs e)
         {
-           
+
             //BuscarNombreDiagnostico();
-            
+
         }
 
         private void BuscarNombreDiagnostico()
@@ -3992,7 +4237,7 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                 ISession m_session = NHibernateHttpModule.CurrentSession;
                 if (oC.NomencladorDiagnostico == 0)
                 {
-                     
+
 
 
                     string m_strSQL = @"select id, codigo + ' -' + nombre from sys_cie10 (nolock) where  tipo='DIAG' and  Nombre like '%" + txtNombreDiagnostico.Text.Trim() + "%' order by Nombre";
@@ -4021,9 +4266,9 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                 else //nomenclador propio
                 {
                     ICriteria crit1 = m_session.CreateCriteria(typeof(DiagnosticoP));
-                  
+
                     crit1.Add(Expression.InsensitiveLike("Nombre", txtNombreDiagnostico.Text, MatchMode.Anywhere));
-                    crit1.Add(Expression.Eq ( "Baja", false));
+                    crit1.Add(Expression.Eq("Baja", false));
                     IList items = crit1.List();
 
                     foreach (DiagnosticoP oDiagnostico in items)
@@ -4102,40 +4347,40 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
         protected void cvAnalisis_ServerValidate(object source, ServerValidateEventArgs args)
         {
 
-         
+
         }
 
         protected void cvValidacionInput_ServerValidate(object source, ServerValidateEventArgs args)
-        { 
-           
-            
+        {
+
+
             TxtDatosCargados.Value = TxtDatos.Value;
 
             string sDatos = "";
 
-              string[] tabla = TxtDatos.Value.Split('@');
-          
+            string[] tabla = TxtDatos.Value.Split('@');
+
             for (int i = 0; i < tabla.Length - 1; i++)
             {
                 string[] fila = tabla[i].Split('#');
 
                 string codigo = fila[1].ToString();
                 string tarea = fila[2].ToString();
-                string muestra= fila[3].ToString();
+                string muestra = fila[3].ToString();
                 string estado = "false";
-             
+
                 if (tabla.Length > 1) //TxtDatosCargados en Alta no tiene valores!
                     estado = fila[4].ToString();
-                
+
                 if (sDatos == "")
-                        sDatos = codigo + "#" + muestra + "#" + estado;
+                    sDatos = codigo + "#" + muestra + "#" + estado;
                 else
-                        sDatos += ";" +  codigo + "#" + muestra + "#" + estado;
+                    sDatos += ";" + codigo + "#" + muestra + "#" + estado;
 
             }
 
 
-           
+
 
 
             TxtDatosCargados.Value = sDatos;
@@ -4143,7 +4388,7 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
             string idServicio = Request["idServicio"];
 
             if (operacion == "Modifica" && (idServicio == "3" || idServicio == "5"))
-              
+
             {
                 if (!ValidarEliminarDeterminacionConAislamientos())
                 {
@@ -4163,18 +4408,18 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
             //        return;
             //    }
 
-            if (!VerificarAnalisisContenidos() )
+            if (!VerificarAnalisisContenidos())
             {  //TxtDatos.Value = "";
                 args.IsValid = false;
-             
+
                 return;
             }
             else
             {
 
-              
 
-            ///
+
+                ///
 
                 if ((TxtDatos.Value == "") || (TxtDatos.Value == "1###on@") || (TxtDatos.Value == "1###on#0@") || TxtDatos.Value == "1###false#0@")
                 {
@@ -4188,7 +4433,7 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
 
                 //validacion Diagnostico
                 if (oC.DiagObligatorio)
-                {if (lstDiagnosticosFinal.Items.Count == 0)
+                { if (lstDiagnosticosFinal.Items.Count == 0)
                     {
                         //TxtDatos.Value = "";
                         args.IsValid = false;
@@ -4200,7 +4445,7 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                 ///Validacion de la fecha de protocolo
                 if (txtFecha.Value == "")
                 {
-                   // TxtDatos.Value = "";
+                    // TxtDatos.Value = "";
                     args.IsValid = false;
                     this.cvValidacionInput.ErrorMessage = "Debe ingresar la fecha del protocolo";
                     return;
@@ -4235,7 +4480,7 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                     this.cvValidacionInput.ErrorMessage = "Debe ingresar Origen";
                     return;
                 }
-                
+
                 if ((ddlPrioridad.SelectedValue == "0"))
                 {
                     //TxtDatos.Value = "";
@@ -4243,10 +4488,10 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                     this.cvValidacionInput.ErrorMessage = "Debe ingresar Prioridad";
                     return;
                 }
-                
+
                 if ((ddlMuestra.SelectedValue == "0") && (pnlMuestra.Visible))
                 {
-                   // TxtDatos.Value = "";
+                    // TxtDatos.Value = "";
                     args.IsValid = false;
                     this.cvValidacionInput.ErrorMessage = "Debe ingresar Tipo de Muestra";
                     return;
@@ -4255,7 +4500,7 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
 
 
 
-                if ((VerificaRequiereCaracter(sDatos)) && (ddlCaracter.SelectedValue == "0"))                
+                if ((VerificaRequiereCaracter(sDatos)) && (ddlCaracter.SelectedValue == "0"))
                 {
                     //TxtDatos.Value = "";
                     args.IsValid = false;
@@ -4265,9 +4510,9 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                 // fin valida
                 // validacion si es sospechoso o detctar ingresar fecha de inicio de sintomas
 
-                if (VerificaObligatoriedadFIS()) 
+                if (VerificaObligatoriedadFIS())
                 {
-                    if ((txtFechaFIS.Value == "") && (chkSinFIS.Checked==false))
+                    if ((txtFechaFIS.Value == "") && (chkSinFIS.Checked == false))
                     {
                         //TxtDatos.Value = "";
                         args.IsValid = false;
@@ -4276,16 +4521,16 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                     }
                 }
                 // validacion si es contacto  ingresar fecha de ultimo contacto
-                if ((ddlCaracter.SelectedValue == "4") && (txtFechaFUC.Value=="") && (chkSinFUC.Checked==false))
+                if ((ddlCaracter.SelectedValue == "4") && (txtFechaFUC.Value == "") && (chkSinFUC.Checked == false))
                 {
-                    
-                       // TxtDatos.Value = "";
-                        args.IsValid = false;
-                        this.cvValidacionInput.ErrorMessage = "Debe ingresar fecha de último contacto (FUC en Diagnosticos)";
-                        return;
-                     
+
+                    // TxtDatos.Value = "";
+                    args.IsValid = false;
+                    this.cvValidacionInput.ErrorMessage = "Debe ingresar fecha de último contacto (FUC en Diagnosticos)";
+                    return;
+
                 }
-                if ((ddlEspecialista.SelectedValue=="-1") && (oC.MedicoObligatorio))
+                if ((ddlEspecialista.SelectedValue == "-1") && (oC.MedicoObligatorio))
                 {
                     //TxtDatos.Value = "";
                     args.IsValid = false;
@@ -4299,16 +4544,16 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                     this.cvValidacionInput.ErrorMessage = "Debe ingresar el origen";
                     return;
                 }
-                if ((oC.IdSectorDefecto== 0) && (ddlSectorServicio.SelectedValue == "0"))
-                    {
-                       // TxtDatos.Value = "";
-                        args.IsValid = false;
-                        this.cvValidacionInput.ErrorMessage = "Debe ingresar el Servicio";
-                        return;
-                    }
-                         
+                if ((oC.IdSectorDefecto == 0) && (ddlSectorServicio.SelectedValue == "0"))
+                {
+                    // TxtDatos.Value = "";
+                    args.IsValid = false;
+                    this.cvValidacionInput.ErrorMessage = "Debe ingresar el Servicio";
+                    return;
+                }
 
-                    if ((lblAlertaObraSocial.Visible) &&  (lblObraSocial.Text == "-"))
+
+                if ((lblAlertaObraSocial.Visible) && (lblObraSocial.Text == "-"))
                 {
                     //TxtDatos.Value = "";
                     args.IsValid = false;
@@ -4320,7 +4565,7 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
 
                 if (txtFechaOrden.Value == "")
                 {
-                   // TxtDatos.Value = "";
+                    // TxtDatos.Value = "";
                     args.IsValid = false;
                     this.cvValidacionInput.ErrorMessage = "Debe ingresar la fecha de la orden";
                     return;
@@ -4329,7 +4574,7 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                 {
                     if (DateTime.Parse(txtFechaOrden.Value) > DateTime.Now)
                     {
-                       // TxtDatos.Value = "";
+                        // TxtDatos.Value = "";
                         args.IsValid = false;
                         this.cvValidacionInput.ErrorMessage = "La fecha de la orden no puede ser superior a la fecha actual";
                         return;
@@ -4349,7 +4594,7 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                 }
 
 
-              
+
 
                 if (txtFechaTomaMuestra.Value == "")
                 {
@@ -4384,9 +4629,9 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
 
                 /// control de fecha inicio de sintomas
                 /// 
-                
+
                 if (txtFechaFIS.Value != "")
-               
+
                 {
                     if (DateTime.Parse(txtFechaFIS.Value) > DateTime.Now)
                     {
@@ -4412,7 +4657,7 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
 
                 /// control de fecha inicio de sintomas
                 /// 
-                
+
 
                 if (txtFechaFUC.Value != "")
 
@@ -4444,10 +4689,253 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                     this.cvValidacionInput.ErrorMessage = "Debe seleccionar un medico del listado";
                     return;
                 }
+                if (operacion == "Modifica")
+                {
+                    //02.11.2026 Validamos que las determinaciones tildadas como "Sin Muestra" tengan la derivacion asociada como "Pendiente de derivar" (no esta en lote)
+                    //Caso contrario: Con derivación en gestión, se envia un mensaje que no puede marcarlas como "Sin Muestra"
+                    string codigo = ValidarDeterminacionSinMuestraConDerivacion();
+                    if (codigo == "") args.IsValid = true;
+                    else
+                    {
+                        args.IsValid = false;
+                        this.cvValidacionInput.ErrorMessage = "Codigo " + codigo + ": No se puede cambiar a sin muestra porque la determinación está en gestión de derivación";
+                        return;
+                    }
+
+                    //02.11.2026 Validamos que el codigo que se borro de la grilla no tenga una derivacion en gestion
+                    //Caso contrario: Con derivacion en gestion, mostramos el error no puede continuar
+                    string codigoEliminado = ValidarDeterminacionEliminarConDerivacion();
+                    if (codigoEliminado == "") args.IsValid = true;
+                    else
+                    {
+                        args.IsValid = false;
+                        this.cvValidacionInput.ErrorMessage = "Codigo " + codigoEliminado + ": No es posible eliminar. La determinación tiene una derivación vinculada";
+                        return;
+                    }
+                }
             }
         }
+        private string ValidarDeterminacionEliminarConDerivacion()
+        {
+            if (TxtDatosDerivacion.Value != "")
+            {
+                // 1. Obtener los registros actuales.
+                string[] tablaActual = TxtDatos.Value.Split('@');
 
-        
+                HashSet<string> codigosActuales = new HashSet<string>();
+
+                for (int i = 0; i < tablaActual.Length; i++)
+                {
+                    if (string.IsNullOrEmpty(tablaActual[i]))
+                        continue;
+
+                    string[] fila = tablaActual[i].Split('#');
+
+                    if (fila.Length > 1 && !string.IsNullOrEmpty(fila[1]))
+                        codigosActuales.Add(fila[1]);
+                }
+
+                // 2. Construir diccionario con los registros originales.
+                Dictionary<string, string[]> detallesOriginalesDict = new Dictionary<string, string[]>();
+
+                string[] registrosOriginales = TxtDatosTablaOriginal.Value.Split('@');
+
+                for (int i = 0; i < registrosOriginales.Length; i++)
+                {
+                    if (string.IsNullOrEmpty(registrosOriginales[i]))
+                        continue;
+
+                    string[] datos = registrosOriginales[i].Split('#');
+
+                    if (datos.Length > 1 && !string.IsNullOrEmpty(datos[1]))
+                    {
+                        if (!detallesOriginalesDict.ContainsKey(datos[1]))
+                            detallesOriginalesDict.Add(datos[1], datos);
+                    }
+                }
+                // 3. Detectar códigos eliminados.
+                HashSet<string> codigosEliminados = new HashSet<string>();
+
+                foreach (string codigo in detallesOriginalesDict.Keys)
+                {
+                    if (!codigosActuales.Contains(codigo))
+                        codigosEliminados.Add(codigo);
+                }
+                if (codigosEliminados.Count == 0)
+                    return "";
+
+                // 4. Construir diccionario de derivaciones.
+                Dictionary<string, string[]> derivacionesDict = new Dictionary<string, string[]>();
+
+                string[] registrosDerivacion = TxtDatosDerivacion.Value.Split(';');
+
+                for (int i = 0; i < registrosDerivacion.Length; i++)
+                {
+                    if (string.IsNullOrEmpty(registrosDerivacion[i]))
+                        continue;
+
+                    string[] datos = registrosDerivacion[i].Split('#');
+
+                    if (datos.Length > 2 && !string.IsNullOrEmpty(datos[0]))
+                    {
+                        // Conservar el primer registro de cada código.
+                        if (!derivacionesDict.ContainsKey(datos[0]))
+                            derivacionesDict.Add(datos[0], datos);
+                    }
+                }
+                // 5. Identificar cuáles eliminaciones deben recuperarse.
+                System.Text.StringBuilder codigosRecuperados =
+                    new System.Text.StringBuilder();
+
+                foreach (string codigo in codigosEliminados)
+                {
+                    string[] derivacion;
+
+                    if (derivacionesDict.TryGetValue(codigo, out derivacion))
+                    {
+                        int estadoDerivacion;
+
+                        if (int.TryParse(derivacion[2], out estadoDerivacion) && estadoDerivacion > 0)
+                        {
+                            if (codigosRecuperados.Length > 0)
+                                codigosRecuperados.Append(", ");
+
+                            codigosRecuperados.Append(codigo);
+                        }
+                    }
+                }
+
+                if (codigosRecuperados.Length == 0)
+                    return "";
+
+                // 6. Reconstruir la tabla con los registros actuales.
+                System.Text.StringBuilder tablaReconstruida = new System.Text.StringBuilder();
+
+                int indiceFila = 1;
+
+                for (int i = 0; i < tablaActual.Length; i++)
+                {
+                    if (string.IsNullOrEmpty(tablaActual[i]))
+                        continue;
+
+                    string[] fila = tablaActual[i].Split('#');
+
+                    if (fila.Length > 1 && !string.IsNullOrEmpty(fila[1]))
+                    {
+                        if (tablaReconstruida.Length > 0)
+                            tablaReconstruida.Append("@");
+
+                        fila[0] = indiceFila.ToString();
+
+                        tablaReconstruida.Append(string.Join("#", fila));
+
+                        indiceFila++;
+                    }
+                }
+
+                // 7. Incorporar las determinaciones recuperadas.
+                string[] codigosARecuperar = codigosRecuperados.ToString().Split(',');
+
+                for (int i = 0; i < codigosARecuperar.Length; i++)
+                {
+                    string codigo = codigosARecuperar[i].Trim();
+                    string[] detalleOriginal;
+
+                    if (detallesOriginalesDict.TryGetValue(codigo, out detalleOriginal))
+                    {
+                        detalleOriginal = (string[])detalleOriginal.Clone();
+                        detalleOriginal[0] = indiceFila.ToString();
+
+                        if (tablaReconstruida.Length > 0)
+                            tablaReconstruida.Append("@");
+
+                        detalleOriginal[3] = detalleOriginal[3] == "Si" ? "false" : "true";
+
+                        tablaReconstruida.Append(string.Join("#", detalleOriginal));
+
+                        indiceFila++;
+                    }
+                }
+
+                // 8. Agregar nuevamente la fila vacía final.
+                if (tablaReconstruida.Length > 0)
+                    tablaReconstruida.Append("@");
+
+                tablaReconstruida.Append(indiceFila);
+                tablaReconstruida.Append("###false#0@");
+
+                TxtDatos.Value = tablaReconstruida.ToString();
+
+                return codigosRecuperados.ToString();
+            }
+
+            return "";
+        }
+
+        private string ValidarDeterminacionSinMuestraConDerivacion() //Devuelve el codigo de la determinacion que no puede cambiar de estado
+        {
+            // Obtener los codigos de la grilla que se marcaron como "Sin Muestra"
+            List<string> codigosVista = new List<string>();
+
+            if (!string.IsNullOrEmpty(TxtDatosCargados.Value))
+            {
+                string[] registros = TxtDatosCargados.Value.Split(';');
+
+                foreach (string registro in registros)
+                {
+                    if (!string.IsNullOrEmpty(registro))
+                    {
+                        string[] datos = registro.Split('#');
+
+                        if (datos.Length > 0)
+                        {
+                            if (datos[1] == "true") //"S/Muestra": Esta marcado sin muestra
+                                codigosVista.Add(datos[0]);
+                        }
+                    }
+                }
+            }
+
+            // Construir diccionario de derivaciones.
+            Dictionary<string, string[]> derivacionesDict = new Dictionary<string, string[]>();
+            if (!string.IsNullOrEmpty(TxtDatosDerivacion.Value))
+            {
+                string[] registrosDerivacion = TxtDatosDerivacion.Value.Split(';');
+
+                foreach (string registro in registrosDerivacion)
+                {
+                    if (!string.IsNullOrEmpty(registro))
+                    {
+                        string[] datos = registro.Split('#');
+                        if (datos.Length > 2 && !string.IsNullOrEmpty(datos[0]))
+                        {
+                            // Mantener el primer registro de cada codigo, igual que GroupBy().First()
+                            if (!derivacionesDict.ContainsKey(datos[0]))
+                                derivacionesDict.Add(datos[0], datos);
+                        }
+                    }
+                }
+            }
+
+
+            foreach (string codigo in codigosVista)
+            {
+                // Verificamos si el código existe en el diccionario de derivaciones
+                if (derivacionesDict.ContainsKey(codigo))
+                {
+                    string[] datosDerivacion = derivacionesDict[codigo];
+
+                    // Equivalente a: WHERE d.estado <> 0 (Estado 0: Pendiente de derivar)
+                    if (datosDerivacion.Length > 2 && datosDerivacion[2] != "0")
+                    {
+                        return codigo; // Retorna el primer código que cumple la condición
+                    }
+                }
+            }
+
+
+            return "";
+        }
 
         private bool ValidarEliminarDeterminacionConAislamientos()
         {
@@ -4486,7 +4974,7 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
             return true;
         }
 
-     
+
         private bool VerificarAnalisisContenidos()
         {
             bool devolver = true;
@@ -4754,12 +5242,12 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
 
         private bool VerificaRequiereCaracter(string sDatos)
         {
-           
-            bool devolver = false ;
-            string[] tabla = sDatos.Split(';');
-            
 
-            for (int i = 0; i < tabla.Length  ; i++)
+            bool devolver = false;
+            string[] tabla = sDatos.Split(';');
+
+
+            for (int i = 0; i < tabla.Length; i++)
             {
                 string[] fila = tabla[i].Split('#');
                 string codigo = fila[0].ToString();
@@ -4787,15 +5275,15 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
             string[] arrfis = oC.FISCaracter.Split((",").ToCharArray());
             foreach (string item in arrfis)
             {
-                if ((item == ddlCaracter.SelectedValue)  && (ddlCaracter.SelectedValue!="")) 
+                if ((item == ddlCaracter.SelectedValue) && (ddlCaracter.SelectedValue != ""))
                 { obligafis = true; break; }
             }
             return obligafis;
 
         }
 
-       
-     
+
+
 
         private bool VerificarAnalisisComplejosContenidos(string listaCodigo)
         { ///Este es un segundo nivel de validacion en donde los analisis contenidos no estan directamente sino en diagramas
@@ -4804,12 +5292,12 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                             " FROM         LAB_PracticaDeterminacion AS PD " +
                             " INNER JOIN   LAB_Item AS I ON PD.idItemPractica = I.idItem " +
                             " WHERE     I.codigo IN (" + listaCodigo + ") AND (I.baja = 0)" +
-                            " and PD.idEfector= "+oUser.IdEfector.IdEfector.ToString()+" ORDER BY PD.idItemDeterminacion ";
+                            " and PD.idEfector= " + oUser.IdEfector.IdEfector.ToString() + " ORDER BY PD.idItemDeterminacion ";
 
             //NHibernate.Cfg.Configuration oConf = new NHibernate.Cfg.Configuration();
             //String strconn = oConf.GetProperty("hibernate.connection.connection_string");
             SqlConnection conn = new SqlConnection(ConfigurationManager.ConnectionStrings["SIL_ReadOnly"].ConnectionString); ///Performance: conexion de solo lectura
-            SqlDataAdapter da = new SqlDataAdapter(m_ssql,  conn);
+            SqlDataAdapter da = new SqlDataAdapter(m_ssql, conn);
             DataSet ds = new DataSet();
             da.Fill(ds);
 
@@ -4836,7 +5324,7 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
         protected void lnkReimprimirCodigoBarras_Click(object sender, EventArgs e)
         {
             lblMensajeImpresion.Text = "Se ha enviado la impresión.";
-            if (ddlImpresora2.SelectedIndex>0)
+            if (ddlImpresora2.SelectedIndex > 0)
             {
                 Session["Etiquetadora"] = ddlImpresora2.SelectedValue;
 
@@ -4879,7 +5367,7 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
             if (Session["ListaProtocolo"] != null)
             {
                 string[] lista = Session["ListaProtocolo"].ToString().Split(',');
-                for (int i = 0; i < lista.Length ; i++)
+                for (int i = 0; i < lista.Length; i++)
                 {
                     if (ProtocoloActual == int.Parse(lista[i].ToString()))
                     {
@@ -4909,7 +5397,7 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
 
                     }
                 }
-            }                           
+            }
 
             ISession m_session = NHibernateHttpModule.CurrentSession;
             ICriteria crit = m_session.CreateCriteria(typeof(Protocolo));
@@ -4918,33 +5406,33 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
             Protocolo oProtocolo = (Protocolo)crit.UniqueResult();
 
             string m_parametro = "";
-            if (Request["DesdeUrgencia"]!=null)m_parametro= "&DesdeUrgencia=1";
+            if (Request["DesdeUrgencia"] != null) m_parametro = "&DesdeUrgencia=1";
 
             if (oProtocolo != null)
             {
                 //if (Request["Desde"].ToString() == "Control")
-                    Response.Redirect("ProtocoloEdit2.aspx?Desde="+Request["Desde"].ToString()+"&idServicio=" + Request["idServicio"].ToString() + "&Operacion=Modifica&idProtocolo=" + ProtocoloNuevo + m_parametro);
+                Response.Redirect("ProtocoloEdit2.aspx?Desde=" + Request["Desde"].ToString() + "&idServicio=" + Request["idServicio"].ToString() + "&Operacion=Modifica&idProtocolo=" + ProtocoloNuevo + m_parametro);
                 //else
                 //    Response.Redirect("ProtocoloEdit2.aspx?Desde="+Request["Desde"].ToString()+"&idServicio=" + Session["idServicio"].ToString() + "&Operacion=Modifica&idProtocolo=" + ProtocoloNuevo + m_parametro);
             }
             else
-                Response.Redirect("ProtocoloEdit2.aspx?Desde=" + Request["Desde"].ToString() + "&idServicio=" + Request["idServicio"].ToString() + "&Operacion=Modifica&idProtocolo=" + ProtocoloActual + m_parametro);                                                               
-               
+                Response.Redirect("ProtocoloEdit2.aspx?Desde=" + Request["Desde"].ToString() + "&idServicio=" + Request["idServicio"].ToString() + "&Operacion=Modifica&idProtocolo=" + ProtocoloActual + m_parametro);
+
         }
 
 
 
         protected void gvLista_RowCommand(object sender, GridViewCommandEventArgs e)
         {
-              if (e.CommandName== "Modificar")
-                  Response.Redirect("ProtocoloEdit2.aspx?Desde=" + Request["Desde"].ToString() + "&idServicio=" + Request["idServicio"].ToString() + "&Operacion=Modifica&idProtocolo=" + e.CommandArgument.ToString());
-            
+            if (e.CommandName == "Modificar")
+                Response.Redirect("ProtocoloEdit2.aspx?Desde=" + Request["Desde"].ToString() + "&idServicio=" + Request["idServicio"].ToString() + "&Operacion=Modifica&idProtocolo=" + e.CommandArgument.ToString());
+
 
         }
 
         protected void btnBusquedaDiagnostico_Click(object sender, EventArgs e)
         {
-            
+
             lstDiagnosticos.Items.Clear();
             if (txtCodigoDiagnostico.Text != "")
             {
@@ -4954,20 +5442,20 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
             if (txtNombreDiagnostico.Text != "")
             {
                 BuscarNombreDiagnostico();
-               
+
             }
             lstDiagnosticos.UpdateAfterCallBack = true;
 
 
 
-            
+
         }
         private void CargarDiagnosticosEfector()
         {
             string connReady = ConfigurationManager.ConnectionStrings["SIL_ReadOnly"].ConnectionString; ///Performance: conexion de solo lectura
 
             Utility oUtil = new Utility();
-          string   m_ssql = @" SELECT D.idDiagnostico , Codigo + ' - ' + Nombre as nombre
+            string m_ssql = @" SELECT D.idDiagnostico , Codigo + ' - ' + Nombre as nombre
 FROM Sys_CIE10 c with (nolock)
 inner join LAB_DiagnosticoEfector D with (nolock) on d.idDiagnostico = c.ID
 where D.idEfector = " + oUser.IdEfector.IdEfector.ToString() + " order by c.Nombre";
@@ -4976,47 +5464,100 @@ where D.idEfector = " + oUser.IdEfector.IdEfector.ToString() + " order by c.Nomb
 
             ddlDiagEfector.Items.Insert(0, new ListItem("Seleccione", "0"));
         }
+        //        private void CargarDiagnosticosFrecuentes()
+        //        {
+        //            Utility oUtil = new Utility();            
+        //            lstDiagnosticos.Items.Clear();
+
+        //            string m_ssql = @"SELECT top 20 ID, Codigo + ' - ' + Nombre as nombre, count (*)  cantidad
+        //FROM Sys_CIE10 c (nolock)
+        //inner join LAB_ProtocoloDiagnostico p (nolock) on c.id = p.idDiagnostico
+        //where  c.tipo='DIAG' and 
+        //p.idEfector=" + oUser.IdEfector.IdEfector.ToString() + @"
+        //group by id, codigo, nombre
+        //ORDER BY cantidad desc";
+
+
+
+        //            DataSet Ds = new DataSet();
+        //            SqlConnection conn = new SqlConnection(ConfigurationManager.ConnectionStrings["SIL_ReadOnly"].ConnectionString); ///Performance: conexion de solo lectura
+        //            SqlDataAdapter adapter = new SqlDataAdapter();
+        //            adapter.SelectCommand = new SqlCommand(m_ssql, conn);
+        //            adapter.Fill(Ds);
+        //            lstDiagnosticos.Items.Clear();
+        //            for (int i = 0; i < Ds.Tables[0].Rows.Count; i++)
+        //            {
+        //                ListItem oDia = new ListItem();
+        //                oDia.Text = Ds.Tables[0].Rows[i][1].ToString();
+        //                oDia.Value = Ds.Tables[0].Rows[i][0].ToString();
+        //                lstDiagnosticos.Items.Add(oDia);
+        //            }            
+        //            lstDiagnosticos.UpdateAfterCallBack = true;
+        //        }
+
+
         private void CargarDiagnosticosFrecuentes()
         {
-            Utility oUtil = new Utility();
+            ///nueva funcion con caché
+            int idEfector = oUser.IdEfector.IdEfector;
 
+            string cacheKey = "DiagnosticosFrecuentes_" + idEfector;
 
-            //  btnGuardarImprimir.Visible = oC.GeneraComprobanteProtocolo;
-            lstDiagnosticos.Items.Clear();
+            // Buscar primero en caché
+            DataTable dt = HttpRuntime.Cache[cacheKey] as DataTable;
 
-            string m_ssql = @"SELECT top 20 ID, Codigo + ' - ' + Nombre as nombre, count (*)  cantidad
-FROM Sys_CIE10 c (nolock)
-inner join LAB_ProtocoloDiagnostico p (nolock) on c.id = p.idDiagnostico
-where  c.tipo='DIAG' and 
-p.idEfector=" + oUser.IdEfector.IdEfector.ToString() + @"
-group by id, codigo, nombre
-ORDER BY cantidad desc";
-
-
-           
-            DataSet Ds = new DataSet();
-            SqlConnection conn = new SqlConnection(ConfigurationManager.ConnectionStrings["SIL_ReadOnly"].ConnectionString); ///Performance: conexion de solo lectura
-            SqlDataAdapter adapter = new SqlDataAdapter();
-            adapter.SelectCommand = new SqlCommand(m_ssql, conn);
-            adapter.Fill(Ds);
-            lstDiagnosticos.Items.Clear();
-            for (int i = 0; i < Ds.Tables[0].Rows.Count; i++)
+            if (dt == null)
             {
+                string sql = @"
+            SELECT TOP 20
+                c.ID,
+                c.Codigo + ' - ' + c.Nombre AS nombre,
+                COUNT(*) AS cantidad
+            FROM Sys_CIE10 c WITH (NOLOCK)
+            INNER JOIN LAB_ProtocoloDiagnostico p WITH (NOLOCK)
+                ON c.ID = p.idDiagnostico
+            WHERE c.tipo = 'DIAG'
+              AND p.idEfector = @idEfector
+            GROUP BY c.ID, c.Codigo, c.Nombre
+            ORDER BY cantidad DESC";
 
-                ListItem oDia = new ListItem();
-                oDia.Text = Ds.Tables[0].Rows[i][1].ToString();
-                oDia.Value = Ds.Tables[0].Rows[i][0].ToString();
-                lstDiagnosticos.Items.Add(oDia);
+                dt = new DataTable();
 
+                using (SqlConnection conn = new SqlConnection(
+                    ConfigurationManager.ConnectionStrings["SIL_ReadOnly"]
+                        .ConnectionString))
+                {
+                    using (SqlCommand cmd = new SqlCommand(sql, conn))
+                    {
+                        cmd.Parameters.Add("@idEfector", SqlDbType.Int)
+                            .Value = idEfector;
 
+                        using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
+                        {
+                            adapter.Fill(dt);
+                        }
+                    }
+                }
+
+                // Guardar en caché durante 120 minutos
+                HttpRuntime.Cache.Insert(
+                    cacheKey,
+                    dt,
+                    null,
+                    DateTime.Now.AddMinutes(120),
+                    System.Web.Caching.Cache.NoSlidingExpiration
+                );
             }
 
-            //if (oC.NomencladorDiagnostico==1) //prppio
-            //    m_ssql = "SELECT idDiagnostico as ID, Codigo + ' - ' + Nombre as nombre FROM lab_Diagnostico WHERE (idDiagnostico IN (SELECT DISTINCT idDiagnostico FROM LAB_ProtocoloDiagnostico)) ORDER BY Nombre";
-            //oUtil.CargarListBox(lstDiagnosticos, m_ssql, "id", "nombre");
+            // Cargar el ListBox desde la caché o desde SQL
+            lstDiagnosticos.Items.Clear();
+
+            lstDiagnosticos.DataSource = dt;
+            lstDiagnosticos.DataTextField = "nombre";
+            lstDiagnosticos.DataValueField = "ID";
+            lstDiagnosticos.DataBind();
+
             lstDiagnosticos.UpdateAfterCallBack = true;
-
-
         }
 
         protected void btnBusquedaFrecuente_Click(object sender, EventArgs e)
@@ -5052,17 +5593,17 @@ ORDER BY cantidad desc";
 
             ObraSocial oObraSocial = new ObraSocial();
             oObraSocial = (ObraSocial)oObraSocial.Get(typeof(ObraSocial), int.Parse(oPaciente.IdObraSocial.ToString()));
-      
+
             lblObraSocial.Text = oObraSocial.Nombre;
 
-            if (Request["idProtocolo"]!= null)
-            { 
-            TxtDatos.Value = "";
-            TxtDatosCargados.Value = "";
-            Business.Data.Laboratorio.Protocolo oRegistro = new Business.Data.Laboratorio.Protocolo();
-            oRegistro = (Business.Data.Laboratorio.Protocolo)oRegistro.Get(typeof(Business.Data.Laboratorio.Protocolo), int.Parse(Request["idProtocolo"].ToString()));
+            if (Request["idProtocolo"] != null)
+            {
+                TxtDatos.Value = "";
+                TxtDatosCargados.Value = "";
+                Business.Data.Laboratorio.Protocolo oRegistro = new Business.Data.Laboratorio.Protocolo();
+                oRegistro = (Business.Data.Laboratorio.Protocolo)oRegistro.Get(typeof(Business.Data.Laboratorio.Protocolo), int.Parse(Request["idProtocolo"].ToString()));
 
-            MostrarDeterminaciones(oRegistro);
+                MostrarDeterminaciones(oRegistro);
             }
             else
                 TxtDatos.Value = "";
@@ -5084,7 +5625,7 @@ ORDER BY cantidad desc";
             {
                 ///Buscar especilista
                 string matricula = txtEspecialista.Text;
-            
+
                 if (matricula == "0")
                 {
                     ddlEspecialista.Items.Clear();
@@ -5115,7 +5656,7 @@ ORDER BY cantidad desc";
                             {
                                 espe = pro[i].apellido + " " + pro[i].nombre + " - " + pro[i].profesiones[0].titulo;
                                 //documento = pro[i].documento.ToString();
-                                ddlEspecialista.Items.Insert(0, new ListItem(espe, matricula+ '#' + espe));
+                                ddlEspecialista.Items.Insert(0, new ListItem(espe, matricula + '#' + espe));
                             }
                             if (pro.Count > 1)
                             {
@@ -5170,9 +5711,9 @@ ORDER BY cantidad desc";
                     }//s!=0
                 } // else mtraicula
             } // try
-             catch (Exception ex)
+            catch (Exception ex)
 
-          //  catch (WebException ex)
+            //  catch (WebException ex)
             {
                 ddlEspecialista.Items.Clear();
                 ddlEspecialista.Items.Insert(0, new ListItem("No identificado", "0"));
@@ -5183,7 +5724,7 @@ ORDER BY cantidad desc";
 
 
         }
-       
+
         public class Profesiones
         {
             public List<Matricula> matriculacion { get; set; }
@@ -5192,19 +5733,19 @@ ORDER BY cantidad desc";
 
         public class Matricula
         {
-            public string  matriculaNumero { get; set; }
+            public string matriculaNumero { get; set; }
             public DateTime fin { get; set; }
 
         }
 
-       
+
         public class ProfesionalMatriculado
         {
-        //    public int documento { get; set; }
+            //    public int documento { get; set; }
             public string nombre { get; set; }
             public string apellido { get; set; }
             public string cuit { get; set; }
-           public List<Profesiones> profesiones { get; set; }
+            public List<Profesiones> profesiones { get; set; }
             public string id { get; set; } //id que trae de ANDES
             //public string Nombre { get; set; }
             //public string FechaNacimiento { get; set; }
@@ -5265,15 +5806,15 @@ ORDER BY cantidad desc";
 
         protected void Button1_Click(object sender, EventArgs e)
         {
-            if (Session["matricula"] != null && Session["matricula"].ToString() != "") 
-                //Agregue que sea distinto de vacio porque al Cancelar sin traer matricula,
-                //deja un string vacio, que hacia que entrara al if y buscara nuevamente un medico
-                //haciendo que la ejecucion se extendiera innecesariamente
+            if (Session["matricula"] != null && Session["matricula"].ToString() != "")
+            //Agregue que sea distinto de vacio porque al Cancelar sin traer matricula,
+            //deja un string vacio, que hacia que entrara al if y buscara nuevamente un medico
+            //haciendo que la ejecucion se extendiera innecesariamente
             {
 
                 txtEspecialista.Text = Session["matricula"].ToString();
                 MostrarMedico();
-               
+
                 //TxtDatos.Value = ""; //No quiero pisar los datos cargados
             }
         }
@@ -5333,9 +5874,9 @@ ORDER BY cantidad desc";
         }
         protected void btnNotificarSISA_Click(object sender, EventArgs e)
         {
-             
-System.Net.ServicePointManager.SecurityProtocol =
-    System.Net.SecurityProtocolType.Tls12;
+
+            System.Net.ServicePointManager.SecurityProtocol =
+                System.Net.SecurityProtocolType.Tls12;
             TxtDatos.Value = "";
             Business.Data.Laboratorio.Protocolo oRegistro = new Business.Data.Laboratorio.Protocolo();
             oRegistro = (Business.Data.Laboratorio.Protocolo)oRegistro.Get(typeof(Business.Data.Laboratorio.Protocolo), int.Parse(Request["idProtocolo"].ToString()));
@@ -5371,105 +5912,105 @@ System.Net.ServicePointManager.SecurityProtocol =
                 nombregrupoevento = dt.Rows[i][7].ToString();
 
                 break;
-             
+
             }
-                try
+            try
+            {
+
+
+                string URL = oC.UrlServicioSISA;
+                string s_idestablecimiento = oC.CodigoEstablecimientoSISA; // "14580562167000"
+                string usersisa = ConfigurationManager.AppSettings["usuarioSisa"].ToString();
+                string[] a = usersisa.Split(':');
+                string s_user = a[0].ToString();
+                string s_userpass = a[1].ToString();
+
+                string s_sexo = lblSexo.Text;
+                string fn = oRegistro.IdPaciente.FechaNacimiento.ToShortDateString().Replace("/", "-");
+
+                string fnpapel = txtFechaOrden.Value.Replace("/", "-");
+
+
+                string numerodocumento = oRegistro.IdPaciente.NumeroDocumento.ToString();
+
+                string error = "";
+
+
+                evento newevento = new evento
+                {
+                    idTipodoc = "1",
+                    nrodoc = numerodocumento,
+                    sexo = s_sexo,
+                    fechaNacimiento = fn,  //"05-06-1989",
+                    idGrupoEvento = idgrupoevento,
+                    idEvento = idevento, // "77",
+                    idEstablecimientoCarga = s_idestablecimiento, //prod: "51580352167442",
+                    fechaPapel = fnpapel, // "10-12-2019",
+                    idClasificacionManualCaso = idclasificacionmanual, // "22"
+                };
+
+                AltaCaso caso = new AltaCaso
                 {
 
-                    
-                    string URL = oC.UrlServicioSISA;
-                    string s_idestablecimiento = oC.CodigoEstablecimientoSISA; // "14580562167000"
-                    string usersisa = ConfigurationManager.AppSettings["usuarioSisa"].ToString();
-                    string[] a = usersisa.Split(':');
-                    string s_user = a[0].ToString();
-                    string s_userpass = a[1].ToString();
+                    //usuario = "mapaterniti",
+                    //clave = "Alicia1938",
+                    usuario = s_user, // "bcpintos",
+                    clave = s_userpass, // "2398HH6RK6",
+                    altaEventoCasoNominal = newevento
+                };
 
-                    string s_sexo = lblSexo.Text;
-                    string fn = oRegistro.IdPaciente.FechaNacimiento.ToShortDateString().Replace("/", "-");
-                   
-                    string fnpapel =txtFechaOrden.Value.Replace("/", "-");
+                JavaScriptSerializer jsonSerializer = new JavaScriptSerializer();
 
-
-                    string numerodocumento = oRegistro.IdPaciente.NumeroDocumento.ToString();
-
-                    string error = "";
-                 
-
-                    evento newevento = new evento
-                    {
-                        idTipodoc = "1",
-                        nrodoc = numerodocumento,
-                        sexo = s_sexo,
-                        fechaNacimiento = fn,  //"05-06-1989",
-                        idGrupoEvento = idgrupoevento,
-                        idEvento = idevento, // "77",
-                        idEstablecimientoCarga = s_idestablecimiento, //prod: "51580352167442",
-                        fechaPapel = fnpapel, // "10-12-2019",
-                        idClasificacionManualCaso = idclasificacionmanual, // "22"
-                    };
-
-                    AltaCaso caso = new AltaCaso
-                    {
-
-                        //usuario = "mapaterniti",
-                        //clave = "Alicia1938",
-                        usuario = s_user, // "bcpintos",
-                        clave = s_userpass, // "2398HH6RK6",
-                        altaEventoCasoNominal = newevento
-                    };
-
-                    JavaScriptSerializer jsonSerializer = new JavaScriptSerializer();
-
-                    string DATA = jsonSerializer.Serialize(caso);
+                string DATA = jsonSerializer.Serialize(caso);
 
 
 
-                    System.Net.Http.HttpClient client = new System.Net.Http.HttpClient();
-                    client.BaseAddress = new System.Uri(URL);
+                System.Net.Http.HttpClient client = new System.Net.Http.HttpClient();
+                client.BaseAddress = new System.Uri(URL);
 
-                    System.Net.Http.HttpContent content = new StringContent(DATA, UTF8Encoding.UTF8, "application/json");
-                    HttpResponseMessage messge = client.PostAsync(URL, content).Result;
-                    string description = string.Empty;
-                    if (messge.IsSuccessStatusCode)
-                    {
-                        string result = messge.Content.ReadAsStringAsync().Result;
-                        description = result;
-                        RespuestaCaso respuesta_d = jsonSerializer.Deserialize<RespuestaCaso>(description);
+                System.Net.Http.HttpContent content = new StringContent(DATA, UTF8Encoding.UTF8, "application/json");
+                HttpResponseMessage messge = client.PostAsync(URL, content).Result;
+                string description = string.Empty;
+                if (messge.IsSuccessStatusCode)
+                {
+                    string result = messge.Content.ReadAsStringAsync().Result;
+                    description = result;
+                    RespuestaCaso respuesta_d = jsonSerializer.Deserialize<RespuestaCaso>(description);
 
-                        if (respuesta_d.id_caso != "")
-                        { //  devolver el idcaso para guardar en la base de datos
-                            string s_idcaso = respuesta_d.id_caso;
-                            ///grabar a protocolo idCaso
-                          
-                            if (oRegistro != null)
-                            {
-                                oRegistro.IdCasoSISA = int.Parse(s_idcaso);
-                                oRegistro.Save();
-                                if (respuesta_d.resultado == "OK")
-                                    oRegistro.GrabarAuditoriaProtocolo("Genera Caso SISA " + s_idcaso, int.Parse(Session["idUsuario"].ToString()));
-                                else // ERROR_DATOS
-                                    oRegistro.GrabarAuditoriaProtocolo("Actualiza Caso SISA " + s_idcaso, int.Parse(Session["idUsuario"].ToString()));
+                    if (respuesta_d.id_caso != "")
+                    { //  devolver el idcaso para guardar en la base de datos
+                        string s_idcaso = respuesta_d.id_caso;
+                        ///grabar a protocolo idCaso
+
+                        if (oRegistro != null)
+                        {
+                            oRegistro.IdCasoSISA = int.Parse(s_idcaso);
+                            oRegistro.Save();
+                            if (respuesta_d.resultado == "OK")
+                                oRegistro.GrabarAuditoriaProtocolo("Genera Caso SISA " + s_idcaso, int.Parse(Session["idUsuario"].ToString()));
+                            else // ERROR_DATOS
+                                oRegistro.GrabarAuditoriaProtocolo("Actualiza Caso SISA " + s_idcaso, int.Parse(Session["idUsuario"].ToString()));
                             if (oRegistro.Estado == 2) // si ya tiene resultados informados
                             {
                                 NotificaLaboratorio(oRegistro); }
-                                Avanzar(0); 
-                            }
+                            Avanzar(0);
                         }
-                        else
-                        { 
+                    }
+                    else
+                    {
                         error = respuesta_d.resultado + ": " + respuesta_d.description;
-                       
+
                         lblErrorMedico.Text = error;
                         lblErrorMedico.Visible = true;
                     }
-                    }
-
-                   
-
                 }
+
+
+
+            }
             catch (WebException ex)
             {
-                   string mensaje = new StreamReader(ex.Response.GetResponseStream()).ReadToEnd();
+                string mensaje = new StreamReader(ex.Response.GetResponseStream()).ReadToEnd();
 
                 //lblError.Text = "Hubo algun problema al conectar al servicio SISA: " + e.InnerException.InnerException.Message.ToString() + ". Intente de nuevo o haga clic en Salir";
                 //lblError.Visible = true;
@@ -5491,7 +6032,7 @@ System.Net.ServicePointManager.SecurityProtocol =
                     where d.idusuariovalida>0 and d.idProtocolo= " + oRegistro.IdProtocolo.ToString();
 
 
-        
+
             DataSet Ds = new DataSet();
             SqlConnection conn = (SqlConnection)NHibernateHttpModule.CurrentSession.Connection;
             SqlDataAdapter adapter = new SqlDataAdapter();
@@ -5518,8 +6059,8 @@ System.Net.ServicePointManager.SecurityProtocol =
                 idEvento = dt.Rows[i][6].ToString();
 
 
-                if ((oRegistro.IdCasoSISA > 0)  )
-                    GenerarMuestraSISA(oRegistro, idMuestra, idTipoMuestra, idDetalleProtocolo,idPrueba, idTipoPrueba, idResultadoSISA, idEvento);
+                if ((oRegistro.IdCasoSISA > 0))
+                    GenerarMuestraSISA(oRegistro, idMuestra, idTipoMuestra, idDetalleProtocolo, idPrueba, idTipoPrueba, idResultadoSISA, idEvento);
 
                 //if (oDetalle.IdeventomuestraSISA > 0)
                 //    GenerarResultadoSISA(oDetalle, );
@@ -5532,7 +6073,7 @@ System.Net.ServicePointManager.SecurityProtocol =
         private void GenerarMuestraSISA(Protocolo protocolo, string idMuestraSISA, string idtipoMuestraSISA, string idDetalleProtocolo, string idPruebaSISA, string idTipoPruebaSISA, string idResultadoSISA, string idEventoSISA)
 
         {
-            
+
             string URL = oC.URLMuestraSISA;
 
 
@@ -5597,10 +6138,10 @@ System.Net.ServicePointManager.SecurityProtocol =
                             oDetalle.IdeventomuestraSISA = respuesta_d.id;
                             oDetalle.Save();
                             oDetalle.GrabarAuditoriaDetalleProtocolo("Genera Muestra SISA " + respuesta_d.id.ToString(), oDetalle.IdUsuarioValida);
-                                                       
+
                             if (oDetalle.IdeventomuestraSISA > 0)
                                 GenerarResultadoSISA(oDetalle, idPruebaSISA, idTipoPruebaSISA, idResultadoSISA, idEventoSISA);
-                            
+
                         } //for each
                     } //respuesta_o
 
@@ -5700,7 +6241,7 @@ System.Net.ServicePointManager.SecurityProtocol =
         }
 
 
-        private void VerificacionEstadoLote(Protocolo oRegistro, Protocolo oRegistroAnterior) 
+        private void VerificacionEstadoLote(Protocolo oRegistro, Protocolo oRegistroAnterior)
         {
 
             if (Request["idLote"] != null) //Si no tiene Lote, no actualiza estado de Lote
@@ -5726,6 +6267,79 @@ System.Net.ServicePointManager.SecurityProtocol =
                 CargarProtocoloDerivado(oRegistro, analisis);
             }
         }
+
+
+
+        private bool HayCambiosDeterminaciones()
+        {
+            string antes = TxtDatosTablaOriginal.Value;
+            string despues = TxtDatos.Value;
+
+            Dictionary<string, string> originales =
+                new Dictionary<string, string>();
+
+            // 1. Determinaciones originales.
+            foreach (string registro in antes.Split('@'))
+            {
+                if (string.IsNullOrWhiteSpace(registro))
+                    continue;
+
+                string[] datos = registro.Split('#');
+
+                // Formato: nro#codigo#nombre#TrajoMuestra#estado
+                if (datos.Length < 5 || string.IsNullOrWhiteSpace(datos[1]))
+                    continue;
+
+                string codigo = datos[1].Trim();
+
+                // Si = false / No = true
+                string valor = datos[3].Trim().Equals(
+                    "Si", StringComparison.OrdinalIgnoreCase)
+                    ? "false" : "true";
+
+                originales[codigo] = valor;
+            }
+
+            // 2. Determinaciones actuales.
+            Dictionary<string, string> actuales =
+                new Dictionary<string, string>();
+
+            foreach (string registro in despues.Split('@'))
+            {
+                if (string.IsNullOrWhiteSpace(registro))
+                    continue;
+
+                string[] datos = registro.Split('#');
+
+                // Ignorar filas sin código, por ejemplo: 5###false#0
+                if (datos.Length < 5 || string.IsNullOrWhiteSpace(datos[1]))
+                    continue;
+
+                string codigo = datos[1].Trim();
+                string valor = datos[3].Trim().ToLowerInvariant();
+
+                actuales[codigo] = valor;
+            }
+
+            // 3. Detectar determinaciones agregadas o eliminadas.
+            if (originales.Count != actuales.Count)
+                return true;
+
+            // 4. Comparar código y TrajoMuestra.
+            foreach (KeyValuePair<string, string> item in originales)
+            {
+                string valorActual;
+
+                if (!actuales.TryGetValue(item.Key, out valorActual))
+                    return true;
+
+                if (item.Value != valorActual)
+                    return true;
+            }
+
+            return false;
+        }
+
 
         protected void txtCodigoEnfermedadBase_TextChanged(object sender, EventArgs e)
         {

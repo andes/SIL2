@@ -414,16 +414,16 @@ namespace WebLab.HojasTrabajo
             if ((ddlServicio.SelectedValue == "3") || (ddlServicio.SelectedValue == "5"))
             {
                 chkDatosProtocolo.Items[5].Enabled = true;
-                ddlAgrupaFecha.Enabled = true;
+             //   ddlAgrupaFecha.Enabled = true;
             }
             else
             { 
                 chkDatosProtocolo.Items[5].Enabled = false;
-                ddlAgrupaFecha.Enabled = false;
+             //   ddlAgrupaFecha.Enabled = false;
             }
             ///Carga de combos de areas     
             string connReady = ConfigurationManager.ConnectionStrings["SIL_ReadOnly"].ConnectionString; ///Performance: conexion de solo lectura
-            string m_ssql = "select idArea, nombre from Lab_Area where baja=0  and idTipoServicio=" + ddlServicio.SelectedValue + " order by nombre";
+            string m_ssql = "select idArea, nombre from Lab_Area with (nolock) where baja=0  and idTipoServicio=" + ddlServicio.SelectedValue + " order by nombre";
             oUtil.CargarCombo(ddlArea, m_ssql, "idArea", "nombre", connReady);
             oUtil.CargarCombo(ddlAreaDeterminacion, m_ssql, "idArea", "nombre", connReady);
             ddlArea.Items.Insert(0, new ListItem("Seleccione un Area", "0"));

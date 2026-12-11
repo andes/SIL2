@@ -575,13 +575,15 @@
                                 </table> 
                               
                                 <input type="hidden" runat="server" name="TxtDatosCargados" id="TxtDatosCargados" value="" />                                
-                                   <input type="hidden" runat="server" name="TxtDatos" id="TxtDatos" value="" />                                
+                                   <input type="hidden" runat="server" name="TxtDatos" id="TxtDatos" value="" />   
+                                <input type="hidden" runat="server" name="TxtDatosDerivacion" id="TxtDatosDerivacion" value="" />
+                                <input type="hidden" runat="server" name="TxtDatosTablaOriginal" id="TxtDatosTablaOriginal" value="" />
                 <input id="txtTareas" name="txtTareas" runat="server" type="hidden"  />
 
                                   
                             </div>
                           
-                            <div id="tab2" style="height: 350px">
+                            <div id="tab2" style="height: 400px">
                            
                               
                                
@@ -1552,7 +1554,8 @@
                             document.getElementById('Codigo_' + i).className = 'codigoConResultado';
                         if (sItem[4] == '2')///resultado validado
                             document.getElementById('Codigo_' + i).className = 'codigoConResultadoValidado';
-                        CrearFilaInicial(i + 1);
+                        if (document.getElementById('Codigo_' + (i + 1)) == null) //La condición evita duplicar filas sin alterar el comportamiento del postback normal.
+                            CrearFilaInicial(i + 1);
                     }
                     
                 }

@@ -2387,6 +2387,8 @@ where pd.tipo='B' and pd.idProtocolo=" + oRegistro.IdProtocolo.ToString();
                     oRegistro.FechaRegistro = DateTime.Now;
                     oRegistro.IpCarga = "";
                     oRegistro.Impres = ddlImpresoraEtiqueta.SelectedItem.Text;
+                    oRegistro.ObservacionResultado = ""; //20.10.2026 En alta: instanciar valor //En Modificacion: mantener el valor cargado
+                    oRegistro.FechaFinalizacion = DateTime.Parse("01/01/1900"); ///En alta: instanciar valor //En Modificacion: mantener el valor cargado
                 }
 
                 ///separar medico

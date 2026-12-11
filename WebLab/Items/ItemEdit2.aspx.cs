@@ -51,12 +51,13 @@ namespace WebLab.Items
         }
         protected void Page_PreInit(object sender, EventArgs e)
         {
-            oCr.CacheDuration = 0;
-            oCr.EnableCaching = false;
-            //oC = (Configuracion)oC.Get(typeof(Configuracion), 1);
             if (Session["idUsuario"] != null)
+            { 
                 oUser = (Usuario)oUser.Get(typeof(Usuario), int.Parse(Session["idUsuario"].ToString()));
-            //     oC = (Configuracion)oC.Get(typeof(Configuracion), "IdConfiguracion", 1, "IdEfector", oEfector);
+                oCr.Report.FileName = "";
+                oCr.CacheDuration = 0;
+                oCr.EnableCaching = false;
+            }
             else
                 Response.Redirect("../FinSesion.aspx", false);
 
@@ -181,6 +182,8 @@ namespace WebLab.Items
                 btnAgregarPresentacion.Visible = true;
 
                 pnlNuevoVR.Visible = false; ///El efector no puede cargar valores de referencia. Solo puede elegir presentacion.
+                pnlVRReplicar.Visible = false; ///02.12.2026 El efector no puede replicar VR a otros efectores
+                pnlVRNPReplicar.Visible = false; ///02.12.2026 El efector no puede replicar VRNP a otros efectores
                 PnlVREfector.Visible = true;
                 gdPresentacion.Enabled = false;
                 //efectores no puedan eliminar valores de referencia de la grilla  pacientes
@@ -1231,11 +1234,11 @@ namespace WebLab.Items
             adapter.SelectCommand = new SqlCommand(m_strSQL, conn);
             adapter.Fill(Ds);
 
-            if ((tipo != "NP") && (Ds.Tables[0].Rows.Count == 0) && (btnAplicarEfectores.Visible))
-                btnAplicarEfectores.Visible = false;
-
-            if ((tipo == "NP") && (Ds.Tables[0].Rows.Count == 0) && (btnAplicarEfectoresNP.Visible))
-                btnAplicarEfectoresNP.Visible = false;
+            //2.12.2026 Para habilitar el Btn Replicar por efectores: Sacamos del if (btnAplicarEfectoresNP.Visible) lo manejamos por Panel
+            if (tipo != "NP") 
+                btnAplicarEfectores.Visible = Ds.Tables[0].Rows.Count > 0; //Habilita visibilidad dependiendo el tamaño de la grilla
+            else  
+                btnAplicarEfectoresNP.Visible = Ds.Tables[0].Rows.Count > 0;
 
             return Ds.Tables[0];
         }
@@ -1355,8 +1358,9 @@ namespace WebLab.Items
             if (txtValorMinimoVR.Text != "") oRegistro.ValorMinimo = decimal.Parse(txtValorMinimoVR.Text, System.Globalization.CultureInfo.InvariantCulture);
             if (txtValorMaximoVR.Text != "") oRegistro.ValorMaximo = decimal.Parse(txtValorMaximoVR.Text, System.Globalization.CultureInfo.InvariantCulture);
 
-             
-            oRegistro.Observacion =   this.txtObservaciones.Text.Replace("|", "");
+            //oRegistro.Observacion = this.txtObservaciones.Text;
+
+            oRegistro.Observacion = SanitizarHTML();
             oRegistro.IdUsuarioRegistro = (Usuario)oUser.Get(typeof(Usuario), int.Parse(Session["idUsuario"].ToString()));
             oRegistro.FechaRegistro = DateTime.Now;
             oRegistro.IdPresentacion = int.Parse(ddlPresentacionItem.SelectedValue);
@@ -1397,7 +1401,8 @@ namespace WebLab.Items
             if (txtValorMinimoVR.Text != "") oRegistro.ValorMinimo = decimal.Parse(txtValorMinimoVR.Text, System.Globalization.CultureInfo.InvariantCulture);
             if (txtValorMaximoVR.Text != "") oRegistro.ValorMaximo = decimal.Parse(txtValorMaximoVR.Text, System.Globalization.CultureInfo.InvariantCulture);
 
-            oRegistro.Observacion = this.txtObservaciones.Text.Replace("|","");
+            //oRegistro.Observacion = this.txtObservaciones.Text;
+            oRegistro.Observacion = SanitizarHTML();
             oRegistro.IdUsuarioRegistro = (Usuario)oUser.Get(typeof(Usuario), int.Parse(Session["idUsuario"].ToString()));
             oRegistro.FechaRegistro = DateTime.Now;
 
@@ -1410,7 +1415,7 @@ namespace WebLab.Items
             GuardarVRTodoslosEfectores_NoPac(oRegistro.IdItem);
 
         }
-        private void GuardarVRTodoslosEfectores(Item oItem)
+        private void GuardarVRTodoslosEfectores_old(Item oItem)
         {
 
 
@@ -1456,7 +1461,8 @@ namespace WebLab.Items
                     if (txtValorMinimoVR.Text != "") oRegistro.ValorMinimo = decimal.Parse(txtValorMinimoVR.Text, System.Globalization.CultureInfo.InvariantCulture);
                     if (txtValorMaximoVR.Text != "") oRegistro.ValorMaximo = decimal.Parse(txtValorMaximoVR.Text, System.Globalization.CultureInfo.InvariantCulture);
 
-                    oRegistro.Observacion = this.txtObservaciones.Text.Replace("|", "");
+                    //oRegistro.Observacion = this.txtObservaciones.Text;
+                    oRegistro.Observacion = SanitizarHTML();
                     oRegistro.IdUsuarioRegistro = (Usuario)oUser.Get(typeof(Usuario), int.Parse(Session["idUsuario"].ToString()));
                     oRegistro.FechaRegistro = DateTime.Now;
 
@@ -1470,7 +1476,144 @@ namespace WebLab.Items
 
 
 
+        private void GuardarVRTodoslosEfectores(Item oItem)
+        {
+            Efector oEfectorPrincipal = new Efector();
+            oEfectorPrincipal = (Efector)oEfectorPrincipal.Get(
+                typeof(Efector), 227);
+
+            ISession m_session = NHibernateHttpModule.CurrentSession;
+
+            // Recuperar todos los valores de referencia de Nivel Central
+            ICriteria critVR = m_session.CreateCriteria(typeof(ValorReferencia));
+            critVR.Add(Expression.Eq("IdItem", oItem));
+            critVR.Add(Expression.Eq("IdEfector", oEfectorPrincipal));
+
+            IList valoresReferencia = critVR.List();
+
+            if (valoresReferencia.Count == 0)
+                return;
+
+            // Recuperar los efectores configurados
+            ICriteria crit = m_session.CreateCriteria(typeof(Configuracion));
+            IList items = crit.List();
+
+            foreach (Configuracion olabo in items)
+            {
+                // No modificar Nivel Central
+                if (olabo.IdEfector.IdEfector == oEfectorPrincipal.IdEfector)
+                    continue;
+
+                // Mantener la configuración existente del efector
+                if (olabo.hayvalorreferencia(oItem))
+                    continue;
+
+                // Copiar todos los valores de referencia de Nivel Central
+                foreach (ValorReferencia oDetNew in valoresReferencia)
+                {
+                    ValorReferencia oRegistro = new ValorReferencia();
+
+                    oRegistro.IdEfector = olabo.IdEfector;
+                    oRegistro.IdItem = oItem;
+                    oRegistro.Sexo = oDetNew.Sexo;
+                    oRegistro.TodasEdades = oDetNew.TodasEdades;
+                    oRegistro.EdadDesde = oDetNew.EdadDesde;
+                    oRegistro.EdadHasta = oDetNew.EdadHasta;
+                    oRegistro.UnidadEdad = oDetNew.UnidadEdad;
+                    oRegistro.IdMetodo = oDetNew.IdMetodo;
+                    oRegistro.IdPresentacion = oDetNew.IdPresentacion;
+                    oRegistro.TipoValor = oDetNew.TipoValor;
+                    oRegistro.ValorMinimo = oDetNew.ValorMinimo;
+                    oRegistro.ValorMaximo = oDetNew.ValorMaximo;
+                    oRegistro.Observacion = oDetNew.Observacion;
+                    oRegistro.IdUsuarioRegistro = oUser;
+                    oRegistro.FechaRegistro = DateTime.Now;
+
+                    oRegistro.Save();
+
+                    string valor = oRegistro.IdEfector.Nombre
+                        + "-Sexo:" + oRegistro.Sexo
+                        + "-ED:" + oRegistro.EdadDesde.ToString()
+                        + "-EH:" + oRegistro.EdadHasta.ToString()
+                        + "-ValorMin:" + oRegistro.ValorMinimo.ToString()
+                        + "-ValorMax:" + oRegistro.ValorMaximo.ToString()
+                        + "-Metodo:" + oRegistro.IdMetodo.ToString()
+                        + "-Presentacion:" + oRegistro.IdPresentacion.ToString();
+
+                    oItem.GrabarAuditoriaDetalleItem(
+                        "Guardar", oUser, "VR", valor, "");
+                }
+            }
+        }
         private void GuardarVRTodoslosEfectores_NoPac(Item oItem)
+        {
+            Efector oEfectorPrincipal = new Efector();
+            oEfectorPrincipal = (Efector)oEfectorPrincipal.Get(
+                typeof(Efector), 227);
+
+            ISession m_session = NHibernateHttpModule.CurrentSession;
+
+            // Recuperar todos los VR de no pacientes de Nivel Central
+            ICriteria critVR = m_session.CreateCriteria(
+                typeof(ValorReferenciaNoPac));
+
+            critVR.Add(Expression.Eq("IdItem", oItem));
+            critVR.Add(Expression.Eq("IdEfector", oEfectorPrincipal));
+
+            IList valoresReferencia = critVR.List();
+
+            if (valoresReferencia.Count == 0)
+                return;
+
+            ICriteria crit = m_session.CreateCriteria(typeof(Configuracion));
+            IList items = crit.List();
+
+            foreach (Configuracion olabo in items)
+            {
+                if (olabo.IdEfector.IdEfector == oEfectorPrincipal.IdEfector)
+                    continue;
+
+                // Verificar si el efector ya tiene VR de no pacientes
+                ICriteria critExistentes = m_session.CreateCriteria(
+                    typeof(ValorReferenciaNoPac));
+
+                critExistentes.Add(Expression.Eq("IdItem", oItem));
+                critExistentes.Add(Expression.Eq("IdEfector", olabo.IdEfector));
+                critExistentes.SetMaxResults(1);
+
+                if (critExistentes.List().Count > 0)
+                    continue;
+
+                foreach (ValorReferenciaNoPac oDetNew in valoresReferencia)
+                {
+                    ValorReferenciaNoPac oRegistro = new ValorReferenciaNoPac();
+
+                    oRegistro.IdEfector = olabo.IdEfector;
+                    oRegistro.IdItem = oItem;
+                    oRegistro.IdMetodo = oDetNew.IdMetodo;
+                    oRegistro.IdPresentacion = oDetNew.IdPresentacion;
+                    oRegistro.TipoValor = oDetNew.TipoValor;
+                    oRegistro.ValorMinimo = oDetNew.ValorMinimo;
+                    oRegistro.ValorMaximo = oDetNew.ValorMaximo;
+                    oRegistro.Observacion = oDetNew.Observacion;
+                    oRegistro.IdUsuarioRegistro = oUser;
+                    oRegistro.FechaRegistro = DateTime.Now;
+
+                    oRegistro.Save();
+
+                    string valor = oRegistro.IdEfector.Nombre
+                        + "-ValorMin:" + oRegistro.ValorMinimo.ToString()
+                        + "-ValorMax:" + oRegistro.ValorMaximo.ToString()
+                        + "-Metodo:" + oRegistro.IdMetodo.ToString()
+                        + "-Presentacion:" + oRegistro.IdPresentacion.ToString();
+
+                    oItem.GrabarAuditoriaDetalleItem(
+                        "Guardar", oUser, "VRNP", valor, "");
+                }
+            }
+        }
+
+        private void GuardarVRTodoslosEfectores_NoPac_old(Item oItem)
         {
 
 
@@ -1516,7 +1659,8 @@ namespace WebLab.Items
                     if (txtValorMinimoVR.Text != "") oRegistro.ValorMinimo = decimal.Parse(txtValorMinimoVR.Text, System.Globalization.CultureInfo.InvariantCulture);
                     if (txtValorMaximoVR.Text != "") oRegistro.ValorMaximo = decimal.Parse(txtValorMaximoVR.Text, System.Globalization.CultureInfo.InvariantCulture);
 
-                    oRegistro.Observacion = this.txtObservaciones.Text.Replace("|", "");
+                    //oRegistro.Observacion = this.txtObservaciones.Text;
+                    oRegistro.Observacion = SanitizarHTML();
                     oRegistro.IdUsuarioRegistro = (Usuario)oUser.Get(typeof(Usuario), int.Parse(Session["idUsuario"].ToString()));
                     oRegistro.FechaRegistro = DateTime.Now;
 
@@ -3491,11 +3635,25 @@ namespace WebLab.Items
             IList items = crit.List();
             foreach (ItemEfector itemEfector in items)
             {
-                oReg.GrabarAuditoriaDetalleItem(accion, oUser,  "Limite de turnos. Efector: " + itemEfector.IdEfector.Nombre, txtLimite.Value.ToString(),"");
+                oReg.GrabarAuditoriaDetalleItem(accion, oUser, "Limite de turnos. Efector: " + itemEfector.IdEfector.Nombre, txtLimite.Value.ToString(), "");
                 itemEfector.LimiteTurnosDia = int.Parse(txtLimite.Value.ToString());
                 itemEfector.Save();
             }
+        }
+        private string SanitizarHTML()
+        {
+            Utility utility = new Utility();
+            //20.10.2026 No guardar |
+            hfHtml.Value = hfHtml.Value.Replace("%7C", "").Replace("|",""); //%7C equivale a |
+            return utility.SanitizarHTML(Server, hfHtml.Value);
+        }
 
+        protected void cvObservaciones_ServerValidate(object source, ServerValidateEventArgs args)
+        {
+            Utility utility = new Utility();
+            //20.10.2026 No guardar |
+            hfHtml.Value = hfHtml.Value.Replace("%7C", "").Replace("|", ""); //%7C equivale a |
+            args.IsValid = (utility.SanitizarHTML(Server, hfHtml.Value)).Length <= 4000;
         }
     }
 }

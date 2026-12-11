@@ -121,6 +121,213 @@
   
   <script>
       const cambios = [
+
+         
+      {
+              "fecha": "2026.12.02",
+              "modulo": " Parametrización – Valores de referencia",
+              "detalle": "Se corrige la replicación automática de valores de referencia a los efectores sin configuración previa, garantizando que se copien todos los registros definidos en Nivel Central, respetando los métodos, presentaciones y demás características de cada valor de referencia.",
+              "tipo": "Correccion"
+      },
+          {
+              "fecha": "2026.12.02",
+              "modulo": "Visualización de valores de referencia",
+              "detalle": "Se incorpora la posibilidad de ingresar saltos de línea en el campo Observaciones de valores de referencia, mejorando la organización y legibilidad de la información. Se adecuan las pantallas del SIL2, los informes de resultados en PDF para respetar el formato ingresado.",
+              "tipo": "Nueva funcionalidad"
+          },
+          {
+              "fecha": "2026.12.02",
+              "modulo": "Busqueda de Pacientes",
+              "detalle": "Se corrige un error en la búsqueda de pacientes por apellido y nombre del progenitor.",
+              "tipo": "Correccion"
+          },
+           {
+               "fecha": "2026.12.01",
+               "modulo": "Interoperabilidad REAL - SIL2",
+               "detalle": "Se incorpora una nueva API que permite recibir desde REAL el estado del protocolo y gestionar automáticamente su cierre o reapertura en el SIL2, según corresponda.",
+               "tipo": "Nueva Funcionalidad"
+           },
+           
+            {
+                "fecha": "2026.11.30",
+                "modulo": "Hoja de trabajo",
+                "detalle": "Se incorpora la posibilidad de generar hojas de trabajo de laboratorio sin agrupación por fecha.",
+                "tipo": "Nueva Funcionalidad"
+            },
+            {
+                "fecha": "2026.11.30",
+                "modulo": "Resultados de Derivaciones",
+                "detalle": "Se habilita la carga de resultados predeterminados en derivaciones, según las opciones de resultado definidas en la parametrización de cada determinación.",
+                "tipo": "Nueva Funcionalidad"
+            },
+             {
+                 "fecha": "2026.11.30",
+                 "modulo": "Resultados de Derivaciones",
+                 "detalle": "Se restringe la carga manual de resultados a las derivaciones realizadas a efectores que no utilizan SIL2, como el Instituto Malbrán.",
+                 "tipo": "Nueva Funcionalidad"
+             },
+           {
+               "fecha": "2026.11.30",
+               "modulo": "Sin insumo -Determinaciones compuestas",
+               "detalle": "Se corrige la generación de la observación «Sin insumo» en las determinaciones que integran una determinación compuesta, cuando esta última se marca como sin insumo.",
+               "tipo": "Mejora Funcionalidad"
+           },
+            {
+                "fecha": "2026.11.26",
+                "modulo": "Hoja de trabajo",
+                "detalle": "Se corrige performance en la generacion de la hoja de trabajo por error reportado.",
+                "tipo": "Correccion"
+            },
+
+          {
+              "fecha": "2026.11.24",
+              "modulo": "Validacion-Nuevo Filtro",
+              "detalle": "Se agrega nuevo filtro de Estado de Protocolos para filtrar los protocolos con resultados cargados pendientes de validar.",
+              "tipo": "Nueva Funcionalidad"
+          },
+            {
+                "fecha": "2026.11.24",
+                "modulo": "Histocompatibilidad",
+                "detalle": "Se agrega nueva opcion de menú para perfiles de usuario de LNC con la posibilidad de gestionar Casos de Histocompatibilidad: Generar, informar resultados, validar, descargar informe.",
+                "tipo": "Nueva Funcionalidad"
+            },
+
+               {
+                   "fecha": "2026.11.24",
+                   "modulo": "Derivaciones – Determinaciones compuestas",
+                   "detalle": "Se corrige para que se generen las derivaciones de las determinaciones que componen una determinacion compuesta.",
+                   "tipo": "Correccion"
+               },
+            {
+                "fecha": "2026.11.24",
+                "modulo": "Derivaciones – Sin muestra",
+                "detalle": "Se evita la generación de derivaciones para determinaciones marcadas como Sin muestra",
+                "tipo": "Mejora Funcionalidad"
+            },
+
+            {
+                "fecha": "2026.11.24",
+                "modulo": "Protocolos – Eliminación de determinaciones",
+                "detalle": "Se impide eliminar determinaciones que ya fueron incorporadas a la gestión de derivaciones.",
+                "tipo": "Mejora Funcionalidad"
+            },
+
+            {
+                "fecha": "2026.11.24",
+                "modulo": "Protocolos – Sin muestra",
+                "detalle": "Se impide marcar como Sin muestra determinaciones que ya fueron incorporadas a la gestión de derivaciones.",
+                "tipo": "Mejora Funcionalidad"
+            },
+
+            {
+                "fecha": "2026.11.24",
+                "modulo": "Protocolos – Guardar determinaciones",
+                "detalle": "Se optimiza el guardado para que se ejecute únicamente cuando se detectan cambios en las determinaciones, evitando actualizaciones innecesarias.",
+                "tipo": "Mejora Funcionalidad"
+            },
+             {
+                 "fecha": "2026.11.16",
+                 "modulo": "Antibiogramas",
+                 "detalle": "Se agrega nueva opcion Dosis Dependiente como opcion de sensibilidad de Antibioticos.",
+                 "tipo": "Nueva Funcionalidad"
+             },
+           {
+               "fecha": "2026.11.10",
+               "modulo": "Validacion de Protocolos Pendientes",
+               "detalle": "Se agrega control de que no muestre como pendientes determinaciones ingresadas como SIN MUESTRA",
+               "tipo": "Correccion"
+           },
+
+           {
+               "fecha": "2026.11.06",
+               "modulo": "Hoja de Trabajo de Microbiologia",
+               "detalle": "Se corrige la generación de las hojas de trabajo de Microbiología, por el cual no se estaba mostrando el diagnóstico cuando correspondía.",
+               "tipo": "Correccion"
+           },
+              {
+                  "fecha": "2026.11.03",
+                  "modulo": "Derivaciones",
+                  "detalle": "Se corrigió el procesamiento de múltiples clics en los botones de confirmación, evitando la generación de registros duplicados en la visualización de resultados, auditorías y otros registros del sistema de derivaciones.",
+                  "tipo": "Correccion"
+              },
+            {
+                "fecha": "2026.11.03",
+                "modulo": "Visualización de tiempos del protocolo (TimeSpan)",
+                "detalle": "En Validación por Lista de Protocolos y en las consultas del Historial, se incorporó la posibilidad de consultar los tiempos del protocolo mediante el ícono del reloj ubicado en su encabezado.",
+                "tipo": "Nueva Funcionalidad"
+            },
+           {
+               "fecha": "2026.11.03",
+               "modulo": "Validar y Terminar Área",
+               "detalle": "En Validación por Lista de Protocolos, se incorporó el botón Validar y Terminar Área, disponible cuando se filtra por área y el protocolo aún no está terminado. Permite validar los resultados seleccionados y finalizar el área de manera independiente, aunque existan resultados pendientes en otras áreas.",
+               "tipo": "Nueva Funcionalidad"
+           },
+           {
+               "fecha": "2026.11.03",
+               "modulo": "Validar y Terminar Protocolo",
+               "detalle": "En Validación por Lista de Protocolos, se modificó el funcionamiento del botón Validar y Terminar, disponible cuando el protocolo aún no está terminado. Permite validar los resultados seleccionados y finalizar el protocolo completo, aun cuando existan resultados pendientes.",
+               "tipo": "Cambio de Funcionalidad"
+           },
+          {
+              "fecha": "2026.10.28",
+              "modulo": "Parametro Carga Automatica de Acto Bioquimico",
+              "detalle": "En Parámetros del SI, solapa Protocolos, se incorporó una opción que permite configurar, para cada laboratorio, si se desea habilitar o deshabilitar la carga automática del Acto Bioquímico.",
+              "tipo": "Nueva Funcionalidad"
+          },
+               {
+                   "fecha": "2026.10.28",
+                   "modulo": "Carga Automatica de Acto Bioquimico",
+                   "detalle": "Al ingresar un nuevo protocolo, se incorpora automáticamente la determinación Acto Bioquímico (código 001 en Laboratorio General y 002 en Microbiología), siempre que el origen sea Ambulatorio o Guardia, el protocolo no provenga de una derivación y la opción esté habilitada en los parámetros del laboratorio.",
+                   "tipo": "Nueva Funcionalidad"
+               },
+                 {
+                     "fecha": "2026.10.28",
+                     "modulo": "Historico Analisis",
+                     "detalle": "Se agrega columna con la identificacion del laboratorio que procesó la muestra.",
+                     "tipo": "Mejora Funcionalidad"
+                 },
+				 {
+                     "fecha": "2026.10.28",
+                     "modulo": "Historico Analisis",
+                     "detalle": "Se mejoró la visualización de los resultados para incluir las observaciones validadas, incluso cuando la determinación no tenga un resultado numérico o de texto registrado.",
+                     "tipo": "Mejora Funcionalidad"
+                 },
+            {
+                "fecha": "2026.10.26",
+                "modulo": "Placas",
+                "detalle": "Se muestran en la lista de Operadores los usuarios activos en el Efector (LNC)",
+                "tipo": "Mejora Funcionalidad"
+            },
+           {
+               "fecha": "2026.10.26",
+               "modulo": "Pacientes desde MPI",
+               "detalle": "Se corrige para que cuando se recupere el apellido de ANDES se muestren todos en caso de ser mas de un apellido.",
+               "tipo": "Correccion"
+           },
+             {
+                 "fecha": "2026.10.21",
+                 "modulo": "Protocolos-Etiquetas",
+                 "detalle": "Se corrige para que en la reimpresion de etiquetas se muestren solo las areas habilitadas para imprimir CB (el area Administrativa no está habilitada)",
+                 "tipo": "Correccion"
+             },
+           {
+               "fecha": "2026.10.21",
+               "modulo": "Protocolos",
+               "detalle": "Se corrige que no se borren las observaciones validadas cuando se modifca un protocolo terminado.",
+               "tipo": "Correccion"
+           },
+           {
+               "fecha": "2026.10.21",
+               "modulo": "Incidencias",
+               "detalle": "Se cambia para que se muestre por orden alfabetico y con mejoras de performance.",
+               "tipo": "Mejora Funcionalidad"
+           },
+            {
+                "fecha": "2026.10.21",
+                "modulo": "API de Resultados",
+                "detalle": "Se agrega la visualizacion de los resultados de derivaciones.",
+                "tipo": "Mejora Funcionalidad"
+            },
            {
                "fecha": "2026.10.19",
                "modulo": "Control de Protocolos",
