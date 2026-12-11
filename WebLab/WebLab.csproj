@@ -2075,6 +2075,7 @@
     <Content Include="ckeditor\styles.js" />
     <Content Include="ckeditor\vendor\promise.js" />
     <Content Include="comparaString.aspx" />
+    <Content Include="Diagnosticos\DiagLisRel.aspx" />
     <Content Include="TerminosCondiciones\CondicionUso.ascx" />
     <Content Include="TerminosCondiciones\CondicionUso.aspx" />
     <Content Include="TerminosCondiciones\CondicionUsoList.aspx" />
@@ -4576,6 +4577,13 @@
     </Compile>
     <Compile Include="comparaString.aspx.designer.cs">
       <DependentUpon>comparaString.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Diagnosticos\DiagLisRel.aspx.cs">
+      <DependentUpon>DiagLisRel.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Diagnosticos\DiagLisRel.aspx.designer.cs">
+      <DependentUpon>DiagLisRel.aspx</DependentUpon>
     </Compile>
     <Compile Include="TerminosCondiciones\CondicionUso.ascx.cs">
       <DependentUpon>CondicionUso.ascx</DependentUpon>
