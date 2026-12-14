@@ -481,7 +481,7 @@ namespace WebLab.Derivaciones
                         //int idLote = Convert.ToInt32(row.Cells[2].Text);
                         int idUsuario = oUser.IdUsuario;
                         int estadoLote = Convert.ToInt32(ddlEstados.SelectedValue);
-                        string resultadoDerivacion = estadoLote == 2 ? "Derivado: " + Request["Destino"] : "No Derivado. " + txtObservacion.Text ;
+                        string resultadoDerivacion = estadoLote == 2 ? "Derivado: " + Request["Destino"] : "No Derivado. ";// + txtObservacion.Text ; //14.12.2026 Se quita la observación para evitar concatenar los resultados 
                         //string observacion = txtObservacion.Text + " " + (estadoLote == 1 ? ddlTransporte.SelectedValue : "");
                         string resultadoAuditoria = estadoLote == 2 ? "Derivado: " + Request["Destino"] : "No Derivado. ";
                         LoteDerivacion lote = (LoteDerivacion)new LoteDerivacion().Get(typeof(LoteDerivacion), int.Parse(Request["idLote"]));
