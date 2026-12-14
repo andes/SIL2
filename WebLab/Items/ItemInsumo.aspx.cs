@@ -184,7 +184,7 @@ namespace WebLab.Items
             gvLista.DataBind();
             //    PonerImagenes();
 
-            PintarReferencias();
+            //PintarReferencias();
         }
 
 
@@ -235,14 +235,14 @@ namespace WebLab.Items
         protected void ddlServicio_SelectedIndexChanged(object sender, EventArgs e)
         {
             CargarArea();
-
+            CargarGrilla(); //14.12.2026 que muestra la grilla despues de filtrar por servicio
 
         }
 
         protected void lnkMarcar_Click(object sender, EventArgs e)
         {
             MarcarSeleccionados(true);
-            PintarReferencias();
+            //PintarReferencias();
         }
         private void PintarReferencias()
         {
@@ -278,7 +278,7 @@ namespace WebLab.Items
         protected void lnkDesmarcar_Click(object sender, EventArgs e)
         {
             MarcarSeleccionados(false);
-            PintarReferencias();
+            //PintarReferencias();
         }
 
         private void MarcarSeleccionados(bool p)
@@ -520,7 +520,10 @@ namespace WebLab.Items
                 if (oItem != null)
                 {
                     ddlItem.SelectedValue = oItem.IdItem.ToString();
-
+                    /* 14.12.2026 ddlItem.SelectedValue modifica el valor seleccionado desde el servidor,
+                      * pero no dispara automáticamente el evento SelectedIndexChanged.
+                      Asi que agregamos CargarGrilla();  */
+                    CargarGrilla();  
                 }
                 else
                 {
@@ -544,6 +547,37 @@ namespace WebLab.Items
         protected void ddlItem_SelectedIndexChanged(object sender, EventArgs e)
         {
             CargarGrilla();
+        }
+
+        protected void gvLista_RowDataBound(object sender, GridViewRowEventArgs e)
+        {
+            //14.12.2026 Pasamos PintarReferencias a RowDataBound
+            // porque si hay un postback con error por "item no encontrado"
+            // se pierde el valor de referencia
+            if (e.Row.RowType == DataControlRowType.DataRow)
+            {
+                int celda = 4;
+
+                switch (e.Row.Cells[celda].Text)
+                {
+                    case "True":
+                        for (int i = 0; i < gvLista.Columns.Count; i++)
+                            e.Row.Cells[i].BackColor = Color.LightPink;
+
+                        System.Web.UI.WebControls.Image imgRojo = new System.Web.UI.WebControls.Image();
+                        imgRojo.ImageUrl = "../App_Themes/default/images/rojo.gif";
+                        imgRojo.ToolTip = "Sin insumo";
+                        e.Row.Cells[celda].Controls.Add(imgRojo);
+                        break;
+
+                    case "False":
+                        System.Web.UI.WebControls.Image imgVerde = new System.Web.UI.WebControls.Image();
+                        imgVerde.ImageUrl = "../App_Themes/default/images/verde.gif";
+                        imgVerde.ToolTip = "Disponible";
+                        e.Row.Cells[celda].Controls.Add(imgVerde);
+                        break;
+                }
+            }
         }
     }
 }
