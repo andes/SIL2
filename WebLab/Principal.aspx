@@ -23,9 +23,10 @@
     <link rel="stylesheet"
         href="bootstrap/3.3.7/bootstrap.min.css" />
 
-    <script src="bootstrap/3.3.7/jquery.min.js"></script>
-    <script src="bootstrap/3.3.7/bootstrap.min.js"></script>
-
+<%-- <script src="bootstrap/3.3.7/jquery.min.js"></script>
+     <script src="bootstrap/3.3.7/bootstrap.min.js"></script>--%>
+      <script type="text/javascript" src= "bootstrap-3.3.7-dist/js/jquery.min.js"></script>
+    <script type="text/javascript" src="bootstrap-3.3.7-dist/js/bootstrap.min.js"></script>
     <link rel="shortcut icon"
         href="website/website/images/icolabo.ico" />
 
