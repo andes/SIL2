@@ -24,7 +24,7 @@ namespace Business.Data.Laboratorio  {
         private int idUsuarioRegistro;
         private int idusuarioreceptor;
         private int idusuarioEnvio;
-
+        private int idTransportista;
         private string observacion;
 
 
@@ -41,7 +41,7 @@ namespace Business.Data.Laboratorio  {
             idusuarioreceptor = 0;
             idusuarioEnvio = 0;
             observacion = string.Empty;
-
+            idTransportista = 0;
         }
 
         #region metodos publicos
@@ -97,6 +97,17 @@ namespace Business.Data.Laboratorio  {
             set { this.observacion = value; }
         }
 
+        public int IdTransportista
+        {
+            get
+            {
+                return idTransportista;
+            }
+            set
+            {
+                this.idTransportista = value;
+            }
+        }
         #endregion
 
         public static string derivacionPDF(int idLote)

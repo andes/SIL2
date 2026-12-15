@@ -490,7 +490,8 @@ namespace WebLab.Derivaciones
                         //Se cambia el estado del lote LAB_LoteDerivacion
                         lote.Estado = estadoLote;
                         lote.Observacion = txtObservacion.Text;
-                        lote.IdUsuarioEnvio = (estadoLote == 2) ? idUsuario : 0; 
+                        lote.IdUsuarioEnvio = (estadoLote == 2) ? idUsuario : 0;
+                        lote.IdTransportista = int.Parse(ddlTransporte.SelectedValue); //15.12.2026 guardarmos el id del transportista en la base 
                         //para Estado "Derivado" poner la fecha actual y para estado "Cancelado" no poner Fecha
                         string fecha_hora = txtFecha.Text + " " + txtHora.Text;
                         DateTime fechaResultado = (estadoLote == 2) ? Convert.ToDateTime(fecha_hora) : DateTime.Parse("01/01/1900");

@@ -29,7 +29,7 @@ namespace WebLab.Protocolos
             if (Session["idUsuario"] != null)
             {
                 oUser = (Usuario)oUser.Get(typeof(Usuario), int.Parse(Session["idUsuario"].ToString()));
-                oC = (Configuracion)oC.Get(typeof(Configuracion), "IdEfector", oUser.IdEfector);
+                //oC = (Configuracion)oC.Get(typeof(Configuracion), "IdEfector", oUser.IdEfector); //no se usa
             }
             else
                 Response.Redirect("../FinSesion.aspx", false);
@@ -39,11 +39,11 @@ namespace WebLab.Protocolos
             if (!Page.IsPostBack)
             {
                 VerificaPermisos("Derivacion por Lotes");
-                CargarEncabezado();
+                Inicializar();
             }
         }
 
-        private void CargarEncabezado()
+        private void Inicializar()
         {
             ProtocoloList1.CargarGrillaProtocolo(Request["idServicio"].ToString());
             txtNumeroLote.Text = Request["idLote"];
@@ -52,32 +52,36 @@ namespace WebLab.Protocolos
             lote = (LoteDerivacion)lote.Get(typeof(LoteDerivacion), Convert.ToInt32(Request["idLote"]));
             //lbl_FechaRegistro.Text = lote.FechaRegistro.Substring(0, 10);
             //fechaEnvio.Text = DateTime.Parse(lote.FechaEnvio.Substring(0, 10)).ToString("yyyy-MM-dd");
-            hidFechaEnvio.Value = lote.FechaEnvio.ToString("yyyy-MM-dd");
-            lblFechaPermitida.Text = "Fecha envio: " + lote.FechaEnvio;
+            //hidFechaEnvio.Value = lote.FechaEnvio.ToString("yyyy-MM-dd"); //15.12.2026 no esta en uso
+            lblFechaPermitida.Text =  lote.FechaEnvio.ToString();
             Efector origen = new Efector();
             origen = (Efector)origen.Get(typeof(Efector), lote.IdEfectorOrigen.IdEfector);
             lbEfector.Text = origen.Nombre;
 
-            CargarFechaHoraActual();
-
             //LAB-56 Cargo el transportista 
-            List<AuditoriaLoteDerivacion> auditorias = AuditoriaLoteDerivacion.AuditoriasPorLote(Convert.ToInt32(Request["idLote"]));
-            AuditoriaLoteDerivacion transporte = auditorias.FindLast(a => a.Analisis == "Transportista");
-            lblTransportista.Text = transporte.Valor;
+            //List<AuditoriaLoteDerivacion> auditorias = AuditoriaLoteDerivacion.AuditoriasPorLote(Convert.ToInt32(Request["idLote"]));
+            //AuditoriaLoteDerivacion transporte = auditorias.FindLast(a => a.Analisis == "Transportista");
+            //lblTransportista.Text = transporte.Valor;
 
+            //LAB-322 15.12.2026 guardamos el transportita en la base no lo tomamos de la auditoria
+            lblTransportista.Text = lote.IdTransportista == 1 ? "Público" : "Privado";
 
-        }
-        private void CargarFechaHoraActual()
-        {
             DateTime miFecha = DateTime.UtcNow.AddHours(-3); //Hora estándar de Argentina	(UTC-03:00)
             txtHora.Value = miFecha.ToString("HH:mm");
             txtFecha.Text = miFecha.Date.ToString("yyyy-MM-dd");
-            //LAB-74 Control de fecha: La fecha de ingreso del lote no puede ser anterior a la fecha de envio del lote
-            //rvFecha.MinimumValue = hidFechaEnvio.Value;
-            //rvFecha.MaximumValue = txtFecha.Text; //Fecha Date today
-            //rvFecha.Text = "La fecha de recepcion no puede ser menor a la fecha de envio " + hidFechaEnvio.Value;
 
         }
+        //private void CargarFechaHoraActual()
+        //{
+        //    DateTime miFecha = DateTime.UtcNow.AddHours(-3); //Hora estándar de Argentina	(UTC-03:00)
+        //    txtHora.Value = miFecha.ToString("HH:mm");
+        //    txtFecha.Text = miFecha.Date.ToString("yyyy-MM-dd");
+        //    //LAB-74 Control de fecha: La fecha de ingreso del lote no puede ser anterior a la fecha de envio del lote
+        //    //rvFecha.MinimumValue = hidFechaEnvio.Value;
+        //    //rvFecha.MaximumValue = txtFecha.Text; //Fecha Date today
+        //    //rvFecha.Text = "La fecha de recepcion no puede ser menor a la fecha de envio " + hidFechaEnvio.Value;
+
+        //}
         private void VerificaPermisos(string sObjeto)
         {
             if (Session["idUsuario"] != null)
