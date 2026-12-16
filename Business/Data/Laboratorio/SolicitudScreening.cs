@@ -5,6 +5,8 @@ using System;
 using System.Collections;
 using NHibernate;
 using NHibernate.Expression;
+using System.Data.SqlClient;
+using System.Data;
 
 namespace Business.Data.Laboratorio
 {
@@ -389,8 +391,60 @@ namespace Business.Data.Laboratorio
 				m_tipoalimentacion = value;
 			}
 
-		}				
-		public bool Antibiotico
+		}
+
+       
+
+        public void GuardarEstadoInicialDerivacion(Usuario oUser)
+        {
+            SqlConnection conn = (SqlConnection)
+                NHibernateHttpModule.CurrentSession.Connection;
+
+            string m_strSQL = @"
+        INSERT INTO LAB_SolicitudScreeningDerivacion
+        (
+            idSolicitudScreening,
+            idProtocolo,
+            estado,
+            fechaGenera,
+            idUsuarioGenera,
+            fechaEnvia,
+            idUsuarioEnvia,
+            fechaRecibe,
+            idUsuarioRecibe
+        )
+        VALUES
+        (
+            @idSolicitudScreening,
+            @idProtocolo,
+        CASE WHEN @idEfector = 205 THEN 2 ELSE 0 END,
+            GETDATE(),
+            @idUsuario,
+            '19000101',
+            0,
+            '19000101',
+            0
+        )";
+
+            using (SqlCommand cmd = new SqlCommand(m_strSQL, conn))
+            {
+                cmd.Parameters.Add("@idSolicitudScreening", SqlDbType.Int)
+                    .Value = this.IdSolicitudScreening;
+
+                cmd.Parameters.Add("@idProtocolo", SqlDbType.Int)
+                    .Value = this.IdProtocolo.IdProtocolo;
+
+                cmd.Parameters.Add("@idEfector", SqlDbType.Int)
+                    .Value = oUser.IdEfector.IdEfector;
+
+                cmd.Parameters.Add("@idUsuario", SqlDbType.Int)
+                    .Value = oUser.IdUsuario;
+
+                cmd.ExecuteNonQuery();
+            }
+        }
+
+        public bool Antibiotico
 		{
 			get { return m_antibiotico; }
 			set

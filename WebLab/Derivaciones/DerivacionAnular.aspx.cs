@@ -35,7 +35,9 @@ namespace WebLab.Derivaciones
         {
             string connReady = ConfigurationManager.ConnectionStrings["SIL_ReadOnly"].ConnectionString; ///Performance: conexion de solo lectura
             string m_ssql = "SELECT idMotivo, descripcion FROM LAB_DerivacionMotivoCancelacion WHERE baja = 0";
-            string cacheKey = $"CAT_MOT_{oUsuario.IdEfector.IdEfector}";
+            ///Caro: no se cachea por efector por que no hay motivo de cancelacion por efector
+            ///            string cacheKey = $"CAT_MOT_{oUsuario.IdEfector.IdEfector}";
+             string cacheKey = $"CAT_MOTIVOCAN";
             Business.Helpers.ComboCache.CargarCombo(ddlMotivoCancelacion, cacheKey, m_ssql, "idMotivo", "descripcion", connReady);
 
             ddlMotivoCancelacion.Items.Insert(0, new ListItem("--Seleccione--", "0"));

@@ -54,11 +54,14 @@ namespace WebLab.Protocolos
             //fechaEnvio.Text = DateTime.Parse(lote.FechaEnvio.Substring(0, 10)).ToString("yyyy-MM-dd");
             //hidFechaEnvio.Value = lote.FechaEnvio.ToString("yyyy-MM-dd"); //15.12.2026 no esta en uso
             lblFechaPermitida.Text =  lote.FechaEnvio.ToString();
-            Efector origen = new Efector();
-            origen = (Efector)origen.Get(typeof(Efector), lote.IdEfectorOrigen.IdEfector);
-            lbEfector.Text = origen.Nombre;
+            ///Caro: no es necesario instanciar efector nuevamente
+            //Efector origen = new Efector();
+            //origen = (Efector)origen.Get(typeof(Efector), lote.IdEfectorOrigen.IdEfector);
+            lbEfector.Text = lote.IdEfectorOrigen.Nombre;/// origen.Nombre;
 
-            //LAB-56 Cargo el transportista 
+            //CargarFechaHoraActual();
+
+             //LAB-56 Cargo el transportista 
             //List<AuditoriaLoteDerivacion> auditorias = AuditoriaLoteDerivacion.AuditoriasPorLote(Convert.ToInt32(Request["idLote"]));
             //AuditoriaLoteDerivacion transporte = auditorias.FindLast(a => a.Analisis == "Transportista");
             //lblTransportista.Text = transporte.Valor;
@@ -66,7 +69,7 @@ namespace WebLab.Protocolos
             //LAB-322 15.12.2026 guardamos el transportita en la base no lo tomamos de la auditoria
             lblTransportista.Text = lote.IdTransportista == 1 ? "Público" : "Privado";
 
-            DateTime miFecha = DateTime.UtcNow.AddHours(-3); //Hora estándar de Argentina	(UTC-03:00)
+ DateTime miFecha = DateTime.UtcNow.AddHours(-3); //Hora estándar de Argentina	(UTC-03:00)
             txtHora.Value = miFecha.ToString("HH:mm");
             txtFecha.Text = miFecha.Date.ToString("yyyy-MM-dd");
 
