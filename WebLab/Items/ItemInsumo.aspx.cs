@@ -18,6 +18,7 @@ using Business.Data;
 using System.Text.RegularExpressions;
 using System.Configuration;
 using System.Drawing;
+using NHibernate.SqlCommand;
 
 namespace WebLab.Items
 {
@@ -27,7 +28,10 @@ namespace WebLab.Items
         // public string mensagitoInicial = ""; string mensagitoProcesa = "";
 
         public Usuario oUser = new Usuario();
-
+        protected void Page_PreRender(object sender, EventArgs e)
+        {
+            PintarReferencias(); //Cambio de lugar para que por cada postback o callback parcial no se pierda la referencia
+        }
         protected void Page_PreInit(object sender, EventArgs e)
         {
             if (Session["idUsuario"]!= null)
@@ -141,10 +145,9 @@ namespace WebLab.Items
                 m_ssql = "select  E.idEfector, E.nombre  from sys_efector E (nolock)   where E.idEfector= " + oUser.IdEfector.IdEfector.ToString();
                 oUtil.CargarCombo(ddlEfector, m_ssql, "idEfector", "nombre", connReady);
             }
-
-
-            CargarItem(); //Traigo todos los items al principio para poder buscarlos sin area
-
+           //Inicio con la busqueda inhabilitada, la habilito cuando elija el area
+            ddlItem.Enabled = false;
+            txtCodigo.Enabled = false;
         }
 
         private void CargarArea()
@@ -235,7 +238,12 @@ namespace WebLab.Items
         protected void ddlServicio_SelectedIndexChanged(object sender, EventArgs e)
         {
             CargarArea();
-            CargarGrilla(); //14.12.2026 que muestra la grilla despues de filtrar por servicio
+
+            //Blanquelo datos de busqueda de ITEM
+            ddlItem.Enabled = false;
+            ddlItem.Items.Clear();
+            txtCodigo.Enabled = false;
+            txtCodigo.Text = string.Empty;
 
         }
 
@@ -430,6 +438,8 @@ namespace WebLab.Items
         {
             if (oRegistro.ValidadoTotal("Valida", int.Parse(oUser.IdUsuario.ToString())))
             {
+                if (oRegistro.Estado < 2) oRegistro.FechaFinalizacion = DateTime.Now;//solo actualiza la fecha de finalizacion si no estaba terminado antes
+
                 oRegistro.Estado = 2;  //validado total (cerrado);
                                        //oProtocolo.ActualizarResultados(Request["Operacion"].ToString(), int.Parse(Session["idUsuario"].ToString()));
                 if (!oRegistro.Notificarresultado) // no se notifica a sips
@@ -448,8 +458,6 @@ namespace WebLab.Items
             }
 
 
-
-
             oRegistro.Save();
         }
 
@@ -463,7 +471,7 @@ namespace WebLab.Items
 
         protected void ddlEstado_SelectedIndexChanged(object sender, EventArgs e)
         {
-            CargarGrilla();
+             CargarGrilla();
         }
 
         private void CargarItem()
@@ -486,6 +494,9 @@ namespace WebLab.Items
                 ddlItem.Items.Insert(0, new ListItem("Todos", "0"));
                 ddlItem.UpdateAfterCallBack = true;
 
+                //16.12.2026 Habilitamos busqueda por ITEM
+                ddlItem.Enabled = true;
+                txtCodigo.Enabled = true;
             }
             else Response.Redirect("../FinSesion.aspx", false);
         }
@@ -515,7 +526,7 @@ namespace WebLab.Items
                 if (ddlArea.SelectedValue != "0")
                     crit.Add(Expression.Eq("IdArea", (Area)oArea.Get(typeof(Area), int.Parse(ddlArea.SelectedValue))));
 
-
+               
                 oItem = (Item)crit.UniqueResult();
                 if (oItem != null)
                 {
@@ -549,35 +560,6 @@ namespace WebLab.Items
             CargarGrilla();
         }
 
-        protected void gvLista_RowDataBound(object sender, GridViewRowEventArgs e)
-        {
-            //14.12.2026 Pasamos PintarReferencias a RowDataBound
-            // porque si hay un postback con error por "item no encontrado"
-            // se pierde el valor de referencia
-            if (e.Row.RowType == DataControlRowType.DataRow)
-            {
-                int celda = 4;
-
-                switch (e.Row.Cells[celda].Text)
-                {
-                    case "True":
-                        for (int i = 0; i < gvLista.Columns.Count; i++)
-                            e.Row.Cells[i].BackColor = Color.LightPink;
-
-                        System.Web.UI.WebControls.Image imgRojo = new System.Web.UI.WebControls.Image();
-                        imgRojo.ImageUrl = "../App_Themes/default/images/rojo.gif";
-                        imgRojo.ToolTip = "Sin insumo";
-                        e.Row.Cells[celda].Controls.Add(imgRojo);
-                        break;
-
-                    case "False":
-                        System.Web.UI.WebControls.Image imgVerde = new System.Web.UI.WebControls.Image();
-                        imgVerde.ImageUrl = "../App_Themes/default/images/verde.gif";
-                        imgVerde.ToolTip = "Disponible";
-                        e.Row.Cells[celda].Controls.Add(imgVerde);
-                        break;
-                }
-            }
-        }
+       
     }
 }

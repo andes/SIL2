@@ -119,7 +119,7 @@
                   <anthem:Label ID="lblMensaje" runat="server" ></anthem:Label>
               </td>
           </tr>
-
+        
           <tr>	 <td class="myLabelIzquierda">
                                                         Estado:</td>
 						<td>
@@ -180,9 +180,7 @@
                 		<div style="border: 1px solid #999999; height: 450px; width:1000px; overflow: scroll; background-color: #EFEFEF;"> 
          <asp:GridView ID="gvLista" runat="server" AutoGenerateColumns="False" 
                 DataKeyNames="iditemefector" CssClass="table table-bordered bs-table"  Font-Names="Arial" Font-Size="10pt"
-                EmptyDataText="No se encontraron resultados" EnableModelValidation="True"
-               OnRowDataBound="gvLista_RowDataBound"
-             >
+                EmptyDataText="No se encontraron resultados" EnableModelValidation="True">
             <Columns>
                 <asp:TemplateField HeaderText="Cambiar Estado" >
                     <ItemTemplate>
