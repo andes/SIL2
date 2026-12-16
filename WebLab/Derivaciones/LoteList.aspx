@@ -229,6 +229,14 @@
                                                         </ItemTemplate>
                                                         <ItemStyle Height="20px" HorizontalAlign="Center" Width="40px" />
                                                     </asp:TemplateField>
+                                                    <asp:BoundField DataField="idEstado"  >
+                                                            <ItemStyle CssClass="hidden" />
+                                                        <HeaderStyle CssClass="hidden" />
+                                                          </asp:BoundField>
+                                                       <asp:BoundField DataField="baja"  >
+                                                            <ItemStyle CssClass="hidden" />
+                                                        <HeaderStyle CssClass="hidden" />
+                                                          </asp:BoundField>
                                                 </Columns>
 
                                                 <PagerSettings Mode="NumericFirstLast" Position="Top" />

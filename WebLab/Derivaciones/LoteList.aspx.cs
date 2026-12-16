@@ -646,17 +646,25 @@ namespace WebLab.Derivaciones
                 CmdAnular.CommandName = "Anular";
                 CmdAnular.ToolTip = "Anular";
 
+                ///Caro: no es necesario instanciar lote por cada registro de la grilla si ya traemos los datos de los lotes desde el SP
                 int idLote = int.Parse(e.Row.Cells[0].Text);
-                LoteDerivacion oLote = (LoteDerivacion)new LoteDerivacion().Get(typeof(LoteDerivacion), "IdLoteDerivacion", idLote);
+
+                ///LoteDerivacion oLote = (LoteDerivacion)new LoteDerivacion().Get(typeof(LoteDerivacion), "IdLoteDerivacion", idLote);
+                int idestadolote = int.Parse(e.Row.Cells[15].Text);
+                string bajalote =  e.Row.Cells[16].Text;
 
                 //Cuando se deriva:
-                CmdDerivar.Visible = oLote.Estado == 1 || oLote.Estado == 3;
+                ///CmdDerivar.Visible = oLote.Estado == 1 || oLote.Estado == 3;
+                CmdDerivar.Visible = idestadolote == 1 || idestadolote == 3;
                 CmdDerivar.Text = "<span class='glyphicon glyphicon-send'></span>";
-                
-                //Cuando se descarga pdf de control:
-                CmdPDFControl.Visible = oLote.Estado == 2;
 
-                if (oLote.Baja) //no anula, no pdf, no deriva
+                //Cuando se descarga pdf de control:
+                ///CmdPDFControl.Visible = oLote.Estado == 2;
+                CmdPDFControl.Visible = idestadolote == 2;
+
+
+                ///    if (oLote.Baja) //no anula, no pdf, no deriva
+                 if (bajalote== "True")
                 {
                     CmdModificar.Visible = false;
                     //No anula
@@ -670,7 +678,8 @@ namespace WebLab.Derivaciones
                 }
                 else
                 {
-                    if (oLote.Estado != 1) //Puede consultar,  no anular
+                    ///  if (oLote.Estado != 1) //Puede consultar,  no anular
+                      if (idestadolote != 1) //Puede consultar,  no anular
                     {
                         //Solo Consulta
                         CmdModificar.CommandName = "Consulta";

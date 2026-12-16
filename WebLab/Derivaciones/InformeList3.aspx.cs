@@ -101,7 +101,7 @@ namespace WebLab.Derivaciones
         private void Inicializar()
         {
             LoteDerivacion oLote;
-            Efector oEfector;
+         ///   Efector oEfector; //Caro: no es necesario instanciar
             switch (Request["Tipo"])
             {
                 case "Alta":
@@ -121,7 +121,8 @@ namespace WebLab.Derivaciones
 
                 case "Modifica":
                     oLote = (LoteDerivacion)new LoteDerivacion().Get(typeof(LoteDerivacion), "IdLoteDerivacion", int.Parse(Request["idLote"].ToString()));
-                    oEfector = (Efector)new Efector().Get(typeof(Efector), "IdEfector", oLote.IdEfectorDestino.IdEfector);
+                    ///Caro: no es necesario instanciar oefector ya que el dato del nombre ya lo tenemos con oLote.IdEfectorDestino.Nombre
+                    ///  oEfector = (Efector)new Efector().Get(typeof(Efector), "IdEfector", oLote.IdEfectorDestino.IdEfector);
 
                     pnlNroLote.Visible = true;
 
@@ -129,7 +130,7 @@ namespace WebLab.Derivaciones
                     pnlDescripcionLote.Visible = true;
                     lblNroLote.Text = oLote.IdLoteDerivacion.ToString();
                     lblEstadoLote.Text = oLote.descripcionEstadoLote();
-                    lblSubTitulo.Text = oEfector.Nombre;
+                    lblSubTitulo.Text = oLote.IdEfectorDestino.Nombre;/// oEfector.Nombre;
 
                     HyperLink1.NavigateUrl = "~/Derivaciones/LoteList.aspx?Parametros=" + Request["Parametros"].ToString();
 
@@ -150,14 +151,15 @@ namespace WebLab.Derivaciones
                 case "Consulta":
 
                     oLote = (LoteDerivacion)new LoteDerivacion().Get(typeof(LoteDerivacion), "IdLoteDerivacion", int.Parse(Request["idLote"].ToString()));
-                    oEfector = (Efector)new Efector().Get(typeof(Efector), "IdEfector", oLote.IdEfectorDestino.IdEfector);
+                    ///Caro: no es necesario instanciar oefector ya que el dato del nombre ya lo tenemos con oLote.IdEfectorDestino.Nombre
+                    ///oEfector = (Efector)new Efector().Get(typeof(Efector), "IdEfector", oLote.IdEfectorDestino.IdEfector);
 
                     pnlNroLote.Visible = true;
 
                     lblTitulo.Text = "CONSULTA DE LOTE ";
                     pnlDescripcionLote.Visible = true;
                     lblNroLote.Text = oLote.IdLoteDerivacion.ToString();
-                    lblSubTitulo.Text = oEfector.Nombre;
+                    lblSubTitulo.Text = oLote.IdEfectorDestino.Nombre;/// oEfector.Nombre;
                     lblEstadoLote.Text = oLote.descripcionEstadoLote();
                     HyperLink1.NavigateUrl = "~/Derivaciones/LoteList.aspx?Parametros=" + Request["Parametros"].ToString();
 
@@ -228,10 +230,10 @@ namespace WebLab.Derivaciones
                         if (chkStatus != null)
                             chkStatus.Attributes.Add("onclick", "return confirm('Al desmarcar la determinacion se excluirá del lote.')");
                     }*/ //En esta version no se excluye una determinacion de esta manera
-                }
-
-
             }
+
+
+        }
         }
         protected void gvLista_RowCommand(object sender, GridViewCommandEventArgs e)
         {
