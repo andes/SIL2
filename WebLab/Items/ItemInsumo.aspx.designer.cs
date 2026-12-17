@@ -51,15 +51,6 @@ namespace WebLab.Items
         protected global::Anthem.TextBox txtCodigo;
 
         /// <summary>
-        /// btnBuscarCodigo control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnBuscarCodigo;
-
-        /// <summary>
         /// ddlItem control.
         /// </summary>
         /// <remarks>
@@ -69,13 +60,13 @@ namespace WebLab.Items
         protected global::Anthem.DropDownList ddlItem;
 
         /// <summary>
-        /// lblMensaje control.
+        /// cvCodigo control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::Anthem.Label lblMensaje;
+        protected global::System.Web.UI.WebControls.CustomValidator cvCodigo;
 
         /// <summary>
         /// ddlEstado control.

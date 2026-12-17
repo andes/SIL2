@@ -28,10 +28,7 @@ namespace WebLab.Items
         // public string mensagitoInicial = ""; string mensagitoProcesa = "";
 
         public Usuario oUser = new Usuario();
-        protected void Page_PreRender(object sender, EventArgs e)
-        {
-            PintarReferencias(); //Cambio de lugar para que por cada postback o callback parcial no se pierda la referencia
-        }
+       
         protected void Page_PreInit(object sender, EventArgs e)
         {
             if (Session["idUsuario"]!= null)
@@ -51,8 +48,6 @@ namespace WebLab.Items
 
                 CargarListas();
             }
-            lblMensaje.Text = "";
-            lblMensaje.UpdateAfterCallBack = true;
 
         }
         protected void cvValidacionInput_ServerValidate(object source, ServerValidateEventArgs args)
@@ -471,6 +466,7 @@ namespace WebLab.Items
 
         protected void ddlEstado_SelectedIndexChanged(object sender, EventArgs e)
         {
+             CargarItem(); //17.12.2026 Los analisis que se muestran tienen que respetar el filtro de estado
              CargarGrilla();
         }
 
@@ -486,6 +482,15 @@ namespace WebLab.Items
 
                 if (ddlArea.SelectedValue != "0")
                     condicion = " and I.idArea=" + ddlArea.SelectedValue;
+                
+                //17.12.2026 contemplamos tambien el filtro estado
+                if (ddlEstado.SelectedValue != "T")
+                {
+                    if (ddlEstado.SelectedValue == "D")
+                        condicion += " and Ie.sininsumo=0";
+                    if (ddlEstado.SelectedValue == "S")
+                        condicion += " and Ie.sininsumo=1";
+                }
 
                 string m_ssql = @" select I.idItem, I.nombre + ' (' + I.codigo + ')' as nombre from Lab_Item as I  (nolock) 
                                    inner join lab_itemEfector as IE on IE.idItem= I.idItem and IE.idEfector= " + oUser.IdEfector.IdEfector.ToString() +
@@ -518,7 +523,7 @@ namespace WebLab.Items
             {
                 Item oItem = new Item();
                 Area oArea = new Area();
-
+                cvCodigo.IsValid = true;
                 ISession m_session = NHibernateHttpModule.CurrentSession;
                 ICriteria crit = m_session.CreateCriteria(typeof(Item));
                 crit.Add(Expression.Eq("Codigo", txtCodigo.Text));
@@ -526,33 +531,45 @@ namespace WebLab.Items
                 if (ddlArea.SelectedValue != "0")
                     crit.Add(Expression.Eq("IdArea", (Area)oArea.Get(typeof(Area), int.Parse(ddlArea.SelectedValue))));
 
-               
+                if (ddlEstado.SelectedValue != "T")
+                {
+                    string ssql = " {alias}.idItem in (SELECT IE.idItem FROM LAB_ItemEfector IE " +
+                                  " WHERE IE.idEfector = " + oUser.IdEfector.IdEfector +
+                                  " AND IE.idEfector = IE.idEfectorDerivacion ";
+
+                    if (ddlEstado.SelectedValue == "D")
+                        ssql += " AND IE.sininsumo = 0";
+
+                    if (ddlEstado.SelectedValue == "S")
+                        ssql += " AND IE.sininsumo = 1";
+
+                    ssql += ")";
+
+                    crit.Add(Expression.Sql(ssql));
+                }
+
                 oItem = (Item)crit.UniqueResult();
                 if (oItem != null)
                 {
                     ddlItem.SelectedValue = oItem.IdItem.ToString();
-                    /* 14.12.2026 ddlItem.SelectedValue modifica el valor seleccionado desde el servidor,
-                      * pero no dispara automáticamente el evento SelectedIndexChanged.
-                      Asi que agregamos CargarGrilla();  */
-                    CargarGrilla();  
                 }
                 else
                 {
-                    lblMensaje.Text = "El codigo " + txtCodigo.Text.ToUpper() + " no existe. ";
+                    //17.12.2026 Cambio label lblMensaje por custom validator
+                    cvCodigo.ErrorMessage = "El codigo " + txtCodigo.Text.ToUpper() + " no existe.";
+                    cvCodigo.IsValid = false;
                     ddlItem.SelectedValue = "0";
                     txtCodigo.Text = "";
                     txtCodigo.UpdateAfterCallBack = true;
-
                 }
-
-                ddlItem.UpdateAfterCallBack = true;
             }
             else
-            {
                 ddlItem.SelectedValue = "0";
-                ddlItem.UpdateAfterCallBack = true;
-            }
-            
+
+            txtCodigo.UpdateAfterCallBack = true;
+            ddlItem.UpdateAfterCallBack = true;
+
+            CargarGrilla();
         }
 
         protected void ddlItem_SelectedIndexChanged(object sender, EventArgs e)
@@ -560,6 +577,32 @@ namespace WebLab.Items
             CargarGrilla();
         }
 
-       
+        protected void gvLista_RowDataBound(object sender, GridViewRowEventArgs e)
+        {
+            if (e.Row.RowType == DataControlRowType.DataRow)
+            {
+                int celda = 4;
+
+                switch (e.Row.Cells[celda].Text)
+                {
+                    case "True":
+                        for (int i = 0; i < gvLista.Columns.Count; i++)
+                            e.Row.Cells[i].BackColor = Color.LightPink;
+
+                        System.Web.UI.WebControls.Image imgRojo = new System.Web.UI.WebControls.Image();
+                        imgRojo.ImageUrl = "../App_Themes/default/images/rojo.gif";
+                        imgRojo.ToolTip = "Sin insumo";
+                        e.Row.Cells[celda].Controls.Add(imgRojo);
+                        break;
+
+                    case "False":
+                        System.Web.UI.WebControls.Image imgVerde = new System.Web.UI.WebControls.Image();
+                        imgVerde.ImageUrl = "../App_Themes/default/images/verde.gif";
+                        imgVerde.ToolTip = "Disponible";
+                        e.Row.Cells[celda].Controls.Add(imgVerde);
+                        break;
+                }
+            }
+        }
     }
 }

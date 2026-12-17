@@ -98,7 +98,7 @@
           <tr>
               <td class="myLabelIzquierda">Analisis:  </td>
               <td>
-                  <anthem:TextBox ID="txtCodigo" 
+                 <anthem:TextBox ID="txtCodigo" 
                       runat="server" 
                       class="form-control input-sm" 
                       Style="text-transform: uppercase" 
@@ -107,16 +107,13 @@
                       AutoCallBack="True"
                       TabIndex="6" 
                       AutoUpdateAfterCallBack="true"
-                      onkeydown="if(event.keyCode==13){document.getElementById('<%= btnBuscarCodigo.ClientID %>').click(); return false;}">
+                      CausesValidation="False" >
                   </anthem:TextBox>
-                  <asp:Button
-                    ID="btnBuscarCodigo"
-                    runat="server"
-                    OnClick="btnBuscarCodigo_Click"
-                    Style="display:none" />
+                
                   <anthem:DropDownList ID="ddlItem" runat="server" class="form-control input-sm" TabIndex="7" width="240" OnSelectedIndexChanged="ddlItem_SelectedIndexChanged" AutoPostBack="true">
                   </anthem:DropDownList>
-                  <anthem:Label ID="lblMensaje" runat="server" ></anthem:Label>
+                  <asp:CustomValidator ID="cvCodigo" runat="server" EnableClientScript="false" Display="Dynamic"  ForeColor="Red"  ValidationGroup="Codigo" ErrorMessage="">
+                  </asp:CustomValidator>
               </td>
           </tr>
         
@@ -180,7 +177,7 @@
                 		<div style="border: 1px solid #999999; height: 450px; width:1000px; overflow: scroll; background-color: #EFEFEF;"> 
          <asp:GridView ID="gvLista" runat="server" AutoGenerateColumns="False" 
                 DataKeyNames="iditemefector" CssClass="table table-bordered bs-table"  Font-Names="Arial" Font-Size="10pt"
-                EmptyDataText="No se encontraron resultados" EnableModelValidation="True">
+                EmptyDataText="No se encontraron resultados" EnableModelValidation="True" OnRowDataBound="gvLista_RowDataBound">
             <Columns>
                 <asp:TemplateField HeaderText="Cambiar Estado" >
                     <ItemTemplate>
