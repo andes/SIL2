@@ -17,5 +17,6 @@
     <property name="IdUsuarioEnvio" column="idUsuarioEnvio" type="Int32"/>
     <property name="IdUsuarioRecepcion" column="idUsuarioRecepcion" type="Int32"/>
     <property name="Observacion" column="observacion" type="String"/>
+     <property name="IdTransportista" column="idTransportista" type="Int32"/>
   </class>
 </hibernate-mapping>

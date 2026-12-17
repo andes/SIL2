@@ -162,8 +162,8 @@
                                                     <ItemStyle Width="30%" />
                                                 </asp:BoundField>
 
-                                                <asp:BoundField DataField="habilitado" HeaderText="Activo" SortExpression="habilitado" />
-
+                                              
+                                                  <asp:BoundField DataField="activoUser" HeaderText="Activo" SortExpression="activoUser" />
                                                <asp:BoundField DataField="tipoAutenticacion" HeaderText="Tipo Autenticacion" SortExpression="tipoAutenticacion">
                                                     <ItemStyle Width="30%" />
                                                 </asp:BoundField>
@@ -175,8 +175,8 @@
                                                     </ItemTemplate>
                                                     <ItemStyle HorizontalAlign="Center" Width="5%" />
                                                 </asp:TemplateField>
-
-                                                  <asp:TemplateField   HeaderText="Habilitar">
+                                                  <asp:BoundField DataField="habilitado" HeaderText="Habilitado En Efector" SortExpression="habilitado" />
+                                                  <asp:TemplateField   HeaderText="Habilitar en Efector">
                                                     <ItemTemplate>
                                                         <asp:CheckBox ID="chkStatus" runat="server"  
                                                             AutoPostBack="true" OnCheckedChanged="chkStatus_OnCheckedChanged"  UseSubmitBehavior="false"

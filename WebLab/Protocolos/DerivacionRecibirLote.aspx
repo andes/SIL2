@@ -70,14 +70,14 @@
                 <td rowspan="6" style="vertical-align: top">
                     <div class="panel panel-primary">
                         <div class="panel-heading">
-                            Recepción del Lotes
+                            Recepción del Lote
                         </div>
                         <div class="panel-body">
                             <table width="500px">
                                 <tr>
                                     <td>
                                         <div>
-                                            <label for="txtNumeroLote">Nro. Lote:</label>
+                                           Nro. Lote:
                                             <strong>
                                                 <asp:Label ID="txtNumeroLote" runat="server" Width="100px"></asp:Label></strong>
                                         </div>
@@ -85,13 +85,13 @@
                                 </tr>
                                  <tr>
                                     <td>
-                                        <label for="lb_efector">Efector Origen:</label>
+                                        Efector Origen:
                                         <strong>
                                             <asp:Label ID="lbEfector" runat="server" Width="300px"></asp:Label></strong>
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td>
+                                    <td> Fecha envio:
                                        <strong> <asp:Label runat="server" ID="lblFechaPermitida"> </asp:Label></strong>
                                         <asp:HiddenField ID="hidFechaEnvio"  runat="server"  />
                                     </td>
@@ -99,8 +99,8 @@
                                
                                 
                                  <tr>
-                                    <td>
-                                        <strong>Transportista:
+                                    <td>Transportista:
+                                        <strong>
                                         <asp:Label ID="lblTransportista" runat="server"  ></asp:Label> </strong>
                                         <%--<asp:TextBox ID="txt_transportista" runat="server" class="form-control input-sm" Style="width: 600px"></asp:TextBox>--%></td>
                                 </tr>

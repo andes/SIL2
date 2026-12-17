@@ -85,9 +85,9 @@
             this.tabControl2 = new System.Windows.Forms.TabControl();
             this.tabPage5 = new System.Windows.Forms.TabPage();
             this.tabPage6 = new System.Windows.Forms.TabPage();
-            this.comboBoxFuente = new System.Windows.Forms.ComboBox();
-            this.label24 = new System.Windows.Forms.Label();
             this.btGuardarPropiedades = new System.Windows.Forms.Button();
+            this.label24 = new System.Windows.Forms.Label();
+            this.comboBoxFuente = new System.Windows.Forms.ComboBox();
             this.tabControl1.SuspendLayout();
             this.Protocolos.SuspendLayout();
             this.tabPage2.SuspendLayout();
@@ -625,7 +625,7 @@
             this.label18.Name = "label18";
             this.label18.Size = new System.Drawing.Size(175, 18);
             this.label18.TabIndex = 32;
-            this.label18.Text = "Version Nov-2026 MultiEfector";
+            this.label18.Text = "Version Dic-2026 MultiEfector";
             // 
             // lblIdEfector
             // 
@@ -736,16 +736,15 @@
             this.tabPage6.Text = "Propiedades";
             this.tabPage6.UseVisualStyleBackColor = true;
             // 
-            // comboBoxFuente
+            // btGuardarPropiedades
             // 
-            this.comboBoxFuente.FormattingEnabled = true;
-            this.comboBoxFuente.Items.AddRange(new object[] {
-            "CCode39",
-            "Code128"});
-            this.comboBoxFuente.Location = new System.Drawing.Point(156, 70);
-            this.comboBoxFuente.Name = "comboBoxFuente";
-            this.comboBoxFuente.Size = new System.Drawing.Size(107, 21);
-            this.comboBoxFuente.TabIndex = 40;
+            this.btGuardarPropiedades.Location = new System.Drawing.Point(142, 114);
+            this.btGuardarPropiedades.Name = "btGuardarPropiedades";
+            this.btGuardarPropiedades.Size = new System.Drawing.Size(75, 23);
+            this.btGuardarPropiedades.TabIndex = 42;
+            this.btGuardarPropiedades.Text = "Guardar";
+            this.btGuardarPropiedades.UseVisualStyleBackColor = true;
+            this.btGuardarPropiedades.Click += new System.EventHandler(this.btGuardarPropiedades_Click);
             // 
             // label24
             // 
@@ -757,15 +756,16 @@
             this.label24.TabIndex = 41;
             this.label24.Text = "Fuente Codigo Barras: ";
             // 
-            // btGuardarPropiedades
+            // comboBoxFuente
             // 
-            this.btGuardarPropiedades.Location = new System.Drawing.Point(142, 114);
-            this.btGuardarPropiedades.Name = "btGuardarPropiedades";
-            this.btGuardarPropiedades.Size = new System.Drawing.Size(75, 23);
-            this.btGuardarPropiedades.TabIndex = 42;
-            this.btGuardarPropiedades.Text = "Guardar";
-            this.btGuardarPropiedades.UseVisualStyleBackColor = true;
-            this.btGuardarPropiedades.Click += new System.EventHandler(this.btGuardarPropiedades_Click);
+            this.comboBoxFuente.FormattingEnabled = true;
+            this.comboBoxFuente.Items.AddRange(new object[] {
+            "CCode39",
+            "Code128"});
+            this.comboBoxFuente.Location = new System.Drawing.Point(156, 70);
+            this.comboBoxFuente.Name = "comboBoxFuente";
+            this.comboBoxFuente.Size = new System.Drawing.Size(107, 21);
+            this.comboBoxFuente.TabIndex = 40;
             // 
             // Form1MultiEfector
             // 

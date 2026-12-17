@@ -1748,7 +1748,6 @@ namespace Business.Data.Laboratorio
                         }
                     }
             }
-            
 
         }
 
@@ -1975,7 +1974,6 @@ namespace Business.Data.Laboratorio
                 
             }
         }
-
 
         public void LimpiarEstadoDerivacion()
         {

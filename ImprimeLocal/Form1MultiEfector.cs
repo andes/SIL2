@@ -275,7 +275,7 @@ namespace ImprimeLocal
                                 }
                             }
 
-                          //  reg_numero = "1710639-SPL2"; //prueba de impresion
+                         ///    reg_numero = "1710639-SPL2"; //prueba de impresion
                             float fontsizeCB = (float)nmFontSizeCB.Value;
                             ticket.FontSizeCodigoBarras = (int)fontsizeCB;  //8 para heller- 10 actual
                             sFuenteBarCode = comboBoxFuente.Text;

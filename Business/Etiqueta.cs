@@ -8,6 +8,7 @@ using System.Collections;
 using Business.Data.Laboratorio;
 using ZXing;
 using ZXing.Common;
+using System.Drawing.Drawing2D;
 
 namespace Business
 {
@@ -99,23 +100,38 @@ namespace Business
         {
             headerLines.Add(line);
         }
-
-        private Bitmap GenerarCode128(string texto)
+        private BitMatrix GenerarCode128(string texto)
         {
-            ZXing.BarcodeWriter writer = new ZXing.BarcodeWriter();
+            var writer = new ZXing.OneD.Code128Writer();
 
-            writer.Format = BarcodeFormat.CODE_128;
+            var hints = new System.Collections.Generic
+                .Dictionary<EncodeHintType, object>();
 
-            writer.Options = new EncodingOptions
-            {
-                Width = 400,
-                Height = 100,
-                Margin = 10,
-                PureBarcode = true
-            };
+            hints.Add(EncodeHintType.MARGIN, 0);
 
-            return writer.Write(texto);
+            return writer.encode(
+                texto,
+                BarcodeFormat.CODE_128,
+                1,
+                1,
+                hints);
         }
+        //private Bitmap GenerarCode128(string texto)
+        //{
+        //    ZXing.BarcodeWriter writer = new ZXing.BarcodeWriter();
+
+        //    writer.Format = BarcodeFormat.CODE_128;
+
+        //    writer.Options = new EncodingOptions
+        //    {
+        //        Width = 400,
+        //        Height = 100,
+        //        Margin = 10,
+        //        PureBarcode = true
+        //    };
+
+        //    return writer.Write(texto);
+        //}
         public void AddSubHeaderLine(string line)
         {
             subHeaderLines.Add(line.TrimStart());
@@ -357,6 +373,7 @@ namespace Business
             }
             //DrawEspacio();
         }
+
         private void DrawCodigoBarras()
         {
             foreach (string subHeader in subCodigoBarras)
@@ -365,25 +382,27 @@ namespace Business
 
                 if (fuenteCodigoBarras == "Code128")
                 {
-                    using (Bitmap codigo = GenerarCode128(line))
+                    float x = leftMargin;
+                    float y = YPosition(2);
+
+                    float ancho = 40f;
+                    float alto = 10f;
+
+                    DibujarCode128(
+                        line,
+                        x,
+                        y,
+                        ancho,
+                        alto);
+
+                    if (TipoEtiqueta == "8x2.5")
                     {
-                        float x = leftMargin;
-                        float y = YPosition(2);
-
-                        float ancho = 35;
-                        float alto = 10;
-
-                        gfx.DrawImage(codigo, x, y, ancho, alto);
-
-                        if (TipoEtiqueta == "8x2.5")
-                        {
-                            gfx.DrawImage(
-                                codigo,
-                                leftMarginSdaEtiqueta,
-                                y,
-                                ancho,
-                                alto);
-                        }
+                        DibujarCode128(
+                            line,
+                            leftMarginSdaEtiqueta,
+                            y,
+                            35f,
+                            alto);
                     }
                 }
                 else
@@ -411,6 +430,160 @@ namespace Business
                 count++;
             }
         }
+
+
+        private void DibujarCode128(
+    string texto,
+    float x,
+    float y,
+    float anchoDisponible,
+    float alto)
+        {
+            BitMatrix matriz = GenerarCode128(texto);
+
+            // Parámetros generales del Code128.
+            float anchoModulo = 0.25f;
+            int margenModulos = 10;
+
+            int cantidadModulos = matriz.Width;
+
+            int totalModulos =
+                cantidadModulos + margenModulos * 2;
+
+            float anchoTotal = totalModulos * anchoModulo;
+
+            // Ajustar solamente si supera el espacio disponible.
+            if (anchoTotal > anchoDisponible)
+            {
+                anchoModulo = anchoDisponible / totalModulos;
+                anchoTotal = totalModulos * anchoModulo;
+            }
+
+            // Centrar dentro del espacio disponible.
+            float inicioX =
+                x + (anchoDisponible - anchoTotal) / 2;
+
+            float inicioBarras =
+                inicioX + margenModulos * anchoModulo;
+
+            GraphicsState estado = gfx.Save();
+
+            try
+            {
+                gfx.SmoothingMode = SmoothingMode.None;
+                gfx.PixelOffsetMode = PixelOffsetMode.None;
+
+                // Fondo blanco.
+                gfx.FillRectangle(
+                    Brushes.White,
+                    inicioX,
+                    y,
+                    anchoTotal,
+                    alto);
+
+                // Dibujar las barras negras.
+                int i = 0;
+
+                while (i < cantidadModulos)
+                {
+                    if (!matriz[i, 0])
+                    {
+                        i++;
+                        continue;
+                    }
+
+                    int inicio = i;
+
+                    while (i < cantidadModulos && matriz[i, 0])
+                    {
+                        i++;
+                    }
+
+                    gfx.FillRectangle(
+                        Brushes.Black,
+                        inicioBarras + inicio * anchoModulo,
+                        y,
+                        (i - inicio) * anchoModulo,
+                        alto);
+                }
+            }
+            finally
+            {
+                gfx.Restore(estado);
+            }
+
+            // Información para las pruebas.
+            System.Diagnostics.Debug.WriteLine(
+                "Codigo: " + texto +
+                " | Modulos: " + cantidadModulos +
+                " | Ancho modulo: " +
+                anchoModulo.ToString("0.000") + " mm" +
+                " | Ancho barras: " +
+                (cantidadModulos * anchoModulo).ToString("0.00") +
+                " mm" +
+                " | Ancho total: " +
+                anchoTotal.ToString("0.00") + " mm");
+
+            if (anchoModulo < 0.25f)
+            {
+                System.Diagnostics.Debug.WriteLine(
+                    "ADVERTENCIA: Codigo reducido por falta de espacio.");
+            }
+        }
+        //private void DrawCodigoBarras()
+        //{
+        //    foreach (string subHeader in subCodigoBarras)
+        //    {
+        //        line = subHeader;
+
+        //        if (fuenteCodigoBarras == "Code128")
+        //        {
+        //            using (Bitmap codigo = GenerarCode128(line))
+        //            {
+        //                float x = leftMargin;
+        //                float y = YPosition(2);
+
+        //                float ancho = 35;
+        //                float alto = 10;
+
+        //                gfx.DrawImage(codigo, x, y, ancho, alto);
+
+        //                if (TipoEtiqueta == "8x2.5")
+        //                {
+        //                    gfx.DrawImage(
+        //                        codigo,
+        //                        leftMarginSdaEtiqueta,
+        //                        y,
+        //                        ancho,
+        //                        alto);
+        //                }
+        //            }
+        //        }
+        //        else
+        //        {
+        //            gfx.DrawString(
+        //                line,
+        //                printFontCodigoBarras,
+        //                myBrush,
+        //                leftMargin,
+        //                YPosition(2),
+        //                new StringFormat());
+
+        //            if (TipoEtiqueta == "8x2.5")
+        //            {
+        //                gfx.DrawString(
+        //                    line,
+        //                    printFontCodigoBarrasPequeño,
+        //                    myBrush,
+        //                    leftMarginSdaEtiqueta,
+        //                    YPosition(2),
+        //                    new StringFormat());
+        //            }
+        //        }
+
+        //        count++;
+        //    }
+        //}
         private void DrawCodigoBarras_old()
         {
             

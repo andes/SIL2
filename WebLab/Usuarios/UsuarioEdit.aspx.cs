@@ -1053,7 +1053,6 @@ namespace WebLab.Usuarios
                     oUsuario.IdUsuario,
                     oUsuario.Username,
                     s_anterior,s_nueva);
-
                     //Borro el anterior y permitimos que continue el flujo para que se guarde el nuevo con distinto perfil  o area o laboratoriodestino
                     dt.Rows.Remove(efectorEncontrado);
                     ViewState["efectores"] = dt;

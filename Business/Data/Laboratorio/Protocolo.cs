@@ -1728,7 +1728,7 @@ inner join LAB_CasoFiliacion as CF on Cf.idCasoFiliacion = CFP.idCasoFiliacion
                                  CONVERT(varchar(20), formato1) AS formato1,
                                 CONVERT(varchar(20), formato2) AS formato2, 
                                 CONVERT(varchar(20), formato3) AS formato3, 
-                                 CONVERT(varchar(20), formato4) AS  formato4 , sector, sala, cama, firmante, embarazo , unidadEdad, observacionDetalle  
+                                 CONVERT(varchar(20), formato4) AS  formato4 , sector, sala, cama, firmante, embarazo , unidadEdad, observacionDetalle 
                                 FROM vta_LAB_ImprimirResultados " + m_strFiltro + m_strOrden;
                
                 SqlConnection conn = (SqlConnection)NHibernateHttpModule.CurrentSession.Connection;
@@ -1838,8 +1838,8 @@ inner join LAB_CasoFiliacion as CF on Cf.idCasoFiliacion = CFP.idCasoFiliacion
 
                         {
                             if (data.Rows[i][47].ToString() != "")
-                            {
-                                string ImageFile1 = System.Web.HttpContext.Current.Request.MapPath("../Resultados/" + data.Rows[i][25].ToString() + "/" + data.Rows[i][47].ToString());
+                            {////25 protocolo+ 29 detalle+ 47 nombrearchivo
+                                string ImageFile1 = System.Web.HttpContext.Current.Request.MapPath("../Resultados/" + data.Rows[i][25].ToString() + "/" + data.Rows[i][29].ToString() + "/" + data.Rows[i][47].ToString());
 
                                 FileStream fs1 = new FileStream(ImageFile1, FileMode.Open);
                                 BinaryReader br1 = new BinaryReader(fs1);
@@ -1851,9 +1851,34 @@ inner join LAB_CasoFiliacion as CF on Cf.idCasoFiliacion = CFP.idCasoFiliacion
                         }
 
 
+                        //                        else
+                        //{
+                        //                            string nombreArchivo = data.Rows[i]["imgAdjunta"].ToString();
+
+                        //                            if (!string.IsNullOrWhiteSpace(nombreArchivo))
+                        //                            {
+                        //                                string ImageFile1 = System.Web.HttpContext.Current.Request.MapPath(
+                        //                                    "../Resultados/" +
+                        //                                    data.Rows[i]["numero"].ToString() + "/" +
+                        //                                    data.Rows[i]["idDetalleProtocolo"].ToString() + "/" +
+                        //                                    nombreArchivo);
+
+                        //                                if (File.Exists(ImageFile1))
+                        //                                {
+                        //                                    data.Rows[i]["imagen"] = File.ReadAllBytes(ImageFile1);
+                        //                                }
+                        //                                else
+                        //                                {
+                        //                                    System.Diagnostics.Debug.WriteLine(
+                        //                                        "No se encontro la imagen: " + ImageFile1);
+                        //                                }
+                        //                            }
+                        //                        }
+
+
                     }
 
-                   
+
                     if (oCon.RutaLogo != "")
                     {
                         string ImageFile = System.Web.HttpContext.Current.Request.MapPath("../Logo/" + oCon.RutaLogo);
