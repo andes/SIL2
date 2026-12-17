@@ -421,7 +421,7 @@ WHERE     (PG.atb = 1) AND (G.baja = 0) AND (PG.idProtocolo = " + Request["idPro
                 FROM  LAB_DetalleProtocolo as DP (nolock)
                 inner join lab_item as I (nolock) 
                     on I.iditem= DP.idItem 
-                WHERE  idProtocolo = " + Request["idProtocolo"].ToString();
+                WHERE DP.trajoMuestra='Si' AND  idProtocolo = " + Request["idProtocolo"].ToString();
             oUtil.CargarCombo(ddlPracticaAislamiento, m_ssql, "idItem", "nombre");
             
             //ddlPracticaAislamiento.Items.Insert(0, new ListItem("--SELECCIONE PRACTICA--", "0"));
@@ -6619,6 +6619,16 @@ WHERE     (PG.atb = 1) AND (G.baja = 0) AND (PG.idProtocolo = " + Request["idPro
 
             //Avanzar(0); // Refresca pantalla
             Avanzar(1); // avanza pantalla
+        }
+
+        protected void btnActualizarPracticas_Click1(object sender, EventArgs e)
+        {
+            //17.12.2026 Despues de actualizar los items actualizo el listado de practicas  para aislamientos y Antibiogramas
+            int idSerivicio = int.Parse(Request["idServicio"]);
+            if(idSerivicio == 3 || idSerivicio == 5)
+            {
+                CargarListasAislamientos();
+            }
         }
     }
 }
