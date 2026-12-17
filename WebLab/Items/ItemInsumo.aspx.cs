@@ -466,8 +466,10 @@ namespace WebLab.Items
 
         protected void ddlEstado_SelectedIndexChanged(object sender, EventArgs e)
         {
-             CargarItem(); //17.12.2026 Los analisis que se muestran tienen que respetar el filtro de estado
-             CargarGrilla();
+            
+            if(ddlItem.Enabled)//17.12.2026 Los analisis que se muestran tienen que respetar el filtro de estado
+                CargarItem(); 
+            CargarGrilla();
         }
 
         private void CargarItem()
