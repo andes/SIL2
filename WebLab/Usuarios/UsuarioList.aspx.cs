@@ -164,9 +164,9 @@ namespace WebLab.Usuarios
             string m_strSQL;
             if (tipo == "excel")
             {
-                m_strSQL = @"SELECT U.apellido, U.nombre, username, CASE WHEN UE.activo = 1 THEN 'Si' ELSE 'No' END AS activo,
+                m_strSQL = @"SELECT U.apellido, U.nombre, username, CASE WHEN UE.activo = 1 THEN 'Si' ELSE 'No' END AS habilitado,
                     firmaValidacion, email, U.telefono, CASE WHEN externo = 1 THEN 'Si' ELSE 'No' END AS externo,
-                    P.nombre AS Perfil, E.nombre AS Efector,tipoAutenticacion as [Tipo Autenticacion] 
+                    P.nombre AS Perfil, E.nombre AS Efector,tipoAutenticacion as [Tipo Autenticacion] , U.activo as activo
                     FROM Sys_Usuario U WITH (NOLOCK) 
                     INNER JOIN Sys_UsuarioEfector AS UE WITH (NOLOCK) ON UE.idUsuario = U.idUsuario 
                     INNER JOIN sys_perfil P WITH (NOLOCK) ON UE.idPerfil = P.idPerfil 
@@ -175,8 +175,9 @@ namespace WebLab.Usuarios
             else
             {
                 m_strSQL = @"SELECT U.idUsuario, U.apellido, U.nombre, U.username, P.nombre AS perfil, E.nombre as efector ,
-                        case when UE.activo=1 then 'Si' else 'No' end  as habilitado, Ue.activo as activo , tipoAutenticacion, UE.idEfector 
-                        FROM Sys_Usuario U WITH(NOLOCK) 
+                        case when UE.activo=1 then 'Si' else 'No' end  as habilitado, Ue.activo as activo , tipoAutenticacion, UE.idEfector ,
+                          case when U.activo=1 then 'Si' else 'No' end  as activoUser
+                        FROM Sys_Usuario U WITH (NOLOCK) 
                         INNER JOIN Sys_UsuarioEfector AS UE WITH (NOLOCK) ON UE.idUsuario = U.idUsuario 
                         INNER JOIN sys_perfil P WITH (NOLOCK) ON UE.idPerfil = P.idPerfil 
                         INNER JOIN Sys_Efector AS E WITH (NOLOCK) ON E.idEfector = UE.idEfector ";
@@ -294,52 +295,11 @@ namespace WebLab.Usuarios
                 if (oUser.IdEfector.IdEfector != 227) // nivel central
                     cmdModificar.Visible = false;
 
-                //ImageButton CmdModificar = (ImageButton)e.Row.Cells[7].Controls[1];
-                //CmdModificar.CommandArgument = this.gvLista.DataKeys[e.Row.RowIndex].Value.ToString();
-                //CmdModificar.CommandName = "Modificar";
-
-                //CheckBox chk = (CheckBox)e.Row.FindControl("chkStatus");
-                //if (chk != null)
-                //{
-                //    chk.InputAttributes["onchange"] = "if(!PreguntoCambiarEstado(this)) { this.checked = !this.checked; return false; }";
-                //}
-
-                //if (Permiso == 1)
-                //{
-                //    CmdModificar.ToolTip = "Consultar";
-                //}
-                //if (oUser.IdEfector.IdEfector != 227) /// nivel central
-                //{
-                //    CmdModificar.Visible = false;
-                //}
             }
         }
         protected void chkStatus_OnCheckedChanged(object sender, EventArgs e)
         {
-            //CheckBox chkStatus = (CheckBox)sender;
-            //GridViewRow row = (GridViewRow)chkStatus.NamingContainer;
-
-            //int i_id = int.Parse(gvLista.DataKeys[row.RowIndex].Value.ToString());
-
-            //string accion = "";
-            //if (chkStatus.Checked) accion = "Habilita"; else accion = "Dehabilita";
-
-
-
-            //Usuario oRegistro = new Usuario();
-            //    oRegistro = (Usuario)oRegistro.Get(typeof(Usuario), i_id);
-
-
-
-            //if (oRegistro != null)
-            //{
-            //    oRegistro.Activo = chkStatus.Checked;
-
-            //    oRegistro.Save();
-
-            //    oUser.GrabaAuditoria(accion, oRegistro.IdUsuario, oRegistro.Username);
-            //}
-            //CargarGrilla();
+            
 
             ///Se dehabilita por efector
             CheckBox chkStatus = (CheckBox)sender;
@@ -385,45 +345,45 @@ namespace WebLab.Usuarios
 
         }
 
-        private DataTable LeerDatosExcel()
-        {
-            string m_strFiltro = "1=1 ";
-            DataSet Ds = new DataSet();         
-            SqlConnection conn = new SqlConnection(ConfigurationManager.ConnectionStrings["SIL_ReadOnly"].ConnectionString); ///Performance: conexion de solo lectura
-            SqlCommand cmd = new SqlCommand();
-            cmd.CommandType = CommandType.StoredProcedure;
-            if (ddlEfector.SelectedValue != "0")
-                m_strFiltro += " AND  E.idEfector=" + ddlEfector.SelectedValue.ToString();
+        //private DataTable LeerDatosExcel()
+        //{
+        //    string m_strFiltro = "1=1 ";
+        //    DataSet Ds = new DataSet();         
+        //    SqlConnection conn = new SqlConnection(ConfigurationManager.ConnectionStrings["SIL_ReadOnly"].ConnectionString); ///Performance: conexion de solo lectura
+        //    SqlCommand cmd = new SqlCommand();
+        //    cmd.CommandType = CommandType.StoredProcedure;
+        //    if (ddlEfector.SelectedValue != "0")
+        //        m_strFiltro += " AND  E.idEfector=" + ddlEfector.SelectedValue.ToString();
 
 
-            if (ddlPerfil.SelectedValue != "0")
-                m_strFiltro += " and P.idPerfil=" + ddlPerfil.SelectedValue.ToString();
-            if (ddlTipoAutenticacion.SelectedValue != "0")
-                m_strFiltro += " and tipoAutenticacion='" + ddlTipoAutenticacion.SelectedValue.ToString() + "'";
-            if (ddlHabilitados.SelectedValue != "0")
-                if (ddlHabilitados.SelectedValue == "1") m_strFiltro += " and UE.activo=1";
-                else m_strFiltro += " and UE.activo=0";
+        //    if (ddlPerfil.SelectedValue != "0")
+        //        m_strFiltro += " and P.idPerfil=" + ddlPerfil.SelectedValue.ToString();
+        //    if (ddlTipoAutenticacion.SelectedValue != "0")
+        //        m_strFiltro += " and tipoAutenticacion='" + ddlTipoAutenticacion.SelectedValue.ToString() + "'";
+        //    if (ddlHabilitados.SelectedValue != "0")
+        //        if (ddlHabilitados.SelectedValue == "1") m_strFiltro += " and UE.activo=1";
+        //        else m_strFiltro += " and UE.activo=0";
 
-            if (txtUsername.Text != "")
-                m_strFiltro += " and U.username LIKE '%" + txtUsername.Text + "%'";
-            if (txtNombre.Text != "")
-                m_strFiltro += " and U.nombre LIKE '%" + txtNombre.Text + "%'";
-            if (txtApellido.Text != "")
-                m_strFiltro += " and U.apellido LIKE '%" + txtApellido.Text + "%'";
-            if (chbAdministrador.Checked)
-                m_strFiltro += " and U.administrador=1";
+        //    if (txtUsername.Text != "")
+        //        m_strFiltro += " and U.username LIKE '%" + txtUsername.Text + "%'";
+        //    if (txtNombre.Text != "")
+        //        m_strFiltro += " and U.nombre LIKE '%" + txtNombre.Text + "%'";
+        //    if (txtApellido.Text != "")
+        //        m_strFiltro += " and U.apellido LIKE '%" + txtApellido.Text + "%'";
+        //    if (chbAdministrador.Checked)
+        //        m_strFiltro += " and U.administrador=1";
 
-            cmd.CommandText = "[LAB_ListaUsuarios]";
+        //    cmd.CommandText = "[LAB_ListaUsuarios]";
 
-            cmd.Parameters.Add("@FiltroBusqueda", SqlDbType.NVarChar);
-            cmd.Parameters["@FiltroBusqueda"].Value = m_strFiltro;
+        //    cmd.Parameters.Add("@FiltroBusqueda", SqlDbType.NVarChar);
+        //    cmd.Parameters["@FiltroBusqueda"].Value = m_strFiltro;
 
 
-            cmd.Connection = conn;
-            SqlDataAdapter da = new SqlDataAdapter(cmd);
-            da.Fill(Ds);
-            return Ds.Tables[0];
-        }
+        //    cmd.Connection = conn;
+        //    SqlDataAdapter da = new SqlDataAdapter(cmd);
+        //    da.Fill(Ds);
+        //    return Ds.Tables[0];
+        //}
 
         private void dataTableAExcel(DataTable tabla, string nombreArchivo)
         {

@@ -61,20 +61,28 @@ namespace WebLab.Derivaciones
         private void CargarListas()
         {
             Utility oUtil = new Utility();
+            //Caro: agrego consulta de readonly
+            string connReady = ConfigurationManager.ConnectionStrings["SIL_ReadOnly"].ConnectionString; ///Performance: conexion de solo lectura
+
             ///Carga de combos de tipos de servicios
             string m_ssql = "select idTipoServicio, nombre from Lab_TipoServicio WHERE (baja = 0)";
-            oUtil.CargarCombo(ddlServicio, m_ssql, "idTipoServicio", "nombre");
+            string cacheKey = "CAT_TipoServicio";
+            Business.Helpers.ComboCache.CargarCombo(ddlServicio, cacheKey, m_ssql, "idTipoServicio", "nombre", connReady);
+         ///   oUtil.CargarCombo(ddlServicio, m_ssql, "idTipoServicio", "nombre", connReady);
             ddlServicio.Items.Insert(0, new ListItem("Todos", "0"));
   CargarArea();
 
             ///Carga de combos de Origen
             m_ssql = "SELECT  idOrigen, nombre FROM LAB_Origen WHERE (baja = 0)";
-            oUtil.CargarCombo(ddlOrigen, m_ssql, "idOrigen", "nombre");
+            oUtil.CargarCombo(ddlOrigen, m_ssql, "idOrigen", "nombre", connReady);
             ddlOrigen.Items.Insert(0, new ListItem("Todos", "0"));
 
             ///Carga de combos de Prioridad
             m_ssql = "SELECT idPrioridad, nombre FROM LAB_Prioridad WHERE     (baja = 0)";
-            oUtil.CargarCombo(ddlPrioridad, m_ssql, "idPrioridad", "nombre");
+            ///Caro: uso la caché ya creada en Protocoloedit2 porque es el mismo query
+             cacheKey = "CAT_Prioridad";
+            Business.Helpers.ComboCache.CargarCombo(ddlPrioridad, cacheKey, m_ssql, "idPrioridad", "nombre", connReady);
+            ///oUtil.CargarCombo(ddlPrioridad, m_ssql, "idPrioridad", "nombre");
             ddlPrioridad.Items.Insert(0, new ListItem("Todos", "0"));
 
 
