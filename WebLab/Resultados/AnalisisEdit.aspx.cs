@@ -994,10 +994,10 @@ namespace WebLab.Resultados
 
                 if (!ValidarSinMuestraDeterminacionConAislamientos())
                 {
-                    TxtDatos.Value = "";
+                    HFValidacionFallida.Value = "1"; //recarga TxtDatosCargados sin perder los check seleccionados
                     args.IsValid = false;
                     this.cvValidacionInput.ErrorMessage =
-                        "No se puede marcar la determinación como Sin muestra porque tiene aislamientos registrados.";
+                    "No se puede marcar la determinación como Sin muestra porque tiene aislamientos registrados.";
                     return;
                 }
 
@@ -1343,7 +1343,9 @@ namespace WebLab.Resultados
                             if (!string.IsNullOrEmpty(registro))
                             {
                                 string[] datos = registro.Split('#');
-                                if (datos.Length > 2 && datos[1] == "true")
+                                if (datos.Length > 2 && 
+                                    datos[0] == codigoAntibiograma && 
+                                    datos[1] == "true")
                                     return false;
 
                             }

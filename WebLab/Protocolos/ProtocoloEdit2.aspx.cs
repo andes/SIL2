@@ -5014,8 +5014,10 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                             if (!string.IsNullOrEmpty(registro))
                             {
                                 string[] datos = registro.Split('#');
-                                if (datos.Length > 2 && datos[1] == "true" )
-                                   return false;
+                                if (datos.Length > 2 &&
+                                  datos[0] == codigoAntibiograma &&
+                                  datos[1] == "true")
+                                    return false;
                                 
                             }
                         }
