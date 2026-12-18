@@ -1237,7 +1237,7 @@
                                                        <tr>
                                                           <td >
                                                             <asp:Button ID="btnActualizarPracticas"  CssClass="btn btn-primary" ToolTip="" runat="server" Text="Editar Practicas"  Width="150px" 
-                       OnClientClick="ProtocoloEdit(); return false;" />
+                       OnClientClick="ProtocoloEdit(); return false;" OnClick="btnActualizarPracticas_Click1" />
                                                           <small>     Modifique desde acá las practicas solicitadas.</small>
                                                                 <hr />                   
                                                             
@@ -1724,7 +1724,7 @@
             autoResize: true,
             open: function (event, ui) { jQuery('.ui-dialog-titlebar-close').hide();},
             buttons: {
-             'Cerrar': function () { <%=this.Page.ClientScript.GetPostBackEventReference(new PostBackOptions(this.btnActualizar))%>; }               
+             'Cerrar': function () { <%=this.Page.ClientScript.GetPostBackEventReference(new PostBackOptions(this.btnActualizarPracticas))%>; }               
             },
             overlay: {
                 opacity:0.5,
@@ -2047,7 +2047,7 @@
         }).width(670);
     }
 
-    </script>
+</script>
 
      <script type="text/javascript">
         

@@ -4398,6 +4398,14 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
                         "No se puede eliminar una determinación que posee aislamientos asociados.";
                     return;
                 }
+
+                if (!ValidarSinMuestraDeterminacionConAislamientos())
+                {
+                    args.IsValid = false;
+                    this.cvValidacionInput.ErrorMessage =
+                        "No se puede marcar la determinación como Sin muestra porque tiene aislamientos registrados.";
+                    return;
+                }
             }
             //saco restriccion de forma temporal
             //if (Request["Operacion"].ToString()!="Modifica")
@@ -4975,6 +4983,50 @@ idItem, impresora, fechaRegistro, tipoMuestra ) VALUES ( " + oProt.IdProtocolo.T
             return true;
         }
 
+        private bool ValidarSinMuestraDeterminacionConAislamientos()
+        {
+            string IdProtocolo = Request["idProtocolo"].ToString();
+            string sql = @"
+                            SELECT distinct I.codigo
+                            FROM LAB_ProtocoloGermen A with (nolock)
+                            INNER JOIN LAB_Item I with (nolock)
+                                ON A.idItem = I.idItem
+                            WHERE A.idProtocolo = @idProtocolo";
+
+            using (SqlConnection cn = new SqlConnection(
+                ConfigurationManager.ConnectionStrings["SIL_ReadOnly"].ConnectionString))
+            {
+                using (SqlCommand cmd = new SqlCommand(sql, cn))
+                {
+                    cmd.Parameters.AddWithValue("@idProtocolo", IdProtocolo);
+
+                    cn.Open();
+
+                    SqlDataReader dr = cmd.ExecuteReader();
+
+                    while (dr.Read())
+                    {
+                        string codigoAntibiograma = dr["codigo"].ToString();
+
+                        string[] valor = TxtDatosCargados.Value.Split(';');
+                        foreach (string registro in valor)
+                        {
+                            if (!string.IsNullOrEmpty(registro))
+                            {
+                                string[] datos = registro.Split('#');
+                                if (datos.Length > 2 &&
+                                  datos[0] == codigoAntibiograma &&
+                                  datos[1] == "true")
+                                    return false;
+                                
+                            }
+                        }
+                    }
+                }
+            }
+
+            return true;
+        }
 
         private bool VerificarAnalisisContenidos()
         {
